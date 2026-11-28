@@ -38,5 +38,27 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0005",
+    "key": "news:espn, nfl to show super bowl 61 in imax theaters",
+    "topic": "ESPN, NFL to show Super Bowl 61 in Imax theaters",
+    "title": "ESPN, NFL to show Super Bowl 61 in Imax theaters",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "CNBC Business \u2014 ESPN, NFL to show Super Bowl 61 in Imax theaters",
+    "source_url": "https://www.cnbc.com/2026/11/23/espn-nfl-super-bowl-imax.html",
+    "published_date": "Mon, 23 Nov 2026 21:55:27 GMT",
+    "duration_sec": 47.88,
+    "script": "Most people will scroll right past this headline, even though it reveals a major money lesson: ESPN, NFL to show Super Bowl 61 in Imax theaters. In addition to ESPN channels, Super Bowl 61 will also be available on streaming platform Disney+ as well as the company's broadcast network ABC. Whenever a big finance story breaks, ignore the noise and look at two numbers: cash flow and margin of safety. In boom periods, companies and households both get tempted to stretch too far. When conditions tighten, the ones with low debt and liquid reserves keep control. You cannot control headlines or market swings, but you can control your savings buffer, fixed bills, and diversification. Read the news to understand incentives, not to panic. Steady financial habits beat reacting to every headline.",
+    "generated_at_utc": "2026-11-28 07:08 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
