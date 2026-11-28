@@ -630,7 +630,7 @@ def _fallback_long_script(research: dict) -> dict:
 
 
 def _fallback_short_script(research: dict, story_format: str) -> dict:
-    clean_title = research["raw_title"].split(" - ")[0].strip()[:62]
+    clean_title = _trim_words(research["raw_title"].split(" - ")[0].strip(), 60)
     summary_match = re.search(r"Summary:\s*(.+)", research["raw_notes"])
     summary_line = summary_match.group(1).strip() if summary_match else ""
     if _is_boilerplate(summary_line):
@@ -1071,12 +1071,14 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
             try:
                 resp = requests.get(
                     "https://pixabay.com/api/videos/",
-                    params={"key": PIXABAY_API_KEY, "q": q, "per_page": 10, "safesearch": "true"},
+                    params={"key": PIXABAY_API_KEY, "q": q, "per_page": 20, "safesearch": "true"},
                     timeout=25,
                 )
                 if resp.status_code != 200:
                     continue
-                for h in resp.json().get("hits", []):
+                hits = list(resp.json().get("hits", []))
+                random.shuffle(hits)
+                for h in hits:
                     if h.get("id") in used_ids:
                         continue
                     vids = h.get("videos", {})
@@ -1114,12 +1116,12 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
         for idx, (raw, scene, dur) in enumerate(zip(raw_clips, scenes, scene_durations)):
             clip_len = dur + (XFADE_DURATION if idx < len(scenes) - 1 else 0.0)
             norm = work_dir / f"norm_{idx:02d}.mp4"
-            hl = (scene.get("chapter_title") or scene.get("headline") or "").replace("'", "").replace(":", "")[:46]
+            hl_raw = (scene.get("chapter_title") or scene.get("headline") or "").replace("'", "").replace(":", "")
+            hl = _trim_words(hl_raw, 44 if IS_LONG_FORM else 28)
             if IS_LONG_FORM:
-                # Sleek lower-third chapter title bar for 16:9 widescreen
                 vf = (
                     f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
-                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},"
+                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
                     f"eq=brightness=-0.08:contrast=1.06,"
                     f"drawbox=x=60:y=ih-150:w=iw-120:h=90:color=black@0.58:t=fill,"
                     f"drawtext=text='CHAPTER {idx+1}  |  {hl}':fontcolor=white:fontsize=34:x=95:y=ih-122"
@@ -1127,16 +1129,17 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
             else:
                 vf = (
                     f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
-                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},"
+                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
                     f"eq=brightness=-0.10:contrast=1.08,"
                     f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.45:t=fill,"
-                    f"drawtext=text='{hl[:32]}':fontcolor=white:fontsize=48:x=(w-text_w)/2:y=120"
+                    f"drawtext=text='{hl}':fontcolor=white:fontsize=46:x=(w-text_w)/2:y=120"
                 )
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
                     "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
-                    "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(norm),
+                    "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                    "-video_track_timescale", "90000", str(norm),
                 ],
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
@@ -1159,7 +1162,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 [
                     "ffmpeg", "-y", "-loop", "1", "-framerate", str(VIDEO_FPS), "-i", str(card_png),
                     "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-tune", "stillimage",
-                    "-preset", "veryfast", "-pix_fmt", "yuv420p", str(clip_mp4),
+                    "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
                 ],
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
@@ -1170,7 +1173,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-i", str(card_png), "-vf", vf,
-                    "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(clip_mp4),
+                    "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
                 ],
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
@@ -1257,6 +1260,14 @@ def render_final_video(
 # ---------------------------------------------------------------------------
 # Step 5: Mandatory youtube_upload_package.md & metadata.md
 # ---------------------------------------------------------------------------
+def _trim_words(text: str, max_chars: int) -> str:
+    text = (text or "").strip()
+    if len(text) <= max_chars:
+        return text
+    cut = text[:max_chars].rsplit(" ", 1)[0].rstrip(",.;:- ")
+    return cut or text[:max_chars]
+
+
 def _slugify(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-")[:60] or "finance-video"
 
