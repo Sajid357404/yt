@@ -265,5 +265,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0015",
+    "video_format": "short",
+    "key": "wiki:geographical pricing",
+    "topic": "Geographical pricing",
+    "title": "Geographical pricing",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (International trade) \u2014 Geographical pricing",
+    "source_url": "https://en.wikipedia.org/wiki/Geographical_pricing",
+    "published_date": null,
+    "duration_sec": 46.2,
+    "script": "Most people scroll right past this, even though it reveals a major money lesson: Geographical pricing. Geographical pricing, in marketing, is the practice of modifying a basic list price based on the geographical location of the buyer. It is intended to reflect the costs of shipping to different locations. There are several ways to apply the cost of shipping to the prices. Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety. In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control. You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification. Understand incentives instead of reacting to hype. Steady financial habits win over decades.",
+    "generated_at_utc": "2026-11-28 22:27 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
