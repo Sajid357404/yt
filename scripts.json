@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "pillar": "PERSONAL FINANCE",
+    "topic": "Why minimum credit card payments trap you",
+    "title": "Why Minimum Credit Card Payments Trap You",
+    "description": "Paying only the minimum on a credit card keeps your balance alive for years. Here is the simple math behind how interest quietly stacks against you.",
+    "hashtags": ["#PersonalFinance", "#CreditCards", "#MoneyTips", "#DebtFree", "#Shorts"],
+    "scenes": [
+      {
+        "headline": "The Minimum Payment Trap",
+        "narration_segment": "Paying only the minimum on your credit card is one of the most expensive habits in personal finance.",
+        "pexels_query": "credit card"
+      },
+      {
+        "headline": "Interest Compounds Fast",
+        "narration_segment": "Here is why. Credit card interest compounds on whatever unpaid balance stays on your account.",
+        "pexels_query": "calculator"
+      },
+      {
+        "headline": "Interest Gets Paid First",
+        "narration_segment": "When you send a small minimum payment, most of that cash goes straight toward interest charges first.",
+        "pexels_query": "money"
+      },
+      {
+        "headline": "Your Debt Barely Moves",
+        "narration_segment": "Only a tiny fraction actually reduces the original debt you owe.",
+        "pexels_query": "finance"
+      },
+      {
+        "headline": "Interest On Top Of Interest",
+        "narration_segment": "That means next month, you get charged interest all over again on almost the exact same balance.",
+        "pexels_query": "stock chart"
+      },
+      {
+        "headline": "Add $50 Extra Every Month",
+        "narration_segment": "Even paying an extra fifty dollars a month attacks the principal directly and can cut years off your payoff time.",
+        "pexels_query": "savings"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "pillar": "WEALTH EDUCATION",
+    "topic": "The Rule of 72 explained in 30 seconds",
+    "title": "The Rule of 72: How Fast Does Money Double?",
+    "description": "Want to know how many years it takes for your money to double without a financial calculator? Just divide 72 by your annual return rate.",
+    "hashtags": ["#WealthEducation", "#CompoundInterest", "#InvestingBasics", "#MoneyMath", "#Shorts"],
+    "scenes": [
+      {
+        "headline": "The Rule of 72",
+        "narration_segment": "Want to know how fast your money doubles without touching a calculator? Use the Rule of 72.",
+        "pexels_query": "coins"
+      },
+      {
+        "headline": "72 ÷ Return Rate = Years",
+        "narration_segment": "Just divide the number 72 by your yearly interest or investment return rate.",
+        "pexels_query": "calculator"
+      },
+      {
+        "headline": "At 6% → 12 Years",
+        "narration_segment": "For example, at a six percent annual return, 72 divided by 6 equals 12 years to double your money.",
+        "pexels_query": "growth chart"
+      },
+      {
+        "headline": "At 9% → Only 8 Years",
+        "narration_segment": "Bump that return up to nine percent, and your money doubles in roughly eight years instead.",
+        "pexels_query": "business"
+      },
+      {
+        "headline": "Works For Inflation Too",
+        "narration_segment": "The flip side works for inflation too. At four percent inflation, your cash loses half its buying power in 18 years.",
+        "pexels_query": "shopping"
+      },
+      {
+        "headline": "Save This Money Math",
+        "narration_segment": "Save this simple math trick — it changes how you look at every interest rate.",
+        "pexels_query": "notebook"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "pillar": "PERSONAL FINANCE",
+    "topic": "The 50/30/20 budget rule made simple",
+    "title": "The 50/30/20 Rule Explained in 30 Seconds",
+    "description": "Hate tracking every single coffee? The 50/30/20 rule splits your after-tax income into three simple buckets so saving happens automatically.",
+    "hashtags": ["#Budgeting", "#PersonalFinance", "#MoneyManagement", "#SavingMoney", "#Shorts"],
+    "scenes": [
+      {
+        "headline": "The 50 / 30 / 20 Rule",
+        "narration_segment": "If you hate tracking every single dollar you spend, try the 50 30 20 rule instead.",
+        "pexels_query": "coffee"
+      },
+      {
+        "headline": "3 Simple Income Buckets",
+        "narration_segment": "Take your after-tax monthly income and split it into just three clean buckets.",
+        "pexels_query": "money"
+      },
+      {
+        "headline": "50% → Essential Needs",
+        "narration_segment": "Put fifty percent toward needs — rent, groceries, utilities, and basic transport.",
+        "pexels_query": "home"
+      },
+      {
+        "headline": "30% → Guilt-Free Wants",
+        "narration_segment": "Keep thirty percent for wants — dining out, hobbies, and guilt-free fun.",
+        "pexels_query": "dinner"
+      },
+      {
+        "headline": "20% → Savings & Investing",
+        "narration_segment": "And send the final twenty percent straight into savings, debt payoff, or long-term investments.",
+        "pexels_query": "savings"
+      },
+      {
+        "headline": "Simple Systems Win",
+        "narration_segment": "Simple systems beat complicated spreadsheets every single time.",
+        "pexels_query": "laptop"
+      }
+    ]
+  }
+]
