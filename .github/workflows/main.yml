@@ -1,19 +1,18 @@
-name: Generate Finance Short (Zero-Key One-Click)
+name: Generate 1-Min Finance Short (Auto-Research)
 
 on:
   workflow_dispatch:
     inputs:
-      script_slot:
-        description: "Pick a built-in test script (or paste your own below)"
+      research_mode:
+        description: "What should it research?"
         required: true
         type: choice
-        default: "1 - Why minimum credit card payments trap you"
+        default: "Live Finance News (Auto)"
         options:
-          - "1 - Why minimum credit card payments trap you"
-          - "2 - The Rule of 72 explained in 30 seconds"
-          - "3 - The 50/30/20 budget rule made simple"
-      custom_script:
-        description: "Optional: paste your own 30-40s script (overrides preset above)"
+          - "Live Finance News (Auto)"
+          - "Classic Finance Book Lesson (Auto)"
+      custom_input:
+        description: "Optional: paste an article URL, book name, or topic (overrides auto)"
         required: false
         type: string
         default: ""
@@ -31,6 +30,10 @@ on:
         required: false
         type: string
         default: ""
+
+permissions:
+  contents: write
+  models: read
 
 jobs:
   build-short:
@@ -53,15 +56,25 @@ jobs:
       - name: Install Python packages
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Generate YouTube Short
+      - name: Research & Generate 1-Minute Short
         env:
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          SCRIPT_SLOT: ${{ github.event.inputs.script_slot || '1' }}
-          CUSTOM_SCRIPT: ${{ github.event.inputs.custom_script || '' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESEARCH_MODE: ${{ github.event.inputs.research_mode || 'Live Finance News (Auto)' }}
+          CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
           SHORT_VOICE: ${{ github.event.inputs.voice || 'en-US-AndrewNeural' }}
           CHANNEL_NAME: ${{ github.event.inputs.channel_name || '' }}
           OUTPUT_DIR: output
         run: python generate_short.py
+
+      - name: Save topic history (prevents repeats)
+        run: |
+          if [ -f history.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add history.json
+            git diff --staged --quiet || git commit -m "chore: log generated short topic"
+            git push
+          fi
 
       - name: Upload finished Short & Metadata
         uses: actions/upload-artifact@v4
