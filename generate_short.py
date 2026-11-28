@@ -472,6 +472,30 @@ def research_fresh_material(history: List[dict]) -> dict:
             "raw_notes": f"Create a clear, practical educational breakdown about: {CUSTOM_INPUT}",
         }
 
+    # Dedicated Economics & Macro (20,000+ Topics) mode
+    if "econom" in RESEARCH_MODE.lower():
+        print("[1/6] Researching fresh Economics & Macro topic (Wikipedia + Economy RSS)...")
+        if random.random() < 0.65:
+            orig_cats = list(WIKIPEDIA_TOPIC_CATEGORIES)
+            econ_cats = [c for c in orig_cats if any(k in c.lower() for k in ("econ", "macro", "micro", "monetary", "trade", "bubble", "crises", "market_failure"))]
+            WIKIPEDIA_TOPIC_CATEGORIES[:] = econ_cats or orig_cats
+            wk = fetch_wikipedia_econ_business_topic(history)
+            WIKIPEDIA_TOPIC_CATEGORIES[:] = orig_cats
+            if wk:
+                return wk
+
+    # Dedicated Business & Strategy (20,000+ Topics) mode
+    if "business" in RESEARCH_MODE.lower():
+        print("[1/6] Researching fresh Business & Strategy topic (Wikipedia + Business RSS)...")
+        if random.random() < 0.65:
+            orig_cats = list(WIKIPEDIA_TOPIC_CATEGORIES)
+            biz_cats = [c for c in orig_cats if any(k in c.lower() for k in ("business", "corporate", "entrepreneur", "finance", "invest"))]
+            WIKIPEDIA_TOPIC_CATEGORIES[:] = biz_cats or orig_cats
+            wk = fetch_wikipedia_econ_business_topic(history)
+            WIKIPEDIA_TOPIC_CATEGORIES[:] = orig_cats
+            if wk:
+                return wk
+
     # Classic Book / 20,000+ Economics & Business Knowledge Engine
     if "book" in RESEARCH_MODE.lower():
         # 50% of runs explore the 20,000+ Wikipedia Economics/Business/Finance graph so topics never run dry!
@@ -1248,7 +1272,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                     f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
                     f"eq=brightness=-0.08:contrast=1.06,"
                     f"drawbox=x=60:y=ih-150:w=iw-120:h=90:color=black@0.58:t=fill,"
-                    f"drawtext=text='CHAPTER {idx+1}  |  {hl}':fontcolor=white:fontsize=34:x=95:y=ih-122"
+                    f"drawtext=text='CHAPTER {idx+1}  -  {hl}':fontcolor=white:fontsize=34:x=95:y=h-122"
                 )
             else:
                 vf = (
