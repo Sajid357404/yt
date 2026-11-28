@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Zero-Cost, Zero-External-API-Key Auto-Research YouTube Shorts Pipeline (v4)
+Zero-Cost, Zero-External-API-Key Auto-Research YouTube Shorts Pipeline (v4.1)
 - Target length: ~55-60 seconds (145-165 spoken words, 8-9 fast-paced scenes)
 - Automatic live research: reads public finance/business RSS articles OR
   classic finance books OR a custom topic/URL you enter
 - Never repeats topics: tracks every used article/book in history.json
 - AI scriptwriter: uses GitHub Models (built-in GITHUB_TOKEN, $0, 0 API keys!)
+  with robust JSON extraction and clean article-to-script fallback
 - Voice + Captions: edge-tts neural voices + bold Shorts ASS captions
 - Visuals: Built-in dark-mode financial publication motion graphics (Pillow + FFmpeg)
 """
@@ -24,7 +25,7 @@ import textwrap
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Optional
+from typing import List
 
 import edge_tts
 import requests
@@ -40,7 +41,6 @@ VOICE = VOICE_RAW.split()[0]
 CHANNEL_NAME = os.getenv("CHANNEL_NAME", "").strip()
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()  # Optional
 
 OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", "output"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -50,7 +50,6 @@ VIDEO_WIDTH = 1080
 VIDEO_HEIGHT = 1920
 VIDEO_FPS = 30
 
-# Free public finance & business RSS feeds (no API key needed)
 FINANCE_RSS_FEEDS = [
     ("CNBC Personal Finance", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=21324812"),
     ("CNBC Business", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147"),
@@ -58,7 +57,6 @@ FINANCE_RSS_FEEDS = [
     ("Google News Business Strategy", "https://news.google.com/rss/search?q=how+company+makes+money+OR+business+strategy+earnings&hl=en-US&gl=US&ceid=US:en"),
 ]
 
-# Curated library of iconic finance & business book lessons (never repeats!)
 FINANCE_BOOK_LESSONS = [
     ("The Psychology of Money by Morgan Housel", "Why wealth is what you do NOT see — the difference between looking rich and being wealthy"),
     ("The Psychology of Money by Morgan Housel", "The power of compounding and why staying in the game beats chasing high returns"),
@@ -87,17 +85,17 @@ FINANCE_BOOK_LESSONS = [
 ]
 
 SCENE_PALETTES = [
-    {"bg_top": (10, 17, 32), "bg_bot": (17, 31, 56), "accent": (16, 185, 129)},   # Emerald
-    {"bg_top": (15, 23, 42), "bg_bot": (30, 41, 59), "accent": (245, 158, 11)},   # Gold
-    {"bg_top": (9, 20, 38),  "bg_bot": (19, 38, 66), "accent": (56, 189, 248)},   # Cyan
-    {"bg_top": (17, 24, 39), "bg_bot": (31, 41, 55), "accent": (52, 211, 153)},   # Mint
-    {"bg_top": (12, 18, 34), "bg_bot": (26, 35, 58), "accent": (251, 191, 36)},   # Amber
-    {"bg_top": (10, 22, 34), "bg_bot": (18, 42, 58), "accent": (45, 212, 191)},   # Teal
+    {"bg_top": (10, 17, 32), "bg_bot": (17, 31, 56), "accent": (16, 185, 129)},
+    {"bg_top": (15, 23, 42), "bg_bot": (30, 41, 59), "accent": (245, 158, 11)},
+    {"bg_top": (9, 20, 38),  "bg_bot": (19, 38, 66), "accent": (56, 189, 248)},
+    {"bg_top": (17, 24, 39), "bg_bot": (31, 41, 55), "accent": (52, 211, 153)},
+    {"bg_top": (12, 18, 34), "bg_bot": (26, 35, 58), "accent": (251, 191, 36)},
+    {"bg_top": (10, 22, 34), "bg_bot": (18, 42, 58), "accent": (45, 212, 191)},
 ]
 
 
 # ---------------------------------------------------------------------------
-# History Tracker (Prevents Repeating Any Article or Book Lesson)
+# History Tracker
 # ---------------------------------------------------------------------------
 def load_history() -> List[dict]:
     if HISTORY_FILE.exists():
@@ -121,7 +119,7 @@ def save_history(history: List[dict], key: str, title: str, source: str) -> None
 
 
 # ---------------------------------------------------------------------------
-# Step 1: Automatic Live Research (RSS Articles, Books, or Custom URL/Topic)
+# Step 1: Automatic Live Research
 # ---------------------------------------------------------------------------
 def _clean_html(raw: str) -> str:
     text = html.unescape(raw or "")
@@ -152,7 +150,6 @@ def fetch_article_excerpt(url: str, max_chars: int = 2400) -> str:
 def research_fresh_material(history: List[dict]) -> dict:
     used_keys = {h.get("key", "").lower() for h in history}
 
-    # Mode A: Custom URL or Custom Topic entered by user
     if CUSTOM_INPUT:
         if CUSTOM_INPUT.startswith(("http://", "https://")):
             print(f"[1/5] Reading custom article URL: {CUSTOM_INPUT}")
@@ -173,7 +170,6 @@ def research_fresh_material(history: List[dict]) -> dict:
             "raw_notes": f"Create a well-grounded 1-minute educational breakdown about: {CUSTOM_INPUT}",
         }
 
-    # Mode B: Classic Finance Book Lesson
     if "book" in RESEARCH_MODE.lower():
         print("[1/5] Picking a fresh classic finance book lesson...")
         unused = [
@@ -191,7 +187,6 @@ def research_fresh_material(history: List[dict]) -> dict:
             "raw_notes": f"Book: {book}. Core concept to teach clearly in 60 seconds: {lesson}. Explain how it works with a simple everyday example.",
         }
 
-    # Mode C: Live Finance & Business News RSS (Default)
     print("[1/5] Scanning live finance & business RSS feeds for a fresh article...")
     candidates = []
     feeds = list(FINANCE_RSS_FEEDS)
@@ -217,13 +212,7 @@ def research_fresh_material(history: List[dict]) -> dict:
                 if key in used_keys:
                     continue
                 candidates.append(
-                    {
-                        "key": key,
-                        "source_name": source_name,
-                        "title": title,
-                        "link": link,
-                        "desc": desc,
-                    }
+                    {"key": key, "source_name": source_name, "title": title, "link": link, "desc": desc}
                 )
         except Exception as exc:
             print(f"      Skipped feed '{source_name}': {exc}")
@@ -241,7 +230,6 @@ def research_fresh_material(history: List[dict]) -> dict:
             "raw_notes": notes,
         }
 
-    # Fallback to an unused book lesson if RSS is temporarily unreachable
     print("      RSS unreachable; falling back to a fresh finance book lesson.")
     book, lesson = random.choice(FINANCE_BOOK_LESSONS)
     return {
@@ -254,15 +242,70 @@ def research_fresh_material(history: List[dict]) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Step 2: Turn Research into a 1-Minute Script via GitHub Models ($0, No Key!)
+# Step 2: Turn Research into a 1-Minute Script via GitHub Models (with fallback)
 # ---------------------------------------------------------------------------
+def _extract_json_object(raw_text: str) -> dict:
+    cleaned = raw_text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        return json.loads(cleaned)
+    except Exception:
+        match = re.search(r"\{.*\}", cleaned, flags=re.S)
+        if not match:
+            raise ValueError(f"No JSON object found in model output: {cleaned[:200]!r}")
+        return json.loads(match.group(0))
+
+
+def _fallback_script_from_research(research: dict) -> dict:
+    """Zero-crash fallback that turns scraped article sentences into a ~55s script."""
+    print("      Using built-in article-to-script fallback so the video still renders cleanly.")
+    title = research["raw_title"][:62]
+    raw_text = re.sub(r"^(Headline|Summary|Article details):\s*", "", research["raw_notes"], flags=re.M)
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", raw_text) if len(s.strip()) > 25]
+
+    chosen = []
+    word_total = 0
+    for s in sentences:
+        w = len(s.split())
+        if word_total + w > 155 and len(chosen) >= 5:
+            break
+        chosen.append(s)
+        word_total += w
+
+    if len(chosen) < 4:
+        chosen = [
+            f"Here is a financial story worth understanding today: {research['raw_title']}.",
+            "Most people scroll past headlines like this without noticing the money lesson underneath.",
+            "Every major business and personal finance decision comes down to cash flow, risk management, and incentives.",
+            "When cash tightens or markets shift, companies and households with a safety buffer survive while overleveraged ones get squeezed.",
+            "That is why building an emergency fund and keeping fixed expenses manageable matters more than chasing hype.",
+            "Save this breakdown and follow for more simple daily explanations of how money and business really work.",
+        ]
+
+    scenes = []
+    for i, seg in enumerate(chosen[:9]):
+        hl = " ".join(seg.split()[:5]).rstrip(",.;:!?")
+        scenes.append({"headline": hl, "narration_segment": seg, "pexels_query": "finance"})
+
+    return {
+        "pillar": research["pillar"],
+        "topic": research["raw_title"][:80],
+        "title": title,
+        "description": f"Quick 1-minute breakdown based on {research['source_label']}. Educational content only — not financial advice.",
+        "hashtags": ["#PersonalFinance", "#BusinessNews", "#MoneyExplained", "#FinancialLiteracy", "#Shorts"],
+        "scenes": scenes,
+    }
+
+
 def generate_one_minute_script(research: dict) -> dict:
     if not GITHUB_TOKEN:
-        raise RuntimeError("Missing GITHUB_TOKEN. Ensure workflow has 'permissions: models: read'.")
+        print("[2/5] GITHUB_TOKEN missing; using fallback script builder.")
+        return _fallback_script_from_research(research)
 
     system_msg = (
         "You are an expert financial journalist and YouTube Shorts scriptwriter. "
-        "Always respond with strictly valid JSON and nothing else."
+        "Return ONLY a valid JSON object matching the schema."
     )
 
     user_msg = f"""
@@ -274,15 +317,15 @@ RESEARCH NOTES:
 {research["raw_notes"]}
 
 STRICT RULES:
-1. Total narration across all scenes MUST be between 145 and 165 words (so it runs ~55–60 seconds).
+1. Total narration across all scenes MUST be between 145 and 165 words (~55-60 seconds).
 2. Break the script into 8 or 9 short, punchy scenes (1 to 2 sentences per scene).
 3. Start Scene 1 with a sharp curiosity hook (never say "Hey guys" or "Welcome back").
-4. Explain the core money/business insight clearly in simple American English with a concrete real-world takeaway.
-5. NEVER invent statistics, fake dollar figures, or fake quotes not present in the research notes or basic math.
-6. Give educational context only — never personalized investment advice.
-7. Each scene needs a short, punchy 3-to-6 word visual headline card (`headline`).
+4. Explain the core money/business insight clearly in simple American English with a concrete takeaway.
+5. NEVER invent statistics, fake dollar figures, or fake quotes not in the research notes or basic math.
+6. Educational context only — never personalized investment advice.
+7. Each scene needs a short 3-to-6 word bold visual headline (`headline`).
 
-Return ONLY valid JSON with this exact structure:
+Return ONLY valid JSON:
 {{
   "pillar": "{research["pillar"]}",
   "topic": "Short topic summary",
@@ -299,18 +342,19 @@ Return ONLY valid JSON with this exact structure:
 }}
 """.strip()
 
-    models_to_try = ["openai/gpt-4o-mini", "openai/gpt-4o", "openai/gpt-4.1-mini"]
-    last_err = None
+    endpoints_and_models = [
+        ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
+        ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o"),
+        ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+    ]
 
-    for model_id in models_to_try:
+    for url, model_id in endpoints_and_models:
         try:
             print(f"[2/5] Writing 1-minute script via GitHub Models ({model_id})...")
             resp = requests.post(
-                "https://models.github.ai/inference/chat/completions",
+                url,
                 headers={
-                    "Accept": "application/vnd.github+json",
                     "Authorization": f"Bearer {GITHUB_TOKEN}",
-                    "X-GitHub-Api-Version": "2022-11-28",
                     "Content-Type": "application/json",
                 },
                 json={
@@ -319,29 +363,32 @@ Return ONLY valid JSON with this exact structure:
                         {"role": "system", "content": system_msg},
                         {"role": "user", "content": user_msg},
                     ],
+                    "response_format": {"type": "json_object"},
                     "temperature": 0.7,
                     "max_tokens": 1400,
                 },
                 timeout=60,
             )
             if resp.status_code != 200:
-                raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:250]}")
+                print(f"      HTTP {resp.status_code} from {model_id}: {resp.text[:220]}")
+                continue
+            if not resp.text.strip():
+                print(f"      Empty response body from {model_id}; trying next...")
+                continue
 
-            content = resp.json()["choices"][0]["message"]["content"].strip()
-            # Strip markdown fences if model wraps JSON
-            content = re.sub(r"^```(?:json)?\s*", "", content)
-            content = re.sub(r"\s*```$", "", content)
-            script = json.loads(content)
+            payload = resp.json()
+            content = payload["choices"][0]["message"]["content"]
+            script = _extract_json_object(content)
             if not script.get("scenes"):
-                raise ValueError("No scenes returned in JSON.")
+                raise ValueError("Model JSON had no scenes.")
+
             word_count = sum(len(s["narration_segment"].split()) for s in script["scenes"])
             print(f"      Generated {len(script['scenes'])} scenes | {word_count} words | Title: {script['title']}")
             return script
         except Exception as exc:
             print(f"      Model {model_id} failed ({exc}); trying next...")
-            last_err = exc
 
-    raise RuntimeError(f"GitHub Models script generation failed: {last_err}")
+    return _fallback_script_from_research(research)
 
 
 # ---------------------------------------------------------------------------
