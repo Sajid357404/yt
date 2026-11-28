@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
@@ -987,23 +988,41 @@
 
     function viewCustom() {
       return `
-        <div class="max-w-2xl glass rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 class="text-base font-bold text-white">Custom Research Studio</h2>
-          <p class="text-xs text-slate-400">Paste any public finance article URL, book title, or custom concept. Engine 2.0 will extract clean context, build a 4-act 1-minute script, and generate your upload package.</p>
+        <div class="max-w-2xl glass rounded-2xl p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-white">Custom Research &amp; Study Book Studio</h2>
+            <p class="text-xs text-slate-400 mt-1">Drop a textbook chapter / study notes file (PDF, TXT, MD) OR paste any URL/topic to turn it into a revision Short or 8–10 minute study video.</p>
+          </div>
           <form id="customResearchForm" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Input Type</label>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-custom-preset="https://www.investopedia.com/terms/c/compoundinterest.asp" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300">Sample URL</button>
-                <button type="button" data-custom-preset="The Psychology of Money: Compounding" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300">Sample Book</button>
-                <button type="button" data-custom-preset="How Costco makes most of its profit from memberships" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300">Sample Topic</button>
+            <div id="studyDropZone" class="rounded-2xl border-2 border-dashed border-slate-700 hover:border-emerald-500/70 bg-slate-950/60 p-5 text-center cursor-pointer transition">
+              <input id="studyFileInput" type="file" accept=".pdf,.txt,.md" class="hidden" />
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-2">
+                <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+              </div>
+              <div class="text-sm font-semibold text-white">Drop your Book Chapter or Study Notes here</div>
+              <div id="studyFileStatus" class="text-xs text-slate-400 mt-1">Supports PDF, TXT, or Markdown · Click or tap to browse</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Video Format</label>
+                <select id="customFormatSelect" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                  <option value="Long-Form (8-10 Min 16:9)">Long-Form Study Video (8–10 Min · 16:9)</option>
+                  <option value="Short (1-Min 9:16)">Quick Revision Short (1-Min · 9:16)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Topic / Chapter Focus (Optional)</label>
+                <input id="customTopicLabel" type="text" placeholder="e.g. Price Elasticity of Demand" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Article URL, Book Title, or Topic</label>
-              <textarea id="customInputBox" rows="3" required placeholder="e.g. How Visa makes money on every swipe, OR https://..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-semibold text-slate-300">Extracted Study Text, Article URL, or Custom Topic</label>
+                <button type="button" id="clearCustomBtn" class="text-[11px] text-slate-400 hover:text-white">Clear</button>
+              </div>
+              <textarea id="customInputBox" rows="5" required placeholder="Drop a PDF/TXT book chapter above, OR paste an article URL or topic here..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
             </div>
-            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">Research & Generate Custom Short</button>
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">Generate Study / Custom Video</button>
           </form>
         </div>`;
     }
@@ -1170,16 +1189,70 @@
 
       const customForm = document.getElementById("customResearchForm");
       if (customForm) {
-        document.querySelectorAll("[data-custom-preset]").forEach((b) => {
-          b.onclick = () => { document.getElementById("customInputBox").value = b.dataset.customPreset; };
-        });
+        const dropZone = document.getElementById("studyDropZone");
+        const fileInput = document.getElementById("studyFileInput");
+        const statusEl = document.getElementById("studyFileStatus");
+        const box = document.getElementById("customInputBox");
+        const topicLbl = document.getElementById("customTopicLabel");
+
+        const handleStudyFile = async (file) => {
+          if (!file) return;
+          statusEl.textContent = `Reading ${file.name}...`;
+          try {
+            let extracted = "";
+            if (file.name.toLowerCase().endsWith(".pdf")) {
+              if (typeof pdfjsLib === "undefined") throw new Error("PDF reader still loading — try again in 2 seconds.");
+              pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+              const buf = await file.arrayBuffer();
+              const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+              const maxPages = Math.min(pdf.numPages, 15);
+              for (let p = 1; p <= maxPages; p++) {
+                const page = await pdf.getPage(p);
+                const tc = await page.getTextContent();
+                extracted += tc.items.map((it) => it.str).join(" ") + "\n\n";
+                if (extracted.length > 11000) break;
+              }
+              statusEl.textContent = `Loaded ${file.name} (${maxPages}/${pdf.numPages} pages · ${Math.min(extracted.length, 11000)} chars)`;
+            } else {
+              extracted = await file.text();
+              statusEl.textContent = `Loaded ${file.name} (${Math.min(extracted.length, 11000)} chars)`;
+            }
+            const cleanName = file.name.replace(/\.(pdf|txt|md)$/i, "");
+            if (!topicLbl.value.trim()) topicLbl.value = cleanName;
+            box.value = `[STUDY_BOOK] ${topicLbl.value.trim() || cleanName}\n${extracted.trim().slice(0, 11000)}`;
+            showToast(`Extracted study text from ${file.name}!`, "success");
+          } catch (err) {
+            statusEl.textContent = "Could not read file — try TXT/MD or a text-based PDF.";
+            showToast(err.message || "File read failed", "error");
+          }
+        };
+
+        dropZone.onclick = () => fileInput.click();
+        fileInput.onchange = (e) => handleStudyFile(e.target.files[0]);
+        dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add("border-emerald-400"); };
+        dropZone.ondragleave = () => dropZone.classList.remove("border-emerald-400");
+        dropZone.ondrop = (e) => {
+          e.preventDefault();
+          dropZone.classList.remove("border-emerald-400");
+          handleStudyFile(e.dataTransfer.files[0]);
+        };
+        document.getElementById("clearCustomBtn").onclick = () => {
+          box.value = "";
+          topicLbl.value = "";
+          statusEl.textContent = "Supports PDF, TXT, or Markdown · Click or tap to browse";
+        };
         customForm.onsubmit = (e) => {
           e.preventDefault();
-          const val = document.getElementById("customInputBox").value.trim();
+          let val = box.value.trim();
           if (!val) return;
+          const focus = topicLbl.value.trim();
+          if (focus && !val.startsWith("[STUDY_BOOK]") && !val.startsWith("http")) {
+            val = `[STUDY_BOOK] ${focus}\n${val}`;
+          }
           triggerGeneration({
+            video_format: document.getElementById("customFormatSelect").value,
             research_mode: "Live Finance News (Auto)",
-            custom_input: val,
+            custom_input: val.slice(0, 11500),
             voice: state.config.defaultVoice,
             add_music: state.config.defaultMusic,
             channel_name: state.config.defaultChannel
