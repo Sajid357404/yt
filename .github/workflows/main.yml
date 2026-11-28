@@ -1,4 +1,4 @@
-name: Generate 1-Min Finance Short (Auto-Research)
+name: Finance Shorts Engine 2.0 (Auto-Research)
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
           - "Live Finance News (Auto)"
           - "Classic Finance Book Lesson (Auto)"
       custom_input:
-        description: "Optional: paste an article URL, book name, or topic (overrides auto)"
+        description: "Optional: paste an article URL, book title, or topic (overrides auto)"
         required: false
         type: string
         default: ""
@@ -36,7 +36,7 @@ on:
         type: string
         default: ""
 
-  # Uncomment these 3 lines later to auto-generate 2 Shorts every day
+  # Uncomment these 3 lines when ready for automatic 2x/day generation
   # (13:00 UTC = 7:00 PM Bangladesh Time | 16:00 UTC = 10:00 PM Bangladesh Time)
   # schedule:
   #   - cron: "0 13 * * *"
@@ -67,7 +67,7 @@ jobs:
       - name: Install Python packages
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Research & Generate 1-Minute Short
+      - name: Research, Generate & QA-Validate 1-Minute Short
         id: gen
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -80,21 +80,23 @@ jobs:
           OUTPUT_DIR: output
         run: python generate_short.py
 
-      - name: Save topic history (prevents repeats)
+      - name: Save analytics-ready topic history (prevents repeats)
         run: |
           if [ -f history.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add history.json
-            git diff --staged --quiet || git commit -m "chore: log generated short topic"
+            git diff --staged --quiet || git commit -m "chore: log generated short in history.json"
             git push
           fi
 
-      - name: Upload finished Short & Metadata
+      - name: Upload Complete YouTube Production Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.gen.outputs.artifact_slug || 'finance-short' }}-${{ github.run_number }}
           path: |
-            output/short_final.mp4
+            output/finance_short.mp4
+            output/youtube_upload_package.md
             output/metadata.md
+            output/history.json
           retention-days: 7
