@@ -36,11 +36,12 @@ on:
         type: string
         default: ""
 
-  # Uncomment these 3 lines when ready for automatic 2x/day generation
-  # (13:00 UTC = 7:00 PM Bangladesh Time | 16:00 UTC = 10:00 PM Bangladesh Time)
-  # schedule:
-  #   - cron: "0 13 * * *"
-  #   - cron: "0 16 * * *"
+  # Automatic 2x/day Schedule (Bangladesh Time = UTC+6):
+  #   13:00 UTC = 7:00 PM BDT  -> Live Finance News (Auto)
+  #   16:00 UTC = 10:00 PM BDT -> Classic Finance Book Lesson (Auto)
+  schedule:
+    - cron: "0 13 * * *"
+    - cron: "0 16 * * *"
 
 permissions:
   contents: write
@@ -72,7 +73,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          RESEARCH_MODE: ${{ github.event.inputs.research_mode || 'Live Finance News (Auto)' }}
+          RESEARCH_MODE: ${{ github.event.inputs.research_mode || (github.event.schedule == '0 16 * * *' && 'Classic Finance Book Lesson (Auto)' || 'Live Finance News (Auto)') }}
           CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
           SHORT_VOICE: ${{ github.event.inputs.voice || 'en-US-AndrewNeural' }}
           ADD_BG_MUSIC: ${{ github.event.inputs.add_music || 'true' }}
