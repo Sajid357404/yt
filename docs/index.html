@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Shorts Studio — Automated Media Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: { 950: '#070B14', 900: '#0B1120', 800: '#111827', 700: '#1E293B' },
+            brand: { 400: '#34D399', 500: '#10B981', 600: '#059669' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #070B14; color: #F1F5F9; }
+    .glass { background: rgba(17, 24, 39, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.14); }
+    .nav-item.active { background: rgba(16, 185, 129, 0.14); color: #34D399; border-color: rgba(16, 185, 129, 0.35); }
+    .pulse-dot { animation: pulseGlow 1.8s infinite; }
+    @keyframes pulseGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div class="flex min-h-screen">
+    <!-- Desktop Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-surface-900 border-r border-slate-800/80 flex flex-col">
+      <div class="px-5 py-5 border-b border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <i data-lucide="clapperboard" class="w-5 h-5 text-slate-950"></i>
+          </div>
+          <div>
+            <div class="text-sm font-bold tracking-tight text-white">Finance Shorts</div>
+            <div class="text-[11px] font-medium text-emerald-400">Studio Engine 2.0</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-800" aria-label="Close menu">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" id="navMenu">
+        <button data-view="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Dashboard</span>
+        </button>
+        <button data-view="generate" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i><span>Generate Video</span>
+        </button>
+        <button data-view="news" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="newspaper" class="w-4 h-4"></i><span>Live Finance News</span>
+        </button>
+        <button data-view="books" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i><span>Classic Book Lessons</span>
+        </button>
+        <button data-view="custom" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="search-code" class="w-4 h-4"></i><span>Custom Research</span>
+        </button>
+        <button data-view="history" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="activity" class="w-4 h-4"></i><span>Generation History</span>
+        </button>
+        <button data-view="library" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="film" class="w-4 h-4"></i><span>Video Library</span>
+        </button>
+        <button data-view="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-transparent text-slate-300 hover:bg-slate-800/70 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800/80">
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Connection</span>
+            <span id="connBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Demo Mode
+            </span>
+          </div>
+          <div id="connRepoLabel" class="text-xs text-slate-400 truncate">Sajid357404/yt · main.yml</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-black/60 hidden lg:hidden"></div>
+
+    <!-- Main Area -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-surface-950/85 backdrop-blur-md border-b border-slate-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" aria-label="Open menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-base sm:text-lg font-bold text-white truncate">Dashboard</h1>
+            <p id="pageSubtitle" class="text-xs text-slate-400 truncate">Control panel for your automated GitHub Actions Shorts engine</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="refreshAllBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Sync</span>
+          </button>
+          <button id="quickGenerateBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 transition">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i><span>New Short</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Active Run Monitor Banner -->
+      <div id="liveMonitorBanner" class="hidden mx-4 sm:mx-6 mt-4 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900 to-slate-900 border border-emerald-500/35 p-4 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="monitorDot" class="w-3 h-3 rounded-full bg-emerald-400 pulse-dot shrink-0"></span>
+            <div>
+              <div class="text-sm font-semibold text-white flex items-center gap-2">
+                <span id="monitorTitle">Workflow Queued...</span>
+                <span id="monitorStatusPill" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">queued</span>
+              </div>
+              <div id="monitorMeta" class="text-xs text-slate-400 mt-0.5">Elapsed: 0s · Auto-refreshing every 8s</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="monitorRunLink" href="https://github.com/Sajid357404/yt/actions" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>GitHub Run</span>
+            </a>
+            <button id="monitorInspectBtn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Open Files</span>
+            </button>
+          </div>
+        </div>
+        <div class="mt-3 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+          <div id="monitorProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500" style="width: 15%"></div>
+        </div>
+      </div>
+
+      <!-- Main Dynamic View Container -->
+      <main id="mainContent" class="flex-1 p-4 sm:p-6 space-y-6 pb-20 lg:pb-8"></main>
+    </div>
+  </div>
+
+  <!-- Artifact & YouTube Upload Package Modal -->
+  <div id="artifactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="bg-surface-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="modalTitle" class="text-base font-bold text-white truncate">Production Artifact & YouTube Upload Package</h2>
+          <p id="modalSub" class="text-xs text-slate-400 truncate">Ready for YouTube Studio</p>
+        </div>
+        <button id="closeArtifactModal" class="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // Finance Shorts Studio — Frontend Application State & Logic
+    // =========================================================================
+    const BOOK_CATALOG = [
+      { book: "The Psychology of Money", author: "Morgan Housel", lesson: "Wealth is what you do NOT see — looking rich vs. real financial freedom" },
+      { book: "The Psychology of Money", author: "Morgan Housel", lesson: "Room for error — why leaving a cash buffer beats fragile spreadsheets" },
+      { book: "The Intelligent Investor", author: "Benjamin Graham", lesson: "Mr. Market explained — treating stock swings as offers, not orders" },
+      { book: "The Intelligent Investor", author: "Benjamin Graham", lesson: "Margin of safety — why overpaying for a great business is still risky" },
+      { book: "The Simple Path to Wealth", author: "JL Collins", lesson: "Why low-cost index funds beat most active stock pickers over decades" },
+      { book: "Rich Dad Poor Dad", author: "Robert Kiyosaki", lesson: "Assets vs. liabilities — what puts cash in your pocket vs. takes it out" },
+      { book: "The Millionaire Next Door", author: "Thomas J. Stanley", lesson: "High income is not high net worth — playing defense with spending" },
+      { book: "I Will Teach You to Be Rich", author: "Ramit Sethi", lesson: "Automating savings and investments so good habits run without willpower" },
+      { book: "Atomic Habits", author: "James Clear", lesson: "How 1% daily money habits compound into massive 5-year gaps" },
+      { book: "Shoe Dog", author: "Phil Knight", lesson: "How early Nike survived cash-flow crunches while sales were exploding" },
+      { book: "The Little Book of Common Sense Investing", author: "John C. Bogle", lesson: "How a tiny 1% annual fee silently eats a huge share of lifetime gains" },
+      { book: "Your Money or Your Life", author: "Vicki Robin", lesson: "Calculating your real hourly wage in hours of life energy" },
+      { book: "Zero to One", author: "Peter Thiel", lesson: "Why competition shrinks profits while unique value creates lasting margins" },
+      { book: "Thinking, Fast and Slow", author: "Daniel Kahneman", lesson: "Loss aversion — why losing $100 hurts twice as much as gaining $100" },
+      { book: "Poor Charlie's Almanack", author: "Charlie Munger", lesson: "Inversion — avoid the habits that guarantee staying broke" },
+      { book: "The Richest Man in Babylon", author: "George S. Clason", lesson: "The timeless rule of keeping at least 10% of everything you earn" }
+    ];
+
+    const DEMO_HISTORY = [
+      {
+        id: "short-0003",
+        topic: "Why minimum credit card payments trap you for years",
+        title: "Why Minimum Credit Card Payments Trap You",
+        category: "FINANCE NEWS",
+        story_format: "Hidden Mechanism",
+        source: "CNBC Personal Finance",
+        source_url: "https://www.cnbc.com/personal-finance/",
+        duration_sec: 57.4,
+        generated_at_utc: "2026-11-28 06:45 UTC",
+        status: "success",
+        script: "Paying only the minimum on your credit card is one of the most expensive habits in personal finance. Most of that payment covers interest first, leaving your actual debt almost untouched month after month. Adding even $50 extra directly attacks the principal and cuts years off payoff time.",
+        upload_package: {
+          title: "Why Minimum Credit Card Payments Trap You",
+          description: "Paying only the minimum on a credit card keeps your balance alive for years. Here is the simple math behind how compounding interest works against you.\n\nSource: CNBC Personal Finance\nEducational content only — not financial advice.\n\n#PersonalFinance #CreditCards #MoneyExplained #Shorts",
+          tags: "personal finance, credit card debt, minimum payment trap, compound interest, money tips, financial literacy, finance shorts",
+          hashtags: "#PersonalFinance #CreditCards #MoneyExplained #Shorts",
+          category: "Education",
+          pinned_comment: "Have you ever checked how many years it takes to pay off a card at minimum payments? Drop your thoughts below.",
+          thumbnail: { text: "THE MINIMUM TRAP", concept: "Dark editorial finance graphic with high-contrast emerald highlight", subject: "Credit card statement math visual", composition: "Centered bold upper-third hook" }
+        }
+      },
+      {
+        id: "short-0002",
+        topic: "The Psychology of Money: Room for error",
+        title: "Why Rich People Keep Boring Cash Buffers",
+        category: "FINANCE BOOKS",
+        story_format: "Myth vs. Reality",
+        source: "The Psychology of Money by Morgan Housel",
+        source_url: null,
+        duration_sec: 58.9,
+        generated_at_utc: "2026-11-28 05:10 UTC",
+        status: "success",
+        script: "Most people think leaving cash uninvested is a waste. In The Psychology of Money, Morgan Housel explains why room for error is the single most underrated rule in personal finance. A safety buffer keeps you from selling good investments at the worst possible time.",
+        upload_package: {
+          title: "Why Rich People Keep Boring Cash Buffers",
+          description: "Why holding a cash reserve isn't wasted money — it's what lets compounding survive real-life surprises.\n\nInspired by The Psychology of Money by Morgan Housel.\nEducational content only — not financial advice.\n\n#WealthEducation #PsychologyOfMoney #PersonalFinance #Shorts",
+          tags: "psychology of money, morgan housel, emergency fund, room for error, wealth building, personal finance, finance books",
+          hashtags: "#WealthEducation #PsychologyOfMoney #PersonalFinance #Shorts",
+          category: "Education",
+          pinned_comment: "How many months of expenses do you aim to keep in your emergency buffer?",
+          thumbnail: { text: "WHY CASH WINS", concept: "Minimalist midnight navy & gold publication card", subject: "Safety buffer vs market crash visual", composition: "Bold 3-word stack, clean mobile contrast" }
+        }
+      },
+      {
+        id: "short-0001",
+        topic: "The Rule of 72 explained in 60 seconds",
+        title: "The Rule of 72: How Fast Does Money Double?",
+        category: "MONEY EXPLAINED",
+        story_format: "Practical Playbook",
+        source: "Custom topic: Rule of 72",
+        source_url: null,
+        duration_sec: 54.2,
+        generated_at_utc: "2026-11-27 16:00 UTC",
+        status: "success",
+        script: "Want to know how fast your money doubles without touching a financial calculator? Divide 72 by your annual return rate. At 6 percent, your money doubles in 12 years; at 9 percent, it drops to 8 years. It also works in reverse for inflation.",
+        upload_package: {
+          title: "The Rule of 72: How Fast Does Money Double?",
+          description: "Divide 72 by any interest rate to estimate how many years it takes to double your money — or how fast inflation cuts purchasing power in half.\n\nEducational content only — not financial advice.\n\n#CompoundInterest #MoneyMath #InvestingBasics #Shorts",
+          tags: "rule of 72, compound interest, money math, investing basics, inflation explained, financial literacy, shorts",
+          hashtags: "#CompoundInterest #MoneyMath #InvestingBasics #Shorts",
+          category: "Education",
+          pinned_comment: "Did you learn the Rule of 72 in school or on the internet?",
+          thumbnail: { text: "72 ÷ RATE = YEARS", concept: "Bold math formula hero card", subject: "Emerald compounding bar graphic", composition: "Large formula top-center, clear margins" }
+        }
+      }
+    ];
+
+    const DEMO_RUNS = [
+      { id: 9003, run_number: 7, name: "Finance Shorts Engine 2.0 (Auto-Research)", status: "completed", conclusion: "success", created_at: "2026-11-28T06:44:00Z", updated_at: "2026-11-28T06:45:12Z", html_url: "https://github.com/Sajid357404/yt/actions", demo_history_id: "short-0003" },
+      { id: 9002, run_number: 6, name: "Finance Shorts Engine 2.0 (Auto-Research)", status: "completed", conclusion: "success", created_at: "2026-11-28T05:09:00Z", updated_at: "2026-11-28T05:10:08Z", html_url: "https://github.com/Sajid357404/yt/actions", demo_history_id: "short-0002" },
+      { id: 9001, run_number: 5, name: "Finance Shorts Engine 2.0 (Auto-Research)", status: "completed", conclusion: "success", created_at: "2026-11-27T15:59:00Z", updated_at: "2026-11-27T16:00:05Z", html_url: "https://github.com/Sajid357404/yt/actions", demo_history_id: "short-0001" }
+    ];
+
+    const state = {
+      view: "dashboard",
+      config: {
+        workerUrl: "",
+        studioPin: "",
+        mode: "demo", // "demo" | "live"
+        defaultVoice: "en-US-AndrewNeural (American Male)",
+        defaultChannel: "",
+        defaultMusic: true,
+        autoRefresh: true
+      },
+      runs: [...DEMO_RUNS],
+      history: [...DEMO_HISTORY],
+      bookSearch: "",
+      libraryFilter: "ALL",
+      librarySearch: "",
+      activeMonitor: null,
+      pollTimer: null,
+      demoSimTimer: null,
+      blobUrls: []
+    };
+
+    // Safe localStorage helpers
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem("finance_shorts_studio_cfg_v2");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.config = { ...state.config, ...parsed };
+        }
+      } catch (_) {}
+    }
+    function saveConfig() {
+      try {
+        localStorage.setItem("finance_shorts_studio_cfg_v2", JSON.stringify(state.config));
+      } catch (_) {}
+    }
+
+    // Toast notification (never uses alert())
+    function showToast(message, type = "info") {
+      const box = document.getElementById("toastContainer");
+      const colors = {
+        success: "bg-emerald-950/95 border-emerald-500/40 text-emerald-200",
+        error: "bg-rose-950/95 border-rose-500/40 text-rose-200",
+        info: "bg-slate-900/95 border-slate-700 text-slate-200"
+      };
+      const el = document.createElement("div");
+      el.className = `px-4 py-3 rounded-xl border text-xs font-medium shadow-xl transition-opacity duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 3400);
+    }
+
+    function copyText(text, label = "Copied") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copied to clipboard`, "success")).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(`${label} copied to clipboard`, "success"); } catch (_) { showToast("Copy failed", "error"); }
+      ta.remove();
+    }
+
+    function formatDuration(startIso, endIso) {
+      if (!startIso) return "—";
+      const s = new Date(startIso).getTime();
+      const e = endIso ? new Date(endIso).getTime() : Date.now();
+      const sec = Math.max(0, Math.round((e - s) / 1000));
+      const m = Math.floor(sec / 60);
+      const rem = sec % 60;
+      return m > 0 ? `${m}m ${rem}s` : `${rem}s`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function updateConnectionBadge() {
+      const badge = document.getElementById("connBadge");
+      const isLive = state.config.mode === "live" && state.config.workerUrl;
+      if (isLive) {
+        badge.className = "inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live API`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Demo Mode`;
+      }
+    }
+
+    // =========================================================================
+    // Backend API Client (Cloudflare Worker Proxy)
+    // =========================================================================
+    async function workerFetch(endpoint, options = {}) {
+      const base = state.config.workerUrl.replace(/\/+$/, "");
+      if (!base) throw new Error("Configure your Cloudflare Worker URL in Settings first.");
+      const headers = {
+        "X-Studio-Pin": state.config.studioPin || "",
+        ...(options.headers || {})
+      };
+      const res = await fetch(`${base}${endpoint}`, { ...options, headers });
+      return res;
+    }
+
+    async function syncLiveData(silent = false) {
+      if (state.config.mode !== "live" || !state.config.workerUrl) {
+        if (!silent) showToast("Demo Mode active — add Worker URL in Settings for live GitHub sync", "info");
+        renderView();
+        return;
+      }
+      try {
+        const [runsRes, histRes] = await Promise.all([
+          workerFetch("/api/runs"),
+          workerFetch("/api/history")
+        ]);
+        if (!runsRes.ok) throw new Error(`Runs API error (${runsRes.status})`);
+        const runsData = await runsRes.json();
+        state.runs = runsData.runs || [];
+        if (histRes.ok) {
+          const histData = await histRes.json();
+          state.history = (histData.history || []).slice().reverse();
+        }
+        if (!silent) showToast("Synced live GitHub runs & history", "success");
+        renderView();
+      } catch (err) {
+        if (!silent) showToast(err.message || "Sync failed", "error");
+      }
+    }
+
+    // =========================================================================
+    // Trigger Workflow & Live Monitoring
+    // =========================================================================
+    async function triggerGeneration(payload) {
+      if (state.config.mode === "live" && state.config.workerUrl) {
+        try {
+          showToast("Dispatching GitHub Actions workflow...", "info");
+          const res = await workerFetch("/api/dispatch", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `Dispatch failed (${res.status})`);
+          showToast("Workflow started! Monitoring live status...", "success");
+          startLivePolling(payload.custom_input || payload.research_mode);
+        } catch (err) {
+          showToast(err.message || "Failed to start workflow", "error");
+        }
+        return;
+      }
+
+      // Interactive Demo Mode simulation so every button works in preview!
+      showToast("Demo Preview: simulating a real Engine 2.0 generation run...", "info");
+      startDemoSimulation(payload);
+    }
+
+    function startLivePolling(label) {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      const startedAt = Date.now();
+      state.activeMonitor = { label, status: "queued", conclusion: null, startedAt, runId: null, htmlUrl: "https://github.com/Sajid357404/yt/actions" };
+      renderMonitorBanner();
+
+      state.pollTimer = setInterval(async () => {
+        try {
+          const res = await workerFetch("/api/runs");
+          if (!res.ok) return;
+          const { runs } = await res.json();
+          state.runs = runs || [];
+          const latest = state.runs[0];
+          if (latest && new Date(latest.created_at).getTime() >= startedAt - 15000) {
+            state.activeMonitor.runId = latest.id;
+            state.activeMonitor.status = latest.status;
+            state.activeMonitor.conclusion = latest.conclusion;
+            state.activeMonitor.htmlUrl = latest.html_url;
+            if (latest.status === "completed") {
+              clearInterval(state.pollTimer);
+              state.pollTimer = null;
+              await syncLiveData(true);
+              showToast(latest.conclusion === "success" ? "Video ready! Click Open Files to preview & download." : "Workflow failed — check GitHub Run link.", latest.conclusion === "success" ? "success" : "error");
+            }
+          }
+          renderMonitorBanner();
+          if (state.view === "history" || state.view === "dashboard") renderView();
+        } catch (_) {}
+      }, 8000);
+    }
+
+    function startDemoSimulation(payload) {
+      if (state.demoSimTimer) clearInterval(state.demoSimTimer);
+      const startedAt = Date.now();
+      const label = payload.custom_input || payload.research_mode;
+      const newId = `short-000${state.history.length + 1}`;
+      const newRunId = 9000 + state.runs.length + 1;
+      state.activeMonitor = { label, status: "queued", conclusion: null, startedAt, runId: newRunId, demoId: newId, htmlUrl: "https://github.com/Sajid357404/yt/actions" };
+      renderMonitorBanner();
+
+      let step = 0;
+      state.demoSimTimer = setInterval(() => {
+        step++;
+        if (step === 1) {
+          state.activeMonitor.status = "in_progress";
+          renderMonitorBanner();
+        } else if (step >= 3) {
+          clearInterval(state.demoSimTimer);
+          state.demoSimTimer = null;
+          state.activeMonitor.status = "completed";
+          state.activeMonitor.conclusion = "success";
+          const title = payload.custom_input ? payload.custom_input.slice(0, 56) : (payload.research_mode.includes("Book") ? "The Simple Path To Wealth Explained" : "How Compounding Beats Market Timing");
+          const item = {
+            id: newId,
+            topic: title,
+            title,
+            category: payload.custom_input ? "CUSTOM RESEARCH" : (payload.research_mode.includes("Book") ? "FINANCE BOOKS" : "FINANCE NEWS"),
+            story_format: "Case Study Breakdown",
+            source: payload.custom_input || payload.research_mode,
+            source_url: payload.custom_input && payload.custom_input.startsWith("http") ? payload.custom_input : null,
+            duration_sec: 56.8,
+            generated_at_utc: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
+            status: "success",
+            script: `Generated preview script for "${title}". Hook, context, real-world finance story, and practical payoff synced to 1080x1920 vertical visuals.`,
+            upload_package: {
+              title,
+              description: `A 1-minute finance breakdown on ${title}.\n\nSource: ${payload.custom_input || payload.research_mode}\nEducational content only — not financial advice.\n\n#PersonalFinance #FinancialLiteracy #MoneyTips #Shorts`,
+              tags: "personal finance, money tips, financial literacy, wealth education, business explained, finance shorts",
+              hashtags: "#PersonalFinance #FinancialLiteracy #MoneyTips #Shorts",
+              category: "Education",
+              pinned_comment: `What stood out most to you about "${title}"? Let's discuss below.`,
+              thumbnail: { text: title.slice(0, 22).toUpperCase(), concept: "High-contrast dark publication hero card", subject: "Bold financial headline + trend accent", composition: "Mobile-first upper third" }
+            }
+          };
+          state.history.unshift(item);
+          state.runs.unshift({
+            id: newRunId,
+            run_number: (state.runs[0]?.run_number || 7) + 1,
+            name: "Finance Shorts Engine 2.0 (Auto-Research)",
+            status: "completed",
+            conclusion: "success",
+            created_at: new Date(startedAt).toISOString(),
+            updated_at: new Date().toISOString(),
+            html_url: "https://github.com/Sajid357404/yt/actions",
+            demo_history_id: newId
+          });
+          renderMonitorBanner();
+          renderView();
+          showToast("Demo run completed! Click 'Open Files' to inspect the upload package.", "success");
+        }
+      }, 1800);
+    }
+
+    function renderMonitorBanner() {
+      const banner = document.getElementById("liveMonitorBanner");
+      if (!state.activeMonitor) { banner.classList.add("hidden"); return; }
+      banner.classList.remove("hidden");
+      const m = state.activeMonitor;
+      const elapsed = Math.round((Date.now() - m.startedAt) / 1000);
+      const statusText = m.status === "completed" ? (m.conclusion || "completed") : m.status;
+      document.getElementById("monitorTitle").textContent = `Generating: ${m.label}`;
+      document.getElementById("monitorStatusPill").textContent = statusText;
+      document.getElementById("monitorMeta").textContent = `Elapsed: ${elapsed}s · ${m.status === "completed" ? "Finished" : "Auto-refreshing"}`;
+      document.getElementById("monitorRunLink").href = m.htmlUrl;
+
+      const bar = document.getElementById("monitorProgressBar");
+      const dot = document.getElementById("monitorDot");
+      const btn = document.getElementById("monitorInspectBtn");
+
+      if (m.status === "queued") { bar.style.width = "22%"; btn.classList.add("hidden"); }
+      else if (m.status === "in_progress") { bar.style.width = "65%"; btn.classList.add("hidden"); }
+      else {
+        bar.style.width = "100%";
+        dot.classList.remove("pulse-dot");
+        if (m.conclusion === "success") {
+          btn.classList.remove("hidden");
+          btn.onclick = () => m.demoId ? openDemoArtifactModal(m.demoId) : openLiveArtifactModal(m.runId);
+        }
+      }
+    }
+
+    // =========================================================================
+    // Artifact Retrieval, In-Browser ZIP Unzip & Upload Package Inspector
+    // =========================================================================
+    function clearBlobUrls() {
+      state.blobUrls.forEach((u) => URL.revokeObjectURL(u));
+      state.blobUrls = [];
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      state.blobUrls.push(url);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function parseUploadPackageMd(md) {
+      const sec = (letter) => {
+        const re = new RegExp(`## ${letter}\\.[^\\n]*\\n([\\s\\S]*?)(?=\\n## [A-I]\\.|$)`);
+        const m = md.match(re);
+        return m ? m[1].trim() : "";
+      };
+      return {
+        title: sec("A"),
+        description: sec("B"),
+        tags: sec("C"),
+        hashtags: sec("D"),
+        category: sec("E"),
+        pinned_comment: sec("F"),
+        thumbnail_raw: sec("G"),
+        source_raw: sec("H"),
+        checklist_raw: sec("I")
+      };
+    }
+
+    async function openLiveArtifactModal(runId) {
+      clearBlobUrls();
+      const modal = document.getElementById("artifactModal");
+      const body = document.getElementById("modalBody");
+      document.getElementById("modalTitle").textContent = `Loading Run #${runId} Artifact...`;
+      document.getElementById("modalSub").textContent = "Fetching & unpacking ZIP securely via Cloudflare Worker";
+      body.innerHTML = `<div class="py-12 text-center text-sm text-slate-400">Downloading artifact ZIP from GitHub Actions...</div>`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      try {
+        const artRes = await workerFetch(`/api/runs/${runId}/artifacts`);
+        if (!artRes.ok) throw new Error(`Could not list artifacts (${artRes.status})`);
+        const { artifacts } = await artRes.json();
+        const art = (artifacts || []).find((a) => !a.expired);
+        if (!art) throw new Error("No active (non-expired) artifact found for this run.");
+
+        document.getElementById("modalTitle").textContent = art.name;
+        document.getElementById("modalSub").textContent = `Size: ${(art.size_in_bytes / (1024 * 1024)).toFixed(2)} MB · Extracting files in browser...`;
+
+        const zipRes = await workerFetch(`/api/artifacts/${art.id}/zip`);
+        if (!zipRes.ok) throw new Error(`Artifact ZIP download failed (${zipRes.status})`);
+        const buf = await zipRes.arrayBuffer();
+        const zip = await JSZip.loadAsync(buf);
+
+        const files = {};
+        for (const [name, entry] of Object.entries(zip.files)) {
+          if (entry.dir) continue;
+          const base = name.split("/").pop();
+          if (base.endsWith(".mp4")) {
+            files.mp4 = await entry.async("blob");
+            files.mp4Name = base;
+          } else if (base === "youtube_upload_package.md") {
+            files.uploadMd = await entry.async("string");
+          } else if (base === "metadata.md") {
+            files.metadataMd = await entry.async("string");
+          } else if (base === "history.json") {
+            files.historyJson = await entry.async("string");
+          }
+        }
+
+        renderArtifactModalContent(art.name, files);
+      } catch (err) {
+        body.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/50 border border-rose-500/30 text-sm text-rose-200">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function openDemoArtifactModal(historyId) {
+      clearBlobUrls();
+      const item = state.history.find((h) => h.id === historyId) || state.history[0];
+      const pkg = item.upload_package || {};
+      const uploadMd = `# YouTube Upload Package\n\n## A. VIDEO TITLE\n${pkg.title || item.title}\n\n## B. VIDEO DESCRIPTION\n${pkg.description || item.script}\n\n## C. YOUTUBE TAGS\n${pkg.tags || "personal finance, money tips"}\n\n## D. HASHTAGS\n${pkg.hashtags || "#PersonalFinance #Shorts"}\n\n## E. VIDEO CATEGORY\n${pkg.category || "Education"}\n\n## F. PINNED COMMENT\n${pkg.pinned_comment || "What is your biggest takeaway?"}\n\n## G. THUMBNAIL INFORMATION\n- Suggested Text: ${pkg.thumbnail?.text || item.title.toUpperCase()}\n- Visual Concept: ${pkg.thumbnail?.concept || "Dark editorial card"}\n\n## H. SOURCE INFORMATION\n- Source: ${item.source}\n- URL: ${item.source_url || "Book / Custom Concept"}\n\n## I. UPLOAD CHECKLIST\n- Filename: finance_short.mp4\n- Duration: ${item.duration_sec}s\n- Resolution: 1080 x 1920 (9:16)`;
+      const metadataMd = `# ${item.title}\n- Category: ${item.category}\n- Source: ${item.source}\n- Duration: ${item.duration_sec}s\n\n## Script\n${item.script}`;
+      renderArtifactModalContent(item.title, {
+        isDemo: true,
+        uploadMd,
+        metadataMd,
+        historyJson: JSON.stringify(state.history, null, 2)
+      });
+      const modal = document.getElementById("artifactModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function renderArtifactModalContent(title, files) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSub").textContent = files.isDemo
+        ? "Demo Artifact Preview · Connect your Cloudflare Worker in Settings to stream real GitHub MP4 artifacts"
+        : "Extracted live from GitHub Actions Artifact · Ready for YouTube Studio";
+
+      const parsed = files.uploadMd ? parseUploadPackageMd(files.uploadMd) : null;
+      let videoBlock = "";
+      if (files.mp4) {
+        const mp4Url = URL.createObjectURL(files.mp4);
+        state.blobUrls.push(mp4Url);
+        videoBlock = `<video controls playsinline class="w-full max-h-[380px] rounded-xl bg-black border border-slate-800 mx-auto" src="${mp4Url}"></video>`;
+      } else {
+        videoBlock = `
+          <div class="rounded-xl bg-gradient-to-br from-slate-900 to-emerald-950/60 border border-slate-800 p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-3"><i data-lucide="video" class="w-6 h-6"></i></div>
+            <div class="text-sm font-semibold text-white">1080 × 1920 Vertical MP4 Preview</div>
+            <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">In Live Mode, your real rendered <code class="text-emerald-300">finance_short.mp4</code> from GitHub Actions streams right inside this player.</p>
+          </div>`;
+      }
+
+      const body = document.getElementById("modalBody");
+      body.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <div class="lg:col-span-2 space-y-3">
+            ${videoBlock}
+            <div class="grid grid-cols-2 gap-2">
+              <button id="dlMp4Btn" ${files.mp4 ? "" : "disabled"} class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold ${files.mp4 ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950" : "bg-slate-800 text-slate-500 cursor-not-allowed"} transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i><span>MP4 Video</span>
+              </button>
+              <button id="dlUploadMdBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Upload Pkg</span>
+              </button>
+              <button id="dlMetaBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition">
+                <i data-lucide="file-code" class="w-3.5 h-3.5"></i><span>metadata.md</span>
+              </button>
+              <button id="dlHistBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition">
+                <i data-lucide="database" class="w-3.5 h-3.5"></i><span>history.json</span>
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-3 space-y-3">
+            ${parsed ? `
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">YouTube Title</span>
+                  <button data-copy-field="title" class="text-xs text-slate-400 hover:text-white flex items-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i>Copy</button>
+                </div>
+                <div class="text-sm font-semibold text-white">${escapeHtml(parsed.title)}</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Description</span>
+                  <button data-copy-field="description" class="text-xs text-slate-400 hover:text-white flex items-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i>Copy</button>
+                </div>
+                <pre class="text-xs text-slate-300 whitespace-pre-wrap font-sans leading-relaxed">${escapeHtml(parsed.description)}</pre>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">YouTube Tags (Comma-Separated)</span>
+                  <button data-copy-field="tags" class="text-xs text-slate-400 hover:text-white flex items-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i>Copy</button>
+                </div>
+                <div class="text-xs text-slate-300">${escapeHtml(parsed.tags)}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Pinned Comment</span>
+                    <button data-copy-field="pinned" class="text-xs text-slate-400 hover:text-white flex items-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i>Copy</button>
+                  </div>
+                  <div class="text-xs text-slate-300">${escapeHtml(parsed.pinned_comment)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400 block mb-1">Category & Hashtags</span>
+                  <div class="text-xs text-white font-medium">${escapeHtml(parsed.category)}</div>
+                  <div class="text-xs text-sky-300 mt-1">${escapeHtml(parsed.hashtags)}</div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Source & Upload Checklist</span>
+                <pre class="text-xs text-slate-300 whitespace-pre-wrap font-sans leading-relaxed">${escapeHtml(parsed.source_raw + "\n\n" + parsed.checklist_raw)}</pre>
+              </div>
+            ` : `<div class="text-sm text-slate-400">No youtube_upload_package.md found in this artifact.</div>`}
+          </div>
+        </div>`;
+
+      if (files.mp4) {
+        document.getElementById("dlMp4Btn").onclick = () => downloadBlob(files.mp4, files.mp4Name || "finance_short.mp4");
+      }
+      document.getElementById("dlUploadMdBtn").onclick = () => downloadBlob(new Blob([files.uploadMd || ""], { type: "text/markdown" }), "youtube_upload_package.md");
+      document.getElementById("dlMetaBtn").onclick = () => downloadBlob(new Blob([files.metadataMd || ""], { type: "text/markdown" }), "metadata.md");
+      document.getElementById("dlHistBtn").onclick = () => downloadBlob(new Blob([files.historyJson || "[]"], { type: "application/json" }), "history.json");
+
+      if (parsed) {
+        body.querySelectorAll("[data-copy-field]").forEach((btn) => {
+          btn.onclick = () => {
+            const k = btn.dataset.copyField;
+            if (k === "title") copyText(parsed.title, "Title");
+            if (k === "description") copyText(parsed.description, "Description");
+            if (k === "tags") copyText(parsed.tags, "YouTube Tags");
+            if (k === "pinned") copyText(parsed.pinned_comment, "Pinned Comment");
+          };
+        });
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // View Renderers (All 8 Requested Studio Sections)
+    // =========================================================================
+    const VIEW_META = {
+      dashboard: ["Dashboard", "Overview of your automated Finance Shorts Engine 2.0"],
+      generate: ["Generate Video", "Dispatch your GitHub Actions workflow with custom controls"],
+      news: ["Live Finance News", "Automated CNBC & Google News RSS discovery + 7-factor scoring"],
+      books: ["Classic Book Lessons", "60-concept library across iconic finance & business books"],
+      custom: ["Custom Research", "Turn any article URL, book title, or topic into a 1-minute Short"],
+      history: ["Generation History", "Real-time GitHub Actions run status, duration, and artifacts"],
+      library: ["Video Library", "Completed Shorts, upload packages, and history.json archive"],
+      settings: ["Settings", "Connect your secure Cloudflare Worker backend & defaults"]
+    };
+
+    function switchView(view) {
+      state.view = view;
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+      const [t, sub] = VIEW_META[view] || VIEW_META.dashboard;
+      document.getElementById("pageTitle").textContent = t;
+      document.getElementById("pageSubtitle").textContent = sub;
+      closeMobileSidebar();
+      renderView();
+    }
+
+    function renderView() {
+      const main = document.getElementById("mainContent");
+      if (state.view === "dashboard") main.innerHTML = viewDashboard();
+      else if (state.view === "generate") main.innerHTML = viewGenerate();
+      else if (state.view === "news") main.innerHTML = viewNews();
+      else if (state.view === "books") main.innerHTML = viewBooks();
+      else if (state.view === "custom") main.innerHTML = viewCustom();
+      else if (state.view === "history") main.innerHTML = viewHistory();
+      else if (state.view === "library") main.innerHTML = viewLibrary();
+      else if (state.view === "settings") main.innerHTML = viewSettings();
+      bindViewEvents();
+      lucide.createIcons();
+    }
+
+    function viewDashboard() {
+      const total = state.history.length;
+      const successes = state.runs.filter((r) => r.conclusion === "success").length;
+      const rate = state.runs.length ? Math.round((successes / state.runs.length) * 100) : 100;
+      const latest = state.history[0];
+
+      return `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="glass rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Total Shorts Logged</div>
+            <div class="text-2xl font-extrabold text-white mt-1">${total}</div>
+            <div class="text-[11px] text-emerald-400 mt-1">Tracked in history.json</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Workflow Success Rate</div>
+            <div class="text-2xl font-extrabold text-white mt-1">${rate}%</div>
+            <div class="text-[11px] text-slate-400 mt-1">${successes}/${state.runs.length} recent runs</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Operating Cost</div>
+            <div class="text-2xl font-extrabold text-emerald-400 mt-1">$0/mo</div>
+            <div class="text-[11px] text-slate-400 mt-1">GitHub Pages + Actions + CF</div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-medium">Engine Status</div>
+            <div class="text-2xl font-extrabold text-white mt-1">v2.0</div>
+            <div class="text-[11px] text-sky-400 mt-1">1080×1920 · QA-Gated</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3"><i data-lucide="newspaper" class="w-5 h-5"></i></div>
+              <h3 class="text-sm font-bold text-white">Live Finance News</h3>
+              <p class="text-xs text-slate-400 mt-1">Scans CNBC & Google News RSS, scores top stories, and builds a fresh 1-min Short.</p>
+            </div>
+            <button data-quick-mode="Live Finance News (Auto)" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Generate News Short</button>
+          </div>
+          <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+              <h3 class="text-sm font-bold text-white">Classic Book Lesson</h3>
+              <p class="text-xs text-slate-400 mt-1">Picks an unused lesson from 60 timeless personal finance & business book principles.</p>
+            </div>
+            <button data-quick-mode="Classic Finance Book Lesson (Auto)" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Generate Book Short</button>
+          </div>
+          <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3"><i data-lucide="search-code" class="w-5 h-5"></i></div>
+              <h3 class="text-sm font-bold text-white">Custom URL / Topic</h3>
+              <p class="text-xs text-slate-400 mt-1">Paste any public finance article URL, book title, or custom topic to produce on demand.</p>
+            </div>
+            <button data-goto="custom" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Open Custom Research</button>
+          </div>
+        </div>
+
+        ${latest ? `
+          <div class="glass rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Latest Generated Short</span>
+                <h3 class="text-base font-bold text-white mt-0.5">${escapeHtml(latest.title)}</h3>
+              </div>
+              <button data-inspect-demo="${latest.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition">
+                <i data-lucide="package-open" class="w-4 h-4"></i><span>View Upload Package</span>
+              </button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(latest.script)}</p>
+            <div class="flex flex-wrap gap-2 mt-3 text-[11px] text-slate-400">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">${escapeHtml(latest.category)}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">${escapeHtml(latest.source)}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">${latest.duration_sec}s</span>
+            </div>
+          </div>` : ""}`;
+    }
+
+    function viewGenerate() {
+      return `
+        <div class="max-w-2xl glass rounded-2xl p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-white">Production Controls</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Matches your existing <code class="text-emerald-300">.github/workflows/main.yml</code> inputs.</p>
+          </div>
+          <form id="generateForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Research Mode</label>
+              <select id="genMode" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <option value="Live Finance News (Auto)">Live Finance News (Auto)</option>
+                <option value="Classic Finance Book Lesson (Auto)">Classic Finance Book Lesson (Auto)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Optional Custom Input (Article URL, Book Title, or Topic)</label>
+              <input id="genCustom" type="text" placeholder="Leave blank for auto-research, or paste URL / topic..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Narration Voice</label>
+                <select id="genVoice" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                  <option value="en-US-AndrewNeural (American Male)" ${state.config.defaultVoice.includes("Andrew") ? "selected" : ""}>American Male (Andrew)</option>
+                  <option value="en-US-AvaNeural (American Female)" ${state.config.defaultVoice.includes("Ava") ? "selected" : ""}>American Female (Ava)</option>
+                  <option value="en-GB-RyanNeural (British Male)" ${state.config.defaultVoice.includes("Ryan") ? "selected" : ""}>British Male (Ryan)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Optional Channel Watermark</label>
+                <input id="genChannel" type="text" value="${escapeHtml(state.config.defaultChannel)}" placeholder="e.g. MONEY BRIEF" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="genMusic" type="checkbox" ${state.config.defaultMusic ? "checked" : ""} class="w-4 h-4 rounded border-slate-600 bg-slate-950 text-emerald-500 focus:ring-emerald-500" />
+              <span class="text-xs text-slate-300 font-medium">Include subtle copyright-free ambient background music (-14 LUFS mastered)</span>
+            </label>
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i><span>Generate Video</span>
+            </button>
+          </form>
+        </div>`;
+    }
+
+    function viewNews() {
+      const feeds = [
+        { name: "CNBC Personal Finance", type: "RSS Feed", focus: "Credit cards, debt, savings, taxes, retirement" },
+        { name: "CNBC Business", type: "RSS Feed", focus: "Earnings, corporate strategy, market moves" },
+        { name: "Google News Personal Finance", type: "RSS Feed", focus: "Broad US/UK consumer money stories" },
+        { name: "Google News Business Strategy", type: "RSS Feed", focus: "How companies make money & case studies" }
+      ];
+      return `
+        <div class="glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Live Finance News Engine</h2>
+            <p class="text-xs text-slate-400 mt-1">Scores candidates on 7 criteria, filters clickbait & duplicates via Jaccard similarity, and preserves original source URLs.</p>
+          </div>
+          <button data-quick-mode="Live Finance News (Auto)" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Generate Live News Short</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${feeds.map((f) => `
+            <div class="glass rounded-2xl p-4 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="rss" class="w-4 h-4"></i></div>
+              <div>
+                <div class="text-sm font-bold text-white">${f.name}</div>
+                <div class="text-xs text-slate-400 mt-0.5">${f.focus}</div>
+                <span class="inline-block mt-2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-emerald-300">Active · Free RSS</span>
+              </div>
+            </div>`).join("")}
+        </div>`;
+    }
+
+    function viewBooks() {
+      const q = state.bookSearch.toLowerCase();
+      const filtered = BOOK_CATALOG.filter((b) => `${b.book} ${b.author} ${b.lesson}`.toLowerCase().includes(q));
+      return `
+        <div class="flex flex-col sm:flex-row gap-3 justify-between">
+          <input id="bookSearchInput" type="text" value="${escapeHtml(state.bookSearch)}" placeholder="Search books, authors, or concepts..." class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <button data-quick-mode="Classic Finance Book Lesson (Auto)" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shrink-0 transition">Auto-Pick Unused Book Lesson</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${filtered.map((b) => `
+            <div class="glass rounded-2xl p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-amber-400">${escapeHtml(b.book)} · ${escapeHtml(b.author)}</div>
+                <div class="text-sm font-medium text-white mt-1">${escapeHtml(b.lesson)}</div>
+              </div>
+              <button data-book-topic="${escapeHtml(`${b.book} by ${b.author}: ${b.lesson}`)}" class="self-start px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition">Generate This Lesson</button>
+            </div>`).join("")}
+        </div>`;
+    }
+
+    function viewCustom() {
+      return `
+        <div class="max-w-2xl glass rounded-2xl p-5 sm:p-6 space-y-4">
+          <h2 class="text-base font-bold text-white">Custom Research Studio</h2>
+          <p class="text-xs text-slate-400">Paste any public finance article URL, book title, or custom concept. Engine 2.0 will extract clean context, build a 4-act 1-minute script, and generate your upload package.</p>
+          <form id="customResearchForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Input Type</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-custom-preset="https://www.investopedia.com/terms/c/compoundinterest.asp" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300">Sample URL</button>
+                <button type="button" data-custom-preset="The Psychology of Money: Compounding" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300">Sample Book</button>
+                <button type="button" data-custom-preset="How Costco makes most of its profit from memberships" class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300">Sample Topic</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Article URL, Book Title, or Topic</label>
+              <textarea id="customInputBox" rows="3" required placeholder="e.g. How Visa makes money on every swipe, OR https://..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">Research & Generate Custom Short</button>
+          </form>
+        </div>`;
+    }
+
+    function viewHistory() {
+      const badge = (r) => {
+        if (r.status !== "completed") return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300">${r.status}</span>`;
+        if (r.conclusion === "success") return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300">success</span>`;
+        return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300">${r.conclusion || "failed"}</span>`;
+      };
+      return `
+        <div class="glass rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white">GitHub Actions Workflow Runs</h2>
+            <button id="refreshRunsBtn" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold">Refresh Now</button>
+          </div>
+          <div class="divide-y divide-slate-800/80">
+            ${state.runs.map((r) => `
+              <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-semibold text-white truncate">#${r.run_number} · ${escapeHtml(r.name)}</span>
+                    ${badge(r)}
+                  </div>
+                  <div class="text-xs text-slate-400 mt-0.5">Started: ${new Date(r.created_at).toLocaleString()} · Duration: ${formatDuration(r.created_at, r.status === "completed" ? r.updated_at : null)}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="${r.html_url}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200">Logs</a>
+                  ${r.conclusion === "success" ? `<button data-open-run="${r.id}" data-demo-id="${r.demo_history_id || ""}" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Files & Upload Pkg</button>` : ""}
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function viewLibrary() {
+      const cats = ["ALL", "FINANCE NEWS", "FINANCE BOOKS", "MONEY EXPLAINED", "CUSTOM RESEARCH"];
+      const q = state.librarySearch.toLowerCase();
+      const items = state.history.filter((h) => {
+        const matchCat = state.libraryFilter === "ALL" || (h.category || "").toUpperCase() === state.libraryFilter;
+        const matchQ = !q || `${h.title} ${h.topic} ${h.source}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      return `
+        <div class="flex flex-col sm:flex-row gap-3 justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map((c) => `<button data-lib-cat="${c}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.libraryFilter === c ? "bg-emerald-500 text-slate-950" : "bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800"}">${c}</button>`).join("")}
+          </div>
+          <input id="libSearchInput" type="text" value="${escapeHtml(state.librarySearch)}" placeholder="Filter library..." class="sm:w-64 rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${items.length ? items.map((h) => `
+            <div class="glass rounded-2xl p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">${escapeHtml(h.category || "FINANCE")}</span>
+                  <span class="text-[11px] text-slate-400">${escapeHtml(h.generated_at_utc || "")}</span>
+                </div>
+                <h3 class="text-sm font-bold text-white mt-2">${escapeHtml(h.title || h.topic)}</h3>
+                <div class="text-xs text-slate-400 mt-1 truncate">Source: ${escapeHtml(h.source || "Recorded in history.json")}</div>
+                <div class="text-[11px] text-slate-500 mt-1">Duration: ${h.duration_sec || "—"}s · Format: ${escapeHtml(h.story_format || "Standard")}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+                <span class="text-[11px] text-emerald-400 font-medium">Ready for YouTube Studio</span>
+                <button data-inspect-demo="${h.id}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-xs font-semibold text-slate-200 transition">Open Package</button>
+              </div>
+            </div>`).join("") : `<div class="col-span-full glass rounded-2xl p-8 text-center text-sm text-slate-400">No videos match this filter yet.</div>`}
+        </div>`;
+    }
+
+    function viewSettings() {
+      return `
+        <div class="max-w-2xl glass rounded-2xl p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-white">Studio Backend & Defaults</h2>
+            <p class="text-xs text-slate-400 mt-1">Your GitHub token lives ONLY as an encrypted secret inside Cloudflare Workers — never in this browser.</p>
+          </div>
+          <form id="settingsForm" class="space-y-4">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-set-mode="demo" class="py-2.5 rounded-xl text-xs font-bold border transition ${state.config.mode === "demo" ? "bg-amber-500/20 border-amber-400 text-amber-200" : "bg-slate-900 border-slate-800 text-slate-400"}">Demo Preview Mode</button>
+              <button type="button" data-set-mode="live" class="py-2.5 rounded-xl text-xs font-bold border transition ${state.config.mode === "live" ? "bg-emerald-500/20 border-emerald-400 text-emerald-200" : "bg-slate-900 border-slate-800 text-slate-400"}">Live Cloudflare API Mode</button>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Cloudflare Worker URL</label>
+              <input id="cfgWorkerUrl" type="url" value="${escapeHtml(state.config.workerUrl)}" placeholder="https://finance-shorts-studio-api.your-name.workers.dev" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Studio PIN (matches STUDIO_PIN secret in Cloudflare)</label>
+              <input id="cfgStudioPin" type="password" value="${escapeHtml(state.config.studioPin)}" placeholder="Enter your Studio PIN" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Default Voice</label>
+                <select id="cfgVoice" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white">
+                  <option value="en-US-AndrewNeural (American Male)" ${state.config.defaultVoice.includes("Andrew") ? "selected" : ""}>American Male (Andrew)</option>
+                  <option value="en-US-AvaNeural (American Female)" ${state.config.defaultVoice.includes("Ava") ? "selected" : ""}>American Female (Ava)</option>
+                  <option value="en-GB-RyanNeural (British Male)" ${state.config.defaultVoice.includes("Ryan") ? "selected" : ""}>British Male (Ryan)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Default Channel Watermark</label>
+                <input id="cfgChannel" type="text" value="${escapeHtml(state.config.defaultChannel)}" placeholder="Optional brand label" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Save Settings</button>
+              <button type="button" id="testWorkerBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Test Worker Health</button>
+            </div>
+          </form>
+        </div>`;
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll("[data-quick-mode]").forEach((btn) => {
+        btn.onclick = () => triggerGeneration({
+          research_mode: btn.dataset.quickMode,
+          custom_input: "",
+          voice: state.config.defaultVoice,
+          add_music: state.config.defaultMusic,
+          channel_name: state.config.defaultChannel
+        });
+      });
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.onclick = () => switchView(btn.dataset.goto);
+      });
+      document.querySelectorAll("[data-inspect-demo]").forEach((btn) => {
+        btn.onclick = () => openDemoArtifactModal(btn.dataset.inspectDemo);
+      });
+      document.querySelectorAll("[data-open-run]").forEach((btn) => {
+        btn.onclick = () => {
+          if (state.config.mode === "live" && state.config.workerUrl) openLiveArtifactModal(btn.dataset.openRun);
+          else openDemoArtifactModal(btn.dataset.demoId);
+        };
+      });
+
+      const genForm = document.getElementById("generateForm");
+      if (genForm) {
+        genForm.onsubmit = (e) => {
+          e.preventDefault();
+          triggerGeneration({
+            research_mode: document.getElementById("genMode").value,
+            custom_input: document.getElementById("genCustom").value.trim(),
+            voice: document.getElementById("genVoice").value,
+            add_music: document.getElementById("genMusic").checked,
+            channel_name: document.getElementById("genChannel").value.trim()
+          });
+        };
+      }
+
+      const bookSearch = document.getElementById("bookSearchInput");
+      if (bookSearch) {
+        bookSearch.oninput = (e) => { state.bookSearch = e.target.value; renderView(); };
+      }
+      document.querySelectorAll("[data-book-topic]").forEach((btn) => {
+        btn.onclick = () => triggerGeneration({
+          research_mode: "Classic Finance Book Lesson (Auto)",
+          custom_input: btn.dataset.bookTopic,
+          voice: state.config.defaultVoice,
+          add_music: state.config.defaultMusic,
+          channel_name: state.config.defaultChannel
+        });
+      });
+
+      const customForm = document.getElementById("customResearchForm");
+      if (customForm) {
+        document.querySelectorAll("[data-custom-preset]").forEach((b) => {
+          b.onclick = () => { document.getElementById("customInputBox").value = b.dataset.customPreset; };
+        });
+        customForm.onsubmit = (e) => {
+          e.preventDefault();
+          const val = document.getElementById("customInputBox").value.trim();
+          if (!val) return;
+          triggerGeneration({
+            research_mode: "Live Finance News (Auto)",
+            custom_input: val,
+            voice: state.config.defaultVoice,
+            add_music: state.config.defaultMusic,
+            channel_name: state.config.defaultChannel
+          });
+        };
+      }
+
+      const refreshRunsBtn = document.getElementById("refreshRunsBtn");
+      if (refreshRunsBtn) refreshRunsBtn.onclick = () => syncLiveData(false);
+
+      document.querySelectorAll("[data-lib-cat]").forEach((b) => {
+        b.onclick = () => { state.libraryFilter = b.dataset.libCat; renderView(); };
+      });
+      const libSearch = document.getElementById("libSearchInput");
+      if (libSearch) libSearch.oninput = (e) => { state.librarySearch = e.target.value; renderView(); };
+
+      const settingsForm = document.getElementById("settingsForm");
+      if (settingsForm) {
+        document.querySelectorAll("[data-set-mode]").forEach((b) => {
+          b.onclick = () => { state.config.mode = b.dataset.setMode; saveConfig(); updateConnectionBadge(); renderView(); };
+        });
+        settingsForm.onsubmit = (e) => {
+          e.preventDefault();
+          state.config.workerUrl = document.getElementById("cfgWorkerUrl").value.trim();
+          state.config.studioPin = document.getElementById("cfgStudioPin").value.trim();
+          state.config.defaultVoice = document.getElementById("cfgVoice").value;
+          state.config.defaultChannel = document.getElementById("cfgChannel").value.trim();
+          if (state.config.workerUrl) state.config.mode = "live";
+          saveConfig();
+          updateConnectionBadge();
+          showToast("Studio settings saved!", "success");
+          if (state.config.mode === "live") syncLiveData(false);
+        };
+        document.getElementById("testWorkerBtn").onclick = async () => {
+          const url = document.getElementById("cfgWorkerUrl").value.trim().replace(/\/+$/, "");
+          if (!url) { showToast("Enter your Cloudflare Worker URL first", "error"); return; }
+          try {
+            const res = await fetch(`${url}/api/health`);
+            const data = await res.json();
+            if (res.ok && data.ok) showToast(`Connected to ${data.repo} (${data.workflow})!`, "success");
+            else showToast("Worker responded with an error", "error");
+          } catch (_) {
+            showToast("Could not reach Worker URL (check deployment & CORS)", "error");
+          }
+        };
+      }
+    }
+
+    // Mobile Sidebar Helpers
+    function openMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("-translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.remove("hidden");
+    }
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.add("-translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.add("hidden");
+    }
+
+    // Init
+    loadConfig();
+    updateConnectionBadge();
+    document.getElementById("openSidebarBtn").onclick = openMobileSidebar;
+    document.getElementById("closeSidebarBtn").onclick = closeMobileSidebar;
+    document.getElementById("sidebarBackdrop").onclick = closeMobileSidebar;
+    document.getElementById("refreshAllBtn").onclick = () => syncLiveData(false);
+    document.getElementById("quickGenerateBtn").onclick = () => switchView("generate");
+    document.getElementById("closeArtifactModal").onclick = () => {
+      document.getElementById("artifactModal").classList.add("hidden");
+      document.getElementById("artifactModal").classList.remove("flex");
+      clearBlobUrls();
+    };
+    document.querySelectorAll(".nav-item").forEach((b) => {
+      b.onclick = () => switchView(b.dataset.view);
+    });
+    renderView();
+    if (state.config.mode === "live" && state.config.workerUrl) syncLiveData(true);
+  </script>
+</body>
+</html>
