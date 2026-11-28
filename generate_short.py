@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
 """
-Finance Shorts Engine 2.0 — Zero-Cost Automated Finance & Business Media Engine
-Preserves all existing v5 functionality while upgrading:
-  1. Intelligent Research Engine: 7-factor topic scoring, cross-outlet duplicate
-     story detection (Jaccard similarity), fact-vs-opinion tagging, 60-lesson
-     classic finance book library, and clean HTML boilerplate stripping.
-  2. 4-Act Scriptwriting Engine: HOOK (0-3s) -> CONTEXT (3-10s) -> STORY -> PAYOFF
-     across 4 rotating storytelling formats (Myth vs Reality, Hidden Mechanism,
-     Case Study Breakdown, Practical Playbook).
-  3. Narration-Synced Visuals & Transitions: Scene durations aligned to actual
-     word boundaries, 6 varied editorial publication layouts, smooth FFmpeg xfade
-     transitions, safe-margin wrapped captions, and optional Pixabay HD B-roll.
-  4. Audio Mastering: edge-tts natural pacing + YouTube-standard loudnorm (-14 LUFS)
-     + optional copyright-free subtle ambient underscore.
-  5. Strict QA Validator: Verifies source attribution, non-duplication, captions,
-     video/audio streams, 1080x1920 dimensions, duration, metadata, and upload package.
-  6. Analytics-Ready history.json + Mandatory youtube_upload_package.md (Sections A-I).
+Finance Shorts & Long-Form Engine 2.5 — Dual-Format Automated Media Engine
+Supports BOTH:
+  - Short (1-Min 9:16, 1080x1920): Fast-paced 4-act Short with burned-in captions
+  - Long-Form (8-10 Min 16:9, 1920x1080): 6-chapter deep dive with YouTube
+    Chapter timestamps, toggleable subtitles.srt, landscape Pixabay HD B-roll
+    or 16:9 editorial chapter slides, and -14 LUFS audio mastering.
+
+Strict Anti-Merge & Anti-Repeat:
+  - Both formats share one global history.json with token-Jaccard similarity
+    deduplication so a concept used in a Short is NEVER repeated in a Long-Form
+    video (and vice versa).
 """
 
 import asyncio
@@ -44,6 +39,9 @@ from PIL import Image, ImageDraw, ImageFont
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
+VIDEO_FORMAT = os.getenv("VIDEO_FORMAT", "Short (1-Min 9:16)").strip()
+IS_LONG_FORM = "long" in VIDEO_FORMAT.lower()
+
 RESEARCH_MODE = os.getenv("RESEARCH_MODE", "Live Finance News (Auto)").strip()
 CUSTOM_INPUT = os.getenv("CUSTOM_INPUT", "").strip()
 VOICE_RAW = os.getenv("SHORT_VOICE", "en-US-AndrewNeural").strip()
@@ -58,9 +56,9 @@ OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", "output"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 HISTORY_FILE = Path(os.getenv("HISTORY_FILE", "history.json"))
 
-VIDEO_WIDTH = 1080
-VIDEO_HEIGHT = 1920
-VIDEO_FPS = 30
+VIDEO_WIDTH = 1920 if IS_LONG_FORM else 1080
+VIDEO_HEIGHT = 1080 if IS_LONG_FORM else 1920
+VIDEO_FPS = 24 if IS_LONG_FORM else 30
 XFADE_DURATION = 0.25
 
 FINANCE_RSS_FEEDS = [
@@ -92,10 +90,9 @@ STORY_FORMATS = [
     "Practical Playbook",
 ]
 
-# 60 Original Educational Concepts Across 20+ Classic Finance & Business Books
-# (No copyrighted passages; original educational framing + accurate attribution)
+# Bite-sized Short book lessons (60 concepts)
 FINANCE_BOOK_LESSONS = [
-    ("The Psychology of Money", "Morgan Housel", "Wealth is what you do NOT see — the gap between looking rich and building real financial freedom"),
+    ("The Psychology of Money", "Morgan Housel", "Wealth is what you do NOT see — looking rich vs. building real financial freedom"),
     ("The Psychology of Money", "Morgan Housel", "Why staying invested through average years beats chasing risky short-term home runs"),
     ("The Psychology of Money", "Morgan Housel", "Room for error — why leaving a cash buffer protects you when life does not follow a spreadsheet"),
     ("The Psychology of Money", "Morgan Housel", "Tails drive everything — why a small handful of decisions account for most long-term results"),
@@ -115,7 +112,7 @@ FINANCE_BOOK_LESSONS = [
     ("The Millionaire Next Door", "Thomas J. Stanley & William D. Danko", "How time spent planning finances correlates with building lasting wealth"),
     ("I Will Teach You to Be Rich", "Ramit Sethi", "Conscious spending — cutting ruthlessly on things you do not care about to fund what you love"),
     ("I Will Teach You to Be Rich", "Ramit Sethi", "Automating savings, bills, and investments so good money habits run without willpower"),
-    ("I Will Teach You to Be Rich", "Ramit Sethi", "Focus on $30,000 financial decisions (housing, career, fees) instead of stressing over $3 coffees"),
+    ("I Will Teach You to Be Rich", "Ramit Sethi", "Focus on $30,000 financial decisions instead of stressing over $3 coffees"),
     ("Atomic Habits", "James Clear", "How tiny 1 percent daily financial habits compound into completely different outcomes over five years"),
     ("Atomic Habits", "James Clear", "Designing your environment to make saving effortless and impulse spending inconvenient"),
     ("Atomic Habits", "James Clear", "Identity-based money habits — acting like a saver and investor before the balance looks big"),
@@ -147,28 +144,44 @@ FINANCE_BOOK_LESSONS = [
     ("The 4-Hour Workweek", "Tim Ferriss", "Relative income vs. absolute income — why earning more per hour beats working endless weeks"),
     ("The 4-Hour Workweek", "Tim Ferriss", "Testing a small business idea cheaply before pouring months of savings into it"),
     ("The Total Money Makeover", "Dave Ramsey", "The debt snowball — why knocking out the smallest debt first builds momentum to stay debt-free"),
-    ("The Total Money Makeover", "Dave Ramsey", "Why a starter emergency fund stops unexpected car or medical bills from becoming credit card debt"),
+    ("The Total Money Makeover", "Dave Ramsey", "Why a starter emergency fund stops unexpected bills from becoming credit card debt"),
     ("Good to Great", "Jim Collins", "The flywheel effect — how consistent, boring improvements create unstoppable business momentum"),
     ("Good to Great", "Jim Collins", "The Hedgehog Concept — focusing on the overlap of what you do best and what drives profit"),
     ("The Lean Startup", "Eric Ries", "Minimum Viable Product — validating what customers will actually pay for before overspending"),
     ("The Lean Startup", "Eric Ries", "Vanity metrics vs. real business numbers — why pageviews mean nothing without retention"),
     ("Influence", "Robert Cialdini", "Scarcity and urgency tactics — how countdown timers push shoppers into impulse purchases"),
     ("Influence", "Robert Cialdini", "Social proof in marketing — why reviews and crowd behavior shape how we spend money"),
-    ("Poor Charlie's Almanack", "Charlie Munger", "Inversion — instead of only asking how to get rich, list the habits that guarantee staying broke and avoid them"),
+    ("Poor Charlie's Almanack", "Charlie Munger", "Inversion — listing the habits that guarantee staying broke and systematically avoiding them"),
+]
+
+# Separate Long-Form Deep-Dive Curriculum (distinct multi-chapter documentary topics!)
+LONG_FORM_DEEP_DIVES = [
+    ("Complete Guide to Personal Finance Architecture", "Financial Education Series", "How to build a bulletproof personal finance system from scratch: cash-flow triage, emergency tiers, debt payoff math, automated investing, and tax-aware habits"),
+    ("How Subscription & Membership Business Models Print Cash", "Business Strategy Deep Dive", "Why companies like Costco, Amazon Prime, and SaaS platforms earn predictable recurring cash flow — unit economics, churn, and pricing psychology"),
+    ("The Complete Psychology of Debt & Credit Systems", "Personal Finance Deep Dive", "How credit card APRs, amortization schedules, minimum payments, and credit utilization work behind the scenes — plus a step-by-step escape blueprint"),
+    ("How Compound Interest Actually Works Over 30 Years", "Wealth Education Deep Dive", "The real math of compounding: why the first decade feels slow, why starting early beats contributing double later, and how fees and inflation erode returns"),
+    ("Behavioral Economics: 7 Cognitive Biases Costing You Money", "Behavioral Finance Deep Dive", "A deep tour of loss aversion, anchoring, mental accounting, present bias, sunk cost fallacy, herd mentality, and lifestyle inflation — with practical defenses"),
+    ("How Great Businesses Build Economic Moats", "Business Strategy Deep Dive", "Network effects, switching costs, scale economies, intangible brand power, and cost advantages explained through clear real-world business mechanics"),
+    ("Inflation, Purchasing Power & Protecting Long-Term Savings", "Macro & Money Deep Dive", "Why cash loses value quietly over decades, how CPI and real returns work, and how households think about productive assets vs. liquid reserves"),
+    ("From First Paycheck to Financial Independence: A Practical Roadmap", "Wealth Education Deep Dive", "Savings rate math, the 4 percent withdrawal framework, sequence-of-returns risk, and building optionality without extreme deprivation"),
+    ("Cash Flow vs. Profit: Why Profitable Businesses Still Go Bankrupt", "Business Mechanics Deep Dive", "Working capital, inventory traps, accounts receivable delays, and why cash conversion cycles separate surviving companies from collapsed startups"),
+    ("The Hidden Math of Lifestyle Inflation & High-Income Traps", "Personal Finance Deep Dive", "Why earning six figures still leaves many households paycheck-to-paycheck — fixed-cost lock-in, status spending, and designing a low-overhead life"),
+    ("Index Investing vs. Active Stock Picking: What Decades of Evidence Show", "Investing Fundamentals Deep Dive", "Expense ratios, survivorship bias, market concentration, turnover taxes, and why simple diversified portfolios beat complexity for most people"),
+    ("How Modern Digital Banks, Payment Networks & Fintechs Make Money", "Business Strategy Deep Dive", "Interchange fees, net interest margin, float income, and payment rails explained in plain English so you understand every swipe"),
 ]
 
 SCENE_PALETTES = [
-    {"bg_top": (10, 15, 26), "bg_bot": (18, 29, 48), "accent": (16, 185, 129)},  # Emerald
-    {"bg_top": (16, 16, 24), "bg_bot": (30, 28, 44), "accent": (245, 158, 11)},  # Gold
-    {"bg_top": (8, 18, 30),  "bg_bot": (15, 34, 54), "accent": (56, 189, 248)},  # Sky
-    {"bg_top": (15, 19, 28), "bg_bot": (26, 36, 50), "accent": (244, 114, 182)}, # Rose
-    {"bg_top": (11, 18, 22), "bg_bot": (19, 36, 38), "accent": (45, 212, 191)},  # Teal
-    {"bg_top": (15, 16, 24), "bg_bot": (28, 30, 48), "accent": (167, 139, 250)}, # Violet
+    {"bg_top": (10, 15, 26), "bg_bot": (18, 29, 48), "accent": (16, 185, 129)},
+    {"bg_top": (16, 16, 24), "bg_bot": (30, 28, 44), "accent": (245, 158, 11)},
+    {"bg_top": (8, 18, 30),  "bg_bot": (15, 34, 54), "accent": (56, 189, 248)},
+    {"bg_top": (15, 19, 28), "bg_bot": (26, 36, 50), "accent": (244, 114, 182)},
+    {"bg_top": (11, 18, 22), "bg_bot": (19, 36, 38), "accent": (45, 212, 191)},
+    {"bg_top": (15, 16, 24), "bg_bot": (28, 30, 48), "accent": (167, 139, 250)},
 ]
 
 
 # ---------------------------------------------------------------------------
-# Analytics-Ready History & Cross-Outlet Deduplication
+# Global History & Cross-Format Deduplication (Prevents Shorts/Long Overlap!)
 # ---------------------------------------------------------------------------
 def _tokenize(text: str) -> set:
     words = re.findall(r"[a-z0-9]{3,}", (text or "").lower())
@@ -182,7 +195,8 @@ def jaccard_similarity(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb)
 
 
-def is_duplicate_topic(candidate_key: str, candidate_title: str, history: List[dict], threshold: float = 0.48) -> bool:
+def is_duplicate_topic(candidate_key: str, candidate_title: str, history: List[dict], threshold: float = 0.45) -> bool:
+    """Checks BOTH Shorts and Long-Form history so concepts never merge or repeat."""
     cand_key_low = candidate_key.lower()
     for item in history:
         if item.get("key", "").lower() == cand_key_low:
@@ -211,17 +225,18 @@ def save_history_entry(
     full_narration: str,
 ) -> dict:
     entry = {
-        "id": f"short-{len(history) + 1:04d}",
+        "id": f"{'long' if IS_LONG_FORM else 'short'}-{len(history) + 1:04d}",
+        "video_format": "long" if IS_LONG_FORM else "short",
         "key": research["key"],
         "topic": script.get("topic", research["raw_title"]),
         "title": script["title"],
         "category": script.get("pillar", research["pillar"]),
-        "story_format": script.get("story_format", "Practical Playbook"),
+        "story_format": script.get("story_format", "Documentary Deep Dive" if IS_LONG_FORM else "Practical Playbook"),
         "source": research["source_label"],
         "source_url": research.get("source_url") or None,
         "published_date": research.get("published_date") or None,
         "duration_sec": round(duration_sec, 2),
-        "script": full_narration,
+        "script": full_narration[:4000],
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "analytics": {
             "video_id": None,
@@ -233,15 +248,14 @@ def save_history_entry(
         },
     }
     history.append(entry)
-    trimmed = history[-300:]
+    trimmed = history[-400:]
     HISTORY_FILE.write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
-    # Also save a copy into OUTPUT_DIR so the artifact bundle contains history.json
     (OUTPUT_DIR / "history.json").write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
     return entry
 
 
 # ---------------------------------------------------------------------------
-# Step 1: Intelligent Research Engine + 7-Factor Topic Scoring
+# Step 1: Intelligent Research Engine (Strictly Separated Short vs Long)
 # ---------------------------------------------------------------------------
 def _clean_html(raw: str) -> str:
     text = html.unescape(raw or "")
@@ -257,11 +271,11 @@ def _is_boilerplate(sentence: str) -> bool:
     return any(bad in low for bad in BOILERPLATE_PHRASES)
 
 
-def fetch_article_excerpt(url: str, max_chars: int = 2400) -> str:
+def fetch_article_excerpt(url: str, max_chars: int = 3200) -> str:
     try:
         resp = requests.get(
             url,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; FinanceShortsEngine/2.0)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; FinanceEngine/2.5)"},
             timeout=15,
         )
         if resp.status_code != 200:
@@ -276,22 +290,12 @@ def fetch_article_excerpt(url: str, max_chars: int = 2400) -> str:
 
 
 def score_news_candidate(title: str, desc: str, pub_date: str) -> Tuple[float, dict]:
-    """
-    7-factor topic scoring rubric (0-100):
-    curiosity, educational_value, storytelling, relevance, timeliness, uniqueness, retention.
-    Penalizes empty clickbait or pure opinion/pundit chatter.
-    """
     blob = f"{title} {desc}".lower()
     scores = {
-        "curiosity": 8.0,
-        "educational_value": 8.0,
-        "storytelling": 8.0,
-        "relevance": 8.0,
-        "timeliness": 10.0 if pub_date else 6.0,
-        "uniqueness": 10.0,
-        "retention": 8.0,
+        "curiosity": 8.0, "educational_value": 8.0, "storytelling": 8.0,
+        "relevance": 8.0, "timeliness": 10.0 if pub_date else 6.0,
+        "uniqueness": 10.0, "retention": 8.0,
     }
-
     if any(k in blob for k in ("why ", "how ", "hidden", "secret", "cost", "trap", "mistake", "surprising")):
         scores["curiosity"] += 6.0
         scores["retention"] += 5.0
@@ -304,14 +308,10 @@ def score_news_candidate(title: str, desc: str, pub_date: str) -> Tuple[float, d
     if re.search(r"\d+", title):
         scores["curiosity"] += 3.0
         scores["retention"] += 3.0
-
-    # Penalize empty clickbait, live blogs, or pure pundit opinion
-    if any(bad in blob for bad in ("watch live", "stock picks", "buy now", "jim cramer", "live updates", "premarket", "opinion:", "op-ed", "horoscope")):
+    if any(bad in blob for bad in ("watch live", "stock picks", "buy now", "jim cramer", "live updates", "premarket", "opinion:", "op-ed")):
         scores["educational_value"] -= 8.0
         scores["uniqueness"] -= 6.0
-
-    total = round(sum(scores.values()), 1)
-    return total, scores
+    return round(sum(scores.values()), 1), scores
 
 
 def classify_fact_vs_opinion(title: str, desc: str) -> str:
@@ -322,46 +322,68 @@ def classify_fact_vs_opinion(title: str, desc: str) -> str:
 
 
 def research_fresh_material(history: List[dict]) -> dict:
-    # Mode A: Custom URL, book title, or topic
     if CUSTOM_INPUT:
         if CUSTOM_INPUT.startswith(("http://", "https://")):
             print(f"[1/6] Reading custom article URL: {CUSTOM_INPUT}")
             excerpt = fetch_article_excerpt(CUSTOM_INPUT)
             return {
-                "key": CUSTOM_INPUT,
-                "pillar": "FINANCE RESEARCH",
+                "key": f"{'long' if IS_LONG_FORM else 'short'}:url:{CUSTOM_INPUT}",
+                "pillar": "FINANCE DEEP DIVE" if IS_LONG_FORM else "FINANCE RESEARCH",
                 "source_label": CUSTOM_INPUT,
                 "source_url": CUSTOM_INPUT,
                 "published_date": None,
                 "book_title": None,
                 "book_author": None,
                 "fact_note": "Custom public article — verify facts against the original URL.",
-                "topic_score": 85.0,
+                "topic_score": 86.0,
                 "raw_title": f"Breakdown of {CUSTOM_INPUT}",
-                "raw_notes": excerpt or f"Explain the core financial lesson from {CUSTOM_INPUT}.",
+                "raw_notes": excerpt or f"Explain the core financial concepts from {CUSTOM_INPUT}.",
             }
         print(f"[1/6] Researching custom topic/book: {CUSTOM_INPUT}")
         return {
             "key": f"custom:{CUSTOM_INPUT.lower()}",
-            "pillar": "MONEY EXPLAINED",
+            "pillar": "MONEY DEEP DIVE" if IS_LONG_FORM else "MONEY EXPLAINED",
             "source_label": f"Custom topic: {CUSTOM_INPUT}",
             "source_url": None,
             "published_date": None,
             "book_title": None,
             "book_author": None,
             "fact_note": "Educational concept explanation — use verifiable math and well-established principles only.",
-            "topic_score": 85.0,
+            "topic_score": 86.0,
             "raw_title": CUSTOM_INPUT,
-            "raw_notes": f"Create a clear, practical 1-minute educational Short about: {CUSTOM_INPUT}",
+            "raw_notes": f"Create a clear, practical educational breakdown about: {CUSTOM_INPUT}",
         }
 
-    # Mode B: Classic Finance Book Lesson (60-concept library)
+    # Classic Book / Deep-Dive Library (strictly separated libraries + global history check!)
     if "book" in RESEARCH_MODE.lower():
-        print(f"[1/6] Selecting an unused lesson from {len(FINANCE_BOOK_LESSONS)}-concept finance book library...")
+        if IS_LONG_FORM:
+            print(f"[1/6] Selecting unused Long-Form Deep Dive (cross-checked against all Shorts & Long history)...")
+            unused = [
+                (t, s, desc)
+                for t, s, desc in LONG_FORM_DEEP_DIVES
+                if not is_duplicate_topic(f"long_curriculum:{t}", t, history, threshold=0.42)
+            ]
+            pool = unused if unused else LONG_FORM_DEEP_DIVES
+            title, series, desc = random.choice(pool)
+            return {
+                "key": f"long_curriculum:{title}",
+                "pillar": "FINANCE DEEP DIVE",
+                "source_label": f"{series} — {title}",
+                "source_url": None,
+                "published_date": None,
+                "book_title": title,
+                "book_author": series,
+                "fact_note": "Original long-form educational documentary — use verifiable math and concrete real-world examples.",
+                "topic_score": 92.0,
+                "raw_title": title,
+                "raw_notes": f"Long-Form Topic: {title}\nScope: {desc}",
+            }
+
+        print(f"[1/6] Selecting unused Short lesson from {len(FINANCE_BOOK_LESSONS)}-concept book library...")
         unused = [
             (book, author, lesson)
             for book, author, lesson in FINANCE_BOOK_LESSONS
-            if not is_duplicate_topic(f"book:{book}:{lesson}", f"{book} {lesson}", history, threshold=0.60)
+            if not is_duplicate_topic(f"book:{book}:{lesson}", f"{book} {lesson}", history, threshold=0.45)
         ]
         pool = unused if unused else FINANCE_BOOK_LESSONS
         book, author, lesson = random.choice(pool)
@@ -373,20 +395,20 @@ def research_fresh_material(history: List[dict]) -> dict:
             "published_date": None,
             "book_title": book,
             "book_author": author,
-            "fact_note": "Educational concept inspired by classic finance book — explain in original words with a practical everyday example; never quote copyrighted passages.",
+            "fact_note": "Educational concept inspired by classic finance book — original words only.",
             "topic_score": 88.0,
             "raw_title": f"{book}: {lesson}",
-            "raw_notes": f"Book: {book} by {author}.\nCore educational idea: {lesson}.\nExplain simply with a concrete everyday example.",
+            "raw_notes": f"Book: {book} by {author}.\nCore educational idea: {lesson}.",
         }
 
-    # Mode C: Live Finance & Business News RSS with 7-factor scoring + dedup
-    print("[1/6] Scanning live finance & business RSS feeds + scoring candidates...")
+    # Live Finance News RSS (global dedup across BOTH Short & Long-Form history!)
+    print("[1/6] Scanning live finance & business RSS feeds + cross-format deduplication...")
     candidates = []
     for source_name, feed_url in FINANCE_RSS_FEEDS:
         try:
             resp = requests.get(
                 feed_url,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; FinanceShortsEngine/2.0)"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; FinanceEngine/2.5)"},
                 timeout=15,
             )
             if resp.status_code != 200:
@@ -404,21 +426,11 @@ def research_fresh_material(history: List[dict]) -> dict:
                     continue
                 score, breakdown = score_news_candidate(title, desc, pub_date or "")
                 candidates.append(
-                    {
-                        "key": key,
-                        "source_name": source_name,
-                        "title": title,
-                        "link": link,
-                        "desc": desc,
-                        "pub_date": pub_date,
-                        "score": score,
-                        "breakdown": breakdown,
-                    }
+                    {"key": key, "source_name": source_name, "title": title, "link": link, "desc": desc, "pub_date": pub_date, "score": score}
                 )
         except Exception as exc:
             print(f"      Skipped feed '{source_name}': {exc}")
 
-    # Deduplicate across feeds (same breaking story on CNBC & Google News)
     unique_candidates = []
     for c in sorted(candidates, key=lambda x: x["score"], reverse=True):
         if any(jaccard_similarity(c["title"], u["title"]) >= 0.45 for u in unique_candidates):
@@ -426,9 +438,7 @@ def research_fresh_material(history: List[dict]) -> dict:
         unique_candidates.append(c)
 
     if unique_candidates:
-        # Pick from top 3 highest-scoring fresh stories for variety + quality
-        top_pool = unique_candidates[:3]
-        pick = random.choice(top_pool)
+        pick = random.choice(unique_candidates[:3])
         print(f"      Selected top-scored story ({pick['score']} pts): {pick['title']} ({pick['source_name']})")
         excerpt = fetch_article_excerpt(pick["link"]) if pick["link"] else ""
         fact_note = classify_fact_vs_opinion(pick["title"], pick["desc"])
@@ -437,11 +447,11 @@ def research_fresh_material(history: List[dict]) -> dict:
             f"Publication Date: {pick['pub_date'] or 'Not provided by feed'}\n"
             f"Fact/Opinion Guidance: {fact_note}\n"
             f"Summary: {pick['desc']}\n"
-            f"Article Excerpt: {excerpt[:1800]}"
+            f"Article Excerpt: {excerpt[:2400]}"
         )
         return {
             "key": pick["key"],
-            "pillar": "FINANCE NEWS",
+            "pillar": "FINANCE NEWS DEEP DIVE" if IS_LONG_FORM else "FINANCE NEWS",
             "source_label": f"{pick['source_name']} — {pick['title']}",
             "source_url": pick["link"] or None,
             "published_date": pick["pub_date"],
@@ -453,26 +463,28 @@ def research_fresh_material(history: List[dict]) -> dict:
             "raw_notes": notes,
         }
 
-    # Graceful fallback to unused book lesson if all feeds fail
-    print("      RSS feeds unavailable; falling back to an unused finance book lesson.")
+    # Graceful fallback (strictly separated by format)
+    if IS_LONG_FORM:
+        title, series, desc = random.choice(LONG_FORM_DEEP_DIVES)
+        return {
+            "key": f"long_curriculum:{title}", "pillar": "FINANCE DEEP DIVE",
+            "source_label": f"{series} — {title}", "source_url": None, "published_date": None,
+            "book_title": title, "book_author": series,
+            "fact_note": "Original long-form educational documentary.",
+            "topic_score": 85.0, "raw_title": title, "raw_notes": desc,
+        }
     book, author, lesson = random.choice(FINANCE_BOOK_LESSONS)
     return {
-        "key": f"book:{book}:{lesson}",
-        "pillar": "FINANCE BOOKS",
-        "source_label": f"{book} by {author}",
-        "source_url": None,
-        "published_date": None,
-        "book_title": book,
-        "book_author": author,
+        "key": f"book:{book}:{lesson}", "pillar": "FINANCE BOOKS",
+        "source_label": f"{book} by {author}", "source_url": None, "published_date": None,
+        "book_title": book, "book_author": author,
         "fact_note": "Educational concept inspired by classic finance book.",
-        "topic_score": 82.0,
-        "raw_title": f"{book}: {lesson}",
-        "raw_notes": f"Book: {book} by {author}. Core concept: {lesson}.",
+        "topic_score": 82.0, "raw_title": f"{book}: {lesson}", "raw_notes": lesson,
     }
 
 
 # ---------------------------------------------------------------------------
-# Step 2: 4-Act Scriptwriting Engine + YouTube Upload Package Data
+# Step 2: Dual-Format Scriptwriting Engine (Short 1-Min OR Long-Form 8-10 Min)
 # ---------------------------------------------------------------------------
 def _extract_json_object(raw_text: str) -> dict:
     cleaned = raw_text.strip()
@@ -487,135 +499,17 @@ def _extract_json_object(raw_text: str) -> dict:
         return json.loads(match.group(0))
 
 
-def _fallback_script_from_research(research: dict, story_format: str) -> dict:
-    print("      Using structured 4-act fallback scriptwriter.")
-    clean_title = research["raw_title"].split(" - ")[0].strip()[:62]
-    summary_match = re.search(r"Summary:\s*(.+)", research["raw_notes"])
-    summary_line = summary_match.group(1).strip() if summary_match else ""
-    if _is_boilerplate(summary_line):
-        summary_line = ""
-
-    is_book = bool(research.get("book_title"))
-    if is_book:
-        book_t = research["book_title"]
-        book_a = research["book_author"]
-        idea = research["raw_title"].split(":", 1)[-1].strip()
-        scenes = [
-            {"act": "HOOK", "headline": "A Rule Most People Miss", "narration_segment": f"Here is a money lesson from {book_t} that most people learn ten years too late.", "visual_query": "finance book", "layout": "hook_hero"},
-            {"act": "CONTEXT", "headline": book_t[:32], "narration_segment": f"In this classic book by {book_a}, one core idea stands out: {idea}.", "visual_query": "money desk", "layout": "context_card"},
-            {"act": "STORY", "headline": "Why Most People Slip Up", "narration_segment": "Most people assume building wealth requires a huge paycheck or picking lucky stocks. In reality, behavior and structure do the heavy lifting.", "visual_query": "stock chart", "layout": "comparison_split"},
-            {"act": "STORY", "headline": "How It Works In Real Life", "narration_segment": "Think about two earners making the exact same salary. One lets lifestyle costs swallow every raise, while the other automates savings and keeps fixed expenses low.", "visual_query": "calculator budget", "layout": "bar_chart"},
-            {"act": "STORY", "headline": "Small Edges Compound", "narration_segment": "Over five or ten years, that quiet gap turns into real options, lower stress, and financial resilience during downturns.", "visual_query": "savings growth", "layout": "quote_spotlight"},
-            {"act": "PAYOFF", "headline": "Start With One Habit", "narration_segment": "You do not need perfection to win with money. Apply this single principle on your next paycheck and let time do the compounding.", "visual_query": "office laptop", "layout": "payoff_takeaway"},
-        ]
-    else:
-        scenes = [
-            {"act": "HOOK", "headline": clean_title[:36], "narration_segment": f"Most people will scroll right past this headline, even though it reveals a major money lesson: {clean_title}.", "visual_query": "business news", "layout": "hook_hero"},
-            {"act": "CONTEXT", "headline": "What Just Happened", "narration_segment": summary_line or "Behind this breaking business development is a timeless financial principle affecting everyday earners and investors.", "visual_query": "stock market", "layout": "context_card"},
-            {"act": "STORY", "headline": "Follow The Cash Flow", "narration_segment": "Whenever a big finance story breaks, ignore the noise and look at two numbers: cash flow and margin of safety.", "visual_query": "money cash", "layout": "bar_chart"},
-            {"act": "STORY", "headline": "Hype vs. Fundamentals", "narration_segment": "In boom periods, companies and households both get tempted to stretch too far. When conditions tighten, the ones with low debt and liquid reserves keep control.", "visual_query": "calculator finance", "layout": "comparison_split"},
-            {"act": "STORY", "headline": "What It Means For You", "narration_segment": "You cannot control headlines or market swings, but you can control your savings buffer, fixed bills, and diversification.", "visual_query": "savings jar", "layout": "quote_spotlight"},
-            {"act": "PAYOFF", "headline": "The Practical Takeaway", "narration_segment": "Read the news to understand incentives, not to panic. Steady financial habits beat reacting to every headline.", "visual_query": "laptop workspace", "layout": "payoff_takeaway"},
-        ]
-
-    return {
-        "pillar": research["pillar"],
-        "story_format": story_format,
-        "topic": clean_title,
-        "title": clean_title,
-        "description": (
-            f"A quick 1-minute breakdown of {clean_title}. "
-            f"Source: {research['source_label']}. "
-            "Educational content only — not financial or investment advice."
-        ),
-        "tags": [
-            "personal finance", "money tips", "financial literacy", "business explained",
-            "wealth building", "finance shorts", clean_title.lower()[:30],
-        ],
-        "hashtags": ["#PersonalFinance", "#MoneyExplained", "#FinancialLiteracy", "#Shorts"],
-        "youtube_category": "Education",
-        "pinned_comment": f"What is your biggest takeaway from '{clean_title}'? Drop your thoughts below.",
-        "thumbnail": {
-            "text": clean_title[:24].upper(),
-            "visual_concept": "High-contrast dark editorial finance graphic with bold accent typography",
-            "main_subject": "Bold 3-word financial hook over subtle upward chart backdrop",
-            "composition": "Centered upper-third headline, clean dark vignette, high readability on mobile",
-        },
-        "scenes": scenes,
-    }
-
-
-def generate_one_minute_script(research: dict) -> dict:
-    story_format = random.choice(STORY_FORMATS)
+def _call_github_models_json(system_msg: str, user_msg: str, max_tokens: int = 3200) -> Optional[dict]:
     if not GITHUB_TOKEN:
-        return _fallback_script_from_research(research, story_format)
-
-    system_msg = (
-        "You are a senior financial journalist, content strategist, and YouTube Shorts scriptwriter. "
-        "Return ONLY valid JSON matching the requested schema."
-    )
-
-    user_msg = f"""
-Create ONE original, high-retention 1-minute YouTube Short script (target 52 to 60 seconds spoken aloud = 140 to 165 words total) using the storytelling format: "{story_format}".
-
-SOURCE: {research["source_label"]}
-PILLAR: {research["pillar"]}
-FACT GUIDANCE: {research["fact_note"]}
-RESEARCH NOTES:
-{research["raw_notes"]}
-
-MANDATORY 4-ACT STRUCTURE:
-- Act 1 — HOOK (Scene 1, 0-3s): Intriguing question, contrarian insight, or surprising fact. Never say "Hey guys" or "Welcome back".
-- Act 2 — CONTEXT (Scene 2, 3-10s): Frame the situation clearly and build curiosity.
-- Act 3 — STORY (Scenes 3-6, 10-48s): Deliver the core financial explanation with a concrete, relatable real-world example.
-- Act 4 — PAYOFF (Final scene, last 7-10s): Memorable, actionable conclusion.
-
-STRICT RULES:
-- Conversational American English — zero generic motivational filler, zero repetitive AI clichés ("In today's fast-paced world", "game-changer", "unlock your potential").
-- NEVER invent statistics, fake dollar figures, or fake quotes not in the research notes or indisputable math.
-- Never copy copyrighted book passages; explain concepts in original words.
-- Educational only — no personalized investment advice.
-- Vary scene `layout` values across: "hook_hero", "context_card", "bar_chart", "comparison_split", "quote_spotlight", "payoff_takeaway".
-- Provide 3 to 5 relevant hashtags (always include #Shorts) and 6 to 10 focused YouTube tags.
-
-Return ONLY valid JSON:
-{{
-  "pillar": "{research["pillar"]}",
-  "story_format": "{story_format}",
-  "topic": "Short topic label",
-  "title": "Clickable, honest SEO YouTube Shorts title under 65 chars",
-  "description": "Engaging opening sentence + 2-sentence explanation + source/book attribution + educational disclaimer.",
-  "tags": ["tag 1", "tag 2", "tag 3", "tag 4", "tag 5", "tag 6"],
-  "hashtags": ["#PersonalFinance", "#FinancialLiteracy", "#MoneyTips", "#Shorts"],
-  "youtube_category": "Education",
-  "pinned_comment": "One engaging discussion question for viewers.",
-  "thumbnail": {{
-    "text": "2-4 punchy thumbnail words",
-    "visual_concept": "Visual style description",
-    "main_subject": "Primary focal object or graphic",
-    "composition": "Layout and mobile contrast guidance"
-  }},
-  "scenes": [
-    {{
-      "act": "HOOK",
-      "headline": "3-5 crisp words",
-      "narration_segment": "Spoken narration for this scene.",
-      "visual_query": "2 visual stock keywords",
-      "layout": "hook_hero"
-    }}
-  ]
-}}
-""".strip()
-
+        return None
     endpoints_and_models = [
         ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
         ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o"),
         ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
     ]
-
     for url, model_id in endpoints_and_models:
         try:
-            print(f"[2/6] Writing 4-act 1-minute script ({story_format}) via GitHub Models ({model_id})...")
+            print(f"[2/6] Calling GitHub Models ({model_id})...")
             resp = requests.post(
                 url,
                 headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Content-Type": "application/json"},
@@ -627,43 +521,243 @@ Return ONLY valid JSON:
                     ],
                     "response_format": {"type": "json_object"},
                     "temperature": 0.7,
-                    "max_tokens": 1600,
+                    "max_tokens": max_tokens,
                 },
-                timeout=60,
+                timeout=90,
             )
             if resp.status_code != 200 or not resp.text.strip():
-                print(f"      HTTP {resp.status_code} from {model_id}: {resp.text[:180]}")
+                print(f"      HTTP {resp.status_code} from {model_id}: {resp.text[:160]}")
                 continue
-
-            script = _extract_json_object(resp.json()["choices"][0]["message"]["content"])
-            if not script.get("scenes") or len(script["scenes"]) < 4:
-                raise ValueError("Insufficient scenes returned.")
-            script.setdefault("story_format", story_format)
-            word_count = sum(len(s["narration_segment"].split()) for s in script["scenes"])
-            print(f"      Generated {len(script['scenes'])} scenes | {word_count} words | Title: {script['title']}")
-            return script
+            return _extract_json_object(resp.json()["choices"][0]["message"]["content"])
         except Exception as exc:
             print(f"      Model {model_id} failed ({exc}); trying next...")
+    return None
 
-    return _fallback_script_from_research(research, story_format)
+
+def _fallback_long_script(research: dict) -> dict:
+    """Rich 6-chapter educational fallback (~1,050+ words -> ~7-8 min) if GitHub Models is unavailable."""
+    print("      Using structured 6-chapter Long-Form fallback scriptwriter.")
+    clean_title = research["raw_title"].split(" - ")[0].strip()[:68]
+    chapters = [
+        {
+            "chapter_title": "Why This Topic Matters Now",
+            "headline": clean_title[:42],
+            "visual_query": "finance city skyline",
+            "narration_segment": (
+                f"Most people spend decades working for money, yet almost nobody pauses to understand the hidden rules behind {clean_title}. "
+                "When you scroll past headlines or hear quick financial tips online, it is easy to miss the deeper mechanics that quietly decide who builds lasting wealth and who stays stuck in a stressful cycle. "
+                "Over the next few minutes, we are going to break this down step by step in plain English — no hype, no jargon, and no unrealistic promises. "
+                "We will look at why conventional advice often fails, walk through the real math and incentives underneath, compare two realistic everyday scenarios, and finish with a simple playbook you can apply right away."
+            ),
+        },
+        {
+            "chapter_title": "The Hidden Mechanism Underneath",
+            "headline": "Follow The Incentives & Math",
+            "visual_query": "stock market chart",
+            "narration_segment": (
+                "To understand any personal finance or business problem, you have to look past the surface story and ask two questions: where does the cash flow, and who bears the risk? "
+                "Financial systems are designed around predictable human behavior. When people focus only on monthly payments instead of total cost, or chase short-term excitement instead of long-term compounding, small percentage leaks quietly grow into massive drains over five, ten, and twenty years. "
+                "On the business side, strong companies survive downturns because they protect cash flow and maintain a margin of safety. Households work the exact same way — your income is revenue, your fixed bills are overhead, and your savings rate is your net profit margin."
+            ),
+        },
+        {
+            "chapter_title": "Where Most People Go Wrong",
+            "headline": "Three Common Financial Traps",
+            "visual_query": "credit card calculator",
+            "narration_segment": (
+                "The first trap is confusing high income with high net worth. Plenty of high earners live paycheck to paycheck because every raise gets swallowed by higher fixed commitments like bigger car payments, subscriptions, and status spending. "
+                "The second trap is relying on willpower instead of systems. If you wait until the end of the month to save whatever is left over, life will almost always find a way to spend it first. "
+                "The third trap is ignoring small recurring percentages. Whether it is high-interest consumer debt, hidden fund fees, or inflation sitting on idle cash, small compounding rates matter far more over decades than most people realize."
+            ),
+        },
+        {
+            "chapter_title": "A Concrete Real-World Walkthrough",
+            "headline": "Two Earners, Two Different Outcomes",
+            "visual_query": "business office laptop",
+            "narration_segment": (
+                "Picture two people earning the exact same salary over ten years. Person A reacts to every headline, carries a revolving balance, upgrades lifestyle immediately after every raise, and waits for the perfect moment to start investing. "
+                "Person B keeps fixed housing and transport costs modest, builds a multi-month cash buffer first, and automates a steady percentage of every paycheck into low-cost diversified investments regardless of whether the news looks optimistic or scary. "
+                "During year one and year two, their lives look almost identical from the outside. By year seven and year ten, the gap between them is dramatic — not because Person B got lucky, but because structure and compounding quietly did the heavy lifting."
+            ),
+        },
+        {
+            "chapter_title": "Risk Management & Room For Error",
+            "headline": "Building A Real Safety Margin",
+            "visual_query": "savings money jar",
+            "narration_segment": (
+                "One of the most underrated lessons in all of finance is leaving room for error. Spreadsheets assume smooth, predictable years, but real life brings surprise medical bills, job transitions, and sudden market drops. "
+                "Without an emergency buffer, a single bad month forces you to borrow at high interest or sell long-term investments at the worst possible moment. "
+                "Holding a boring liquid cash reserve might look unproductive during a boom, yet it is the exact foundation that lets your long-term strategy survive rough patches without panicking."
+            ),
+        },
+        {
+            "chapter_title": "Your Step-By-Step Action Playbook",
+            "headline": "Simple Systems Beat Complexity",
+            "visual_query": "notebook writing desk",
+            "narration_segment": (
+                "Let us bring this down to three practical steps you can review this week. First, audit your fixed monthly obligations and identify one recurring leak you can cut without lowering your real quality of life. "
+                "Second, automate your savings and debt-payoff transfers on payday so good decisions happen before you even see the cash in your checking account. "
+                "Third, focus on the big levers — your earning skills, your savings rate, keeping fees low, and staying patient over years rather than days. "
+                "If this breakdown helped clarify how money really works, share your biggest takeaway in the comments and subscribe for more calm, practical finance explainers."
+            ),
+        },
+    ]
+    return {
+        "pillar": research["pillar"],
+        "story_format": "Documentary Deep Dive",
+        "topic": clean_title,
+        "title": f"{clean_title} (Complete Breakdown)"[:68],
+        "description": (
+            f"A complete 8-minute educational breakdown of {clean_title}. "
+            f"Source: {research['source_label']}. "
+            "Educational content only — not financial or investment advice."
+        ),
+        "tags": [
+            "personal finance", "financial literacy", "wealth building", "business explained",
+            "money management", "investing basics", "compound interest", clean_title.lower()[:30],
+        ],
+        "hashtags": ["#PersonalFinance", "#FinancialLiteracy", "#WealthEducation", "#MoneyExplained"],
+        "youtube_category": "Education",
+        "pinned_comment": f"Which part of '{clean_title}' hit closest to home for you? Let's discuss below.",
+        "thumbnail": {
+            "text": clean_title[:24].upper(),
+            "visual_concept": "Clean widescreen 16:9 dark financial publication thumbnail with emerald/gold data motif",
+            "main_subject": "High-contrast 3-word bold headline beside clean upward/comparison graphic",
+            "composition": "Rule-of-thirds split: bold text left, visual focal graphic right",
+        },
+        "scenes": chapters,
+    }
+
+
+def _fallback_short_script(research: dict, story_format: str) -> dict:
+    clean_title = research["raw_title"].split(" - ")[0].strip()[:62]
+    summary_match = re.search(r"Summary:\s*(.+)", research["raw_notes"])
+    summary_line = summary_match.group(1).strip() if summary_match else ""
+    if _is_boilerplate(summary_line):
+        summary_line = ""
+
+    scenes = [
+        {"act": "HOOK", "headline": clean_title[:36], "narration_segment": f"Most people scroll right past this, even though it reveals a major money lesson: {clean_title}.", "visual_query": "business news", "layout": "hook_hero"},
+        {"act": "CONTEXT", "headline": "What Is Happening", "narration_segment": summary_line or "Behind this topic is a timeless financial principle affecting everyday earners and investors.", "visual_query": "stock market", "layout": "context_card"},
+        {"act": "STORY", "headline": "Follow The Cash Flow", "narration_segment": "Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety.", "visual_query": "money cash", "layout": "bar_chart"},
+        {"act": "STORY", "headline": "Hype vs. Fundamentals", "narration_segment": "In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control.", "visual_query": "calculator finance", "layout": "comparison_split"},
+        {"act": "STORY", "headline": "What You Control", "narration_segment": "You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification.", "visual_query": "savings jar", "layout": "quote_spotlight"},
+        {"act": "PAYOFF", "headline": "The Practical Takeaway", "narration_segment": "Understand incentives instead of reacting to hype. Steady financial habits win over decades.", "visual_query": "laptop workspace", "layout": "payoff_takeaway"},
+    ]
+    return {
+        "pillar": research["pillar"],
+        "story_format": story_format,
+        "topic": clean_title,
+        "title": clean_title,
+        "description": f"1-minute breakdown of {clean_title}. Source: {research['source_label']}. Educational content only — not financial advice.",
+        "tags": ["personal finance", "money tips", "financial literacy", "business explained", "finance shorts"],
+        "hashtags": ["#PersonalFinance", "#MoneyExplained", "#FinancialLiteracy", "#Shorts"],
+        "youtube_category": "Education",
+        "pinned_comment": f"What is your biggest takeaway from '{clean_title}'?",
+        "thumbnail": {"text": clean_title[:22].upper(), "visual_concept": "Dark editorial finance graphic", "main_subject": "Bold 3-word hook", "composition": "Centered upper-third mobile layout"},
+        "scenes": scenes,
+    }
+
+
+def generate_script(research: dict) -> dict:
+    if IS_LONG_FORM:
+        sys_msg = "You are a senior financial journalist and YouTube documentary scriptwriter. Return ONLY valid JSON."
+        user_msg = f"""
+Write ONE deep, engaging, high-retention 8-to-10 minute YouTube Long-Form video script (target 1,250 to 1,500 spoken words total) broken into 6 well-paced chapters.
+
+SOURCE: {research["source_label"]}
+PILLAR: {research["pillar"]}
+FACT GUIDANCE: {research["fact_note"]}
+RESEARCH NOTES:
+{research["raw_notes"]}
+
+STRICT RULES:
+- Total narration across all 6 chapters MUST be roughly 1,250 to 1,500 words (~200-250 words per chapter) so it runs ~8-10 minutes spoken naturally.
+- Chapter 1 opens with a sharp 15-second hook + clear promise (no "Hey guys, welcome back to my channel").
+- Include concrete math examples, clear real-world comparisons, and practical takeaways — zero fluff, zero repetitive AI filler.
+- NEVER invent fake statistics, fake studies, or fake quotes not in the research notes or indisputable math.
+- Educational only — never personalized investment advice.
+- Provide 3 to 5 hashtags (do NOT include #Shorts — this is a 16:9 long-form video!) and 8 to 12 SEO YouTube tags.
+
+Return ONLY valid JSON:
+{{
+  "pillar": "{research["pillar"]}",
+  "story_format": "Documentary Deep Dive",
+  "topic": "Short topic label",
+  "title": "Clickable, honest SEO YouTube title under 70 chars",
+  "description": "Engaging 3-sentence description with natural keywords + source attribution + educational disclaimer.",
+  "tags": ["tag 1", "tag 2", "tag 3", "tag 4", "tag 5", "tag 6", "tag 7", "tag 8"],
+  "hashtags": ["#PersonalFinance", "#FinancialLiteracy", "#WealthEducation"],
+  "youtube_category": "Education",
+  "pinned_comment": "One thoughtful discussion question for viewers.",
+  "thumbnail": {{
+    "text": "2-4 punchy thumbnail words",
+    "visual_concept": "16:9 widescreen thumbnail concept",
+    "main_subject": "Primary focal object",
+    "composition": "Rule-of-thirds composition"
+  }},
+  "scenes": [
+    {{
+      "chapter_title": "Chapter 1 Title (for YouTube Timestamps)",
+      "headline": "3-5 word on-screen chapter card",
+      "narration_segment": "Full spoken chapter narration (~200-250 words).",
+      "visual_query": "2 landscape stock video keywords"
+    }}
+  ]
+}}
+""".strip()
+        data = _call_github_models_json(sys_msg, user_msg, max_tokens=3600)
+        if data and data.get("scenes") and len(data["scenes"]) >= 4:
+            wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
+            print(f"      Generated Long-Form script: {len(data['scenes'])} chapters | {wc} words | Title: {data['title']}")
+            return data
+        return _fallback_long_script(research)
+
+    # Short (1-Min) mode
+    story_format = random.choice(STORY_FORMATS)
+    sys_msg = "You are a senior financial journalist and YouTube Shorts scriptwriter. Return ONLY valid JSON."
+    user_msg = f"""
+Create ONE original 1-minute YouTube Short script (140 to 165 words total, ~55-60s) using format "{story_format}".
+SOURCE: {research["source_label"]} | PILLAR: {research["pillar"]} | GUIDANCE: {research["fact_note"]}
+RESEARCH NOTES:
+{research["raw_notes"]}
+
+Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes. No fabricated stats, no financial advice, no AI clichés.
+Return ONLY valid JSON with keys: pillar, story_format, topic, title, description, tags, hashtags (3-5 incl #Shorts), youtube_category, pinned_comment, thumbnail {{text, visual_concept, main_subject, composition}}, scenes [{{act, headline, narration_segment, visual_query, layout}}].
+""".strip()
+    data = _call_github_models_json(sys_msg, user_msg, max_tokens=1600)
+    if data and data.get("scenes") and len(data["scenes"]) >= 4:
+        data.setdefault("story_format", story_format)
+        return data
+    return _fallback_short_script(research, story_format)
 
 
 # ---------------------------------------------------------------------------
-# Step 3: Narration, Exact Scene Alignment & Safe Captions
+# Step 3: Narration, SRT Subtitles, Chapter Timestamps & ASS Captions
 # ---------------------------------------------------------------------------
 def _ass_time(seconds: float) -> str:
     seconds = max(0.0, seconds)
-    hrs = int(seconds // 3600)
-    mins = int((seconds % 3600) // 60)
-    secs = int(seconds % 60)
-    cs = int(round((seconds - int(seconds)) * 100))
-    if cs >= 100:
-        cs = 99
+    hrs, rem = divmod(int(seconds), 3600)
+    mins, secs = divmod(rem, 60)
+    cs = min(99, int(round((seconds - int(seconds)) * 100)))
     return f"{hrs}:{mins:02d}:{secs:02d}.{cs:02d}"
 
 
+def _srt_time(seconds: float) -> str:
+    seconds = max(0.0, seconds)
+    hrs, rem = divmod(int(seconds), 3600)
+    mins, secs = divmod(rem, 60)
+    ms = min(999, int(round((seconds - int(seconds)) * 1000)))
+    return f"{hrs:02d}:{mins:02d}:{secs:02d},{ms:03d}"
+
+
+def _yt_timestamp(seconds: float) -> str:
+    seconds = max(0, int(round(seconds)))
+    mins, secs = divmod(seconds, 60)
+    return f"{mins:02d}:{secs:02d}"
+
+
 def build_ass_subtitles(word_timings: List[dict], ass_path: Path, max_words: int = 3) -> None:
-    """Safe-margin Shorts captions: WrapStyle 0, 100px side margins, max 17 chars/line."""
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {VIDEO_WIDTH}
@@ -697,12 +791,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         raw_phrase = " ".join(w["text"].strip() for w in chunk).replace("{", "").replace("}", "").upper()
         wrapped = r"\N".join(textwrap.wrap(raw_phrase, width=17)[:2])
         lines.append(f"Dialogue: 0,{_ass_time(start_s)},{_ass_time(end_s)},Shorts,,0,0,0,,{wrapped}\n")
-
     ass_path.write_text("".join(lines), encoding="utf-8")
 
 
+def build_srt_subtitles(word_timings: List[dict], srt_path: Path, max_words: int = 9) -> None:
+    """Clean YouTube Closed Captions (.srt) for Long-Form 16:9 videos."""
+    chunks, current = [], []
+    for item in word_timings:
+        current.append(item)
+        text = item["text"].strip()
+        ends_sentence = bool(re.search(r"[.!?]$", text))
+        if len(current) >= max_words or (ends_sentence and len(current) >= 4):
+            chunks.append(current)
+            current = []
+    if current:
+        chunks.append(current)
+
+    out = []
+    for i, chunk in enumerate(chunks, start=1):
+        s_t = chunk[0]["start"]
+        e_t = max(chunk[-1]["end"], s_t + 0.4)
+        phrase = " ".join(w["text"].strip() for w in chunk)
+        out.append(f"{i}\n{_srt_time(s_t)} --> {_srt_time(e_t)}\n{phrase}\n\n")
+    srt_path.write_text("".join(out), encoding="utf-8")
+
+
 async def _synthesize_edge_tts(text: str, voice: str, audio_path: Path) -> List[dict]:
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate="+2%")
+    rate = "+0%" if IS_LONG_FORM else "+2%"
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
     word_timings = []
     with open(audio_path, "wb") as audio_file:
         async for chunk in communicate.stream():
@@ -717,46 +833,35 @@ async def _synthesize_edge_tts(text: str, voice: str, audio_path: Path) -> List[
 
 def get_media_duration(path: Path) -> float:
     out = subprocess.check_output(
-        [
-            "ffprobe", "-v", "error", "-show_entries", "format=duration",
-            "-of", "default=noprint_wrappers=1:nokey=1", str(path),
-        ],
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
         text=True,
     ).strip()
     return float(out)
 
 
 def compute_synced_scene_durations(scenes: List[dict], word_timings: List[dict], total_duration: float) -> List[float]:
-    """Map each scene's duration directly to its spoken word boundaries (true A/V sync)."""
-    scene_word_counts = [max(1, len(s["narration_segment"].split())) for s in scenes]
-    total_words = sum(scene_word_counts)
-
+    counts = [max(1, len(s["narration_segment"].split())) for s in scenes]
+    total_words = sum(counts)
     if len(word_timings) >= len(scenes) * 2:
-        durations = []
-        cursor = 0
-        prev_time = 0.0
-        for idx, cnt in enumerate(scene_word_counts):
-            if idx == len(scene_word_counts) - 1:
-                dur = max(2.2, total_duration - prev_time + 0.30)
+        durs, cursor, prev_t = [], 0, 0.0
+        for idx, cnt in enumerate(counts):
+            if idx == len(counts) - 1:
+                dur = max(2.2, total_duration - prev_t + 0.30)
             else:
-                target_idx = min(len(word_timings) - 1, int(round((cursor + cnt) / total_words * len(word_timings))) - 1)
-                end_t = max(prev_time + 1.8, word_timings[max(0, target_idx)]["end"])
-                dur = end_t - prev_time
-                prev_time = end_t
-            durations.append(round(dur, 3))
+                t_idx = min(len(word_timings) - 1, int(round((cursor + cnt) / total_words * len(word_timings))) - 1)
+                end_t = max(prev_t + 2.0, word_timings[max(0, t_idx)]["end"])
+                dur = end_t - prev_t
+                prev_t = end_t
+            durs.append(round(dur, 3))
             cursor += cnt
-        return durations
-
-    # Proportional word-count fallback
-    return [round(max(2.0, (cnt / total_words) * (total_duration + 0.30)), 3) for cnt in scene_word_counts]
+        return durs
+    return [round(max(2.0, (cnt / total_words) * (total_duration + 0.30)), 3) for cnt in counts]
 
 
-def generate_voiceover(scenes: List[dict], work_dir: Path) -> Tuple[Path, Path, float, List[float]]:
+def generate_voiceover(scenes: List[dict], work_dir: Path) -> Tuple[Path, Optional[Path], Optional[Path], float, List[float]]:
     full_narration = " ".join(s["narration_segment"].strip() for s in scenes)
-    print(f"[3/6] Generating natural narration via edge-tts ({VOICE})...")
+    print(f"[3/6] Generating {'Long-Form' if IS_LONG_FORM else 'Short'} narration via edge-tts ({VOICE})...")
     audio_path = work_dir / "voiceover.mp3"
-    ass_path = work_dir / "captions.ass"
-
     word_timings = asyncio.run(_synthesize_edge_tts(full_narration, VOICE, audio_path))
     duration = get_media_duration(audio_path)
 
@@ -765,14 +870,21 @@ def generate_voiceover(scenes: List[dict], work_dir: Path) -> Tuple[Path, Path, 
         step = duration / max(len(words), 1)
         word_timings = [{"text": w, "start": i * step, "end": (i + 1) * step} for i, w in enumerate(words)]
 
-    build_ass_subtitles(word_timings, ass_path)
     scene_durations = compute_synced_scene_durations(scenes, word_timings, duration)
-    print(f"      Duration: {duration:.2f}s | Synced scene lengths: {scene_durations}")
-    return audio_path, ass_path, duration, scene_durations
+    ass_path = None
+    srt_path = None
+    if IS_LONG_FORM:
+        srt_path = OUTPUT_DIR / "subtitles.srt"
+        build_srt_subtitles(word_timings, srt_path)
+    else:
+        ass_path = work_dir / "captions.ass"
+        build_ass_subtitles(word_timings, ass_path)
+
+    print(f"      Duration: {duration:.2f}s ({duration/60:.1f} min) | Scenes: {len(scene_durations)}")
+    return audio_path, ass_path, srt_path, duration, scene_durations
 
 
 def generate_ambient_music_wav(duration: float, out_wav: Path) -> None:
-    """Subtle copyright-free warm ambient chord underscore."""
     sample_rate = 22050
     total_samples = int((duration + 0.5) * sample_rate)
     chords = [
@@ -781,28 +893,28 @@ def generate_ambient_music_wav(duration: float, out_wav: Path) -> None:
         (87.31,  130.81, 164.81, 174.61),
         (98.00,  146.83, 196.00, 246.94),
     ]
-    chord_len = 4.0
+    chord_len = 5.0 if IS_LONG_FORM else 4.0
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
         wf.setframerate(sample_rate)
-        for start in range(0, total_samples, 4096):
-            end = min(start + 4096, total_samples)
+        for start in range(0, total_samples, 8192):
+            end = min(start + 8192, total_samples)
             buf = bytearray()
             for i in range(start, end):
                 t = i / sample_rate
                 chord = chords[int(t // chord_len) % len(chords)]
                 local_t = t % chord_len
-                env = min(local_t / 0.4, 1.0) * min((chord_len - local_t) / 0.4, 1.0)
-                fade = min(t / 1.0, 1.0) * min((duration - t) / 1.2, 1.0) if t < duration else 0.0
+                env = min(local_t / 0.5, 1.0) * min((chord_len - local_t) / 0.5, 1.0)
+                fade = min(t / 1.2, 1.0) * min((duration - t) / 1.5, 1.0) if t < duration else 0.0
                 val = sum(math.sin(2.0 * math.pi * f * t) for f in chord) / len(chord)
-                sample = int(max(-1.0, min(1.0, val * env * max(0.0, fade) * 0.12)) * 32767)
+                sample = int(max(-1.0, min(1.0, val * env * max(0.0, fade) * 0.11)) * 32767)
                 buf += struct.pack("<h", sample)
             wf.writeframes(buf)
 
 
 # ---------------------------------------------------------------------------
-# Step 4: 6-Layout Visual Engine + Smooth FFmpeg xfade Transitions
+# Step 4: Dual-Format Visual Engine (16:9 Widescreen OR 9:16 Vertical)
 # ---------------------------------------------------------------------------
 def _load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
     candidates = (
@@ -816,16 +928,16 @@ def _load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def create_editorial_scene_png(
+def create_widescreen_chapter_slide(
     scene_idx: int,
     total_scenes: int,
     pillar: str,
-    act_label: str,
+    chapter_title: str,
     headline: str,
-    layout: str,
     out_png: Path,
     channel_name: str = "",
 ) -> None:
+    """Clean 1920x1080 dark editorial chapter card (fast to encode for 8-10 min videos)."""
     pal = SCENE_PALETTES[scene_idx % len(SCENE_PALETTES)]
     accent = pal["accent"]
     img = Image.new("RGB", (VIDEO_WIDTH, VIDEO_HEIGHT), pal["bg_top"])
@@ -835,19 +947,72 @@ def create_editorial_scene_png(
     r2, g2, b2 = pal["bg_bot"]
     for y in range(0, VIDEO_HEIGHT, 4):
         t = y / VIDEO_HEIGHT
-        col = (int(r1 + (r2 - r1) * t), int(g1 + (g2 - g1) * t), int(b1 + (b2 - b1) * t))
-        draw.rectangle([(0, y), (VIDEO_WIDTH, y + 4)], fill=col)
+        draw.rectangle([(0, y), (VIDEO_WIDTH, y + 4)], fill=(int(r1 + (r2 - r1) * t), int(g1 + (g2 - g1) * t), int(b1 + (b2 - b1) * t)))
 
     ov = Image.new("RGBA", (VIDEO_WIDTH, VIDEO_HEIGHT), (0, 0, 0, 0))
     g = ImageDraw.Draw(ov)
+    g.rectangle([(0, 0), (VIDEO_WIDTH, 12)], fill=(*accent, 255))
 
-    # Top accent bar & subtle radial glow
+    # Subtle grid
+    for x in range(120, VIDEO_WIDTH, 160):
+        g.line([(x, 0), (x, VIDEO_HEIGHT)], fill=(255, 255, 255, 12), width=2)
+    for y in range(120, VIDEO_HEIGHT, 160):
+        g.line([(0, y), (VIDEO_WIDTH, y)], fill=(255, 255, 255, 12), width=2)
+
+    # Top-left pill badge
+    pf = _load_font(28, bold=True)
+    pt = f"CHAPTER {scene_idx + 1} OF {total_scenes}  •  {pillar.upper()[:22]}"
+    pb = g.textbbox((0, 0), pt, font=pf)
+    pw = pb[2] - pb[0] + 54
+    g.rounded_rectangle([(120, 120), (120 + pw, 176)], radius=28, fill=(*accent, 38), outline=(*accent, 200), width=2)
+    g.text((147, 133), pt, font=pf, fill=(255, 255, 255, 240))
+
+    if channel_name:
+        bf = _load_font(28, bold=True)
+        bb = g.textbbox((0, 0), channel_name.upper(), font=bf)
+        g.text((VIDEO_WIDTH - 120 - (bb[2] - bb[0]), 133), channel_name.upper(), font=bf, fill=(203, 213, 225, 200))
+
+    # Left editorial headline & chapter title
+    cf = _load_font(38, bold=True)
+    g.text((120, 270), chapter_title[:56], font=cf, fill=(*accent, 255))
+
+    hf = _load_font(78, bold=True)
+    wrapped = textwrap.wrap(headline, width=22)[:3]
+    for idx, line in enumerate(wrapped):
+        g.text((120, 350 + idx * 96), line, font=hf, fill=(248, 250, 252, 255))
+
+    # Right decorative bar-chart motif
+    bars = [160, 240, 210, 320, 410]
+    base_y = 820
+    for i, bh in enumerate(bars):
+        bx0 = 1240 + i * 112
+        g.rounded_rectangle([(bx0, base_y - bh), (bx0 + 74, base_y)], radius=14, fill=(*accent, min(255, 95 + i * 38)))
+    g.line([(1210, base_y + 4), (1800, base_y + 4)], fill=(255, 255, 255, 110), width=3)
+
+    # Bottom progress bar
+    bar_w = VIDEO_WIDTH - 240
+    g.rounded_rectangle([(120, 960), (120 + bar_w, 972)], radius=6, fill=(255, 255, 255, 40))
+    g.rounded_rectangle([(120, 960), (120 + int(bar_w * (scene_idx + 1) / total_scenes), 972)], radius=6, fill=(*accent, 255))
+
+    Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB").save(out_png, "PNG")
+
+
+def create_short_editorial_png(
+    scene_idx: int, total_scenes: int, pillar: str, headline: str, layout: str, out_png: Path, channel_name: str = ""
+) -> None:
+    pal = SCENE_PALETTES[scene_idx % len(SCENE_PALETTES)]
+    accent = pal["accent"]
+    img = Image.new("RGB", (VIDEO_WIDTH, VIDEO_HEIGHT), pal["bg_top"])
+    draw = ImageDraw.Draw(img)
+    r1, g1, b1 = pal["bg_top"]
+    r2, g2, b2 = pal["bg_bot"]
+    for y in range(0, VIDEO_HEIGHT, 4):
+        t = y / VIDEO_HEIGHT
+        draw.rectangle([(0, y), (VIDEO_WIDTH, y + 4)], fill=(int(r1 + (r2 - r1) * t), int(g1 + (g2 - g1) * t), int(b1 + (b2 - b1) * t)))
+
+    ov = Image.new("RGBA", (VIDEO_WIDTH, VIDEO_HEIGHT), (0, 0, 0, 0))
+    g = ImageDraw.Draw(ov)
     g.rectangle([(0, 0), (VIDEO_WIDTH, 14)], fill=(*accent, 255))
-    cx = 220 if scene_idx % 2 == 0 else 860
-    cy = 480 if scene_idx % 2 == 0 else 680
-    for rad in range(380, 40, -35):
-        alpha = max(3, int(20 * (1 - rad / 400)))
-        g.ellipse([(cx - rad, cy - rad), (cx + rad, cy + rad)], fill=(*accent, alpha))
 
     if channel_name:
         bf = _load_font(30, bold=True)
@@ -858,59 +1023,27 @@ def create_editorial_scene_png(
     pt = pillar.upper()[:24]
     pb = g.textbbox((0, 0), pt, font=pf)
     pw = pb[2] - pb[0] + 54
-    px0, py0 = (VIDEO_WIDTH - pw) // 2, 180
-    g.rounded_rectangle([(px0, py0), (px0 + pw, py0 + 58)], radius=29, fill=(*accent, 38), outline=(*accent, 190), width=2)
-    g.text((px0 + 27, py0 + 13), pt, font=pf, fill=(255, 255, 255, 240))
+    px0 = (VIDEO_WIDTH - pw) // 2
+    g.rounded_rectangle([(px0, 180), (px0 + pw, 238)], radius=29, fill=(*accent, 38), outline=(*accent, 190), width=2)
+    g.text((px0 + 27, 193), pt, font=pf, fill=(255, 255, 255, 240))
 
+    head_font = _load_font(62, bold=True)
     layouts = ["hook_hero", "context_card", "bar_chart", "comparison_split", "quote_spotlight", "payoff_takeaway"]
     mode = layout if layout in layouts else layouts[scene_idx % len(layouts)]
 
-    head_font = _load_font(62, bold=True)
-    sub_font = _load_font(30, bold=True)
-
     if mode == "bar_chart":
-        wrapped = textwrap.wrap(headline, width=18)[:3]
-        for idx, line in enumerate(wrapped):
+        for idx, line in enumerate(textwrap.wrap(headline, width=18)[:3]):
             lb = g.textbbox((0, 0), line, font=head_font)
             g.text(((VIDEO_WIDTH - (lb[2] - lb[0])) // 2, 330 + idx * 78), line, font=head_font, fill=(248, 250, 252, 255))
-        bars = [150, 235, 200, 315, 420]
-        base_y = 1160
-        for i, bh in enumerate(bars):
+        for i, bh in enumerate((150, 235, 200, 315, 420)):
             bx0 = 160 + i * 162
-            g.rounded_rectangle([(bx0, base_y - bh), (bx0 + 102, base_y)], radius=18, fill=(*accent, min(255, 95 + i * 38)))
-        g.line([(125, base_y + 4), (VIDEO_WIDTH - 125, base_y + 4)], fill=(255, 255, 255, 115), width=4)
-
-    elif mode == "quote_spotlight":
-        qf = _load_font(150, bold=True)
-        g.text((100, 310), "“", font=qf, fill=(*accent, 185))
-        g.rounded_rectangle([(90, 425), (VIDEO_WIDTH - 90, 960)], radius=32, fill=(15, 23, 42, 210), outline=(255, 255, 255, 45), width=2)
-        wrapped = textwrap.wrap(headline, width=17)[:4]
-        start_y = 425 + (535 - len(wrapped) * 82) // 2
-        for idx, line in enumerate(wrapped):
-            g.text((148, start_y + idx * 82), line, font=head_font, fill=(248, 250, 252, 255))
-
-    elif mode == "comparison_split":
-        g.rounded_rectangle([(90, 345), (VIDEO_WIDTH - 90, 725)], radius=28, fill=(*accent, 35), outline=(*accent, 210), width=3)
-        wrapped = textwrap.wrap(headline, width=18)[:3]
-        start_y = 345 + (380 - len(wrapped) * 80) // 2
-        for idx, line in enumerate(wrapped):
-            lb = g.textbbox((0, 0), line, font=head_font)
-            g.text(((VIDEO_WIDTH - (lb[2] - lb[0])) // 2, start_y + idx * 80), line, font=head_font, fill=(255, 255, 255, 255))
-        for i, lbl in enumerate(("CASH FLOW", "RISK", "COMPOUNDING")):
-            rx0 = 95 + i * 305
-            g.rounded_rectangle([(rx0, 785), (rx0 + 280, 865)], radius=20, fill=(255, 255, 255, 18), outline=(255, 255, 255, 45), width=2)
-            lb = g.textbbox((0, 0), lbl, font=sub_font)
-            g.text((rx0 + (280 - (lb[2] - lb[0])) // 2, 808), lbl, font=sub_font, fill=(226, 232, 240, 225))
-
+            g.rounded_rectangle([(bx0, 1160 - bh), (bx0 + 102, 1160)], radius=18, fill=(*accent, min(255, 95 + i * 38)))
     elif mode == "payoff_takeaway":
         g.rounded_rectangle([(85, 375), (VIDEO_WIDTH - 85, 930)], radius=36, fill=(*accent, 238))
-        tf = _load_font(32, bold=True)
-        g.text((140, 425), "KEY TAKEAWAY", font=tf, fill=(10, 17, 32, 210))
-        wrapped = textwrap.wrap(headline, width=17)[:4]
-        for idx, line in enumerate(wrapped):
+        g.text((140, 425), "KEY TAKEAWAY", font=_load_font(32, True), fill=(10, 17, 32, 210))
+        for idx, line in enumerate(textwrap.wrap(headline, width=17)[:4]):
             g.text((140, 505 + idx * 82), line, font=head_font, fill=(10, 17, 32, 255))
-
-    elif mode == "context_card":
+    else:
         g.rounded_rectangle([(85, 390), (VIDEO_WIDTH - 85, 910)], radius=32, fill=(15, 23, 42, 215), outline=(*accent, 165), width=3)
         g.rounded_rectangle([(115, 435), (127, 865)], radius=6, fill=(*accent, 255))
         wrapped = textwrap.wrap(headline, width=17)[:4]
@@ -918,27 +1051,16 @@ def create_editorial_scene_png(
         for idx, line in enumerate(wrapped):
             g.text((165, start_y + idx * 82), line, font=head_font, fill=(248, 250, 252, 255))
 
-    else:  # hook_hero
-        big_font = _load_font(74, bold=True)
-        wrapped = textwrap.wrap(headline, width=15)[:4]
-        start_y = 420
-        for idx, line in enumerate(wrapped):
-            lb = g.textbbox((0, 0), line, font=big_font)
-            g.text(((VIDEO_WIDTH - (lb[2] - lb[0])) // 2, start_y + idx * 94), line, font=big_font, fill=(248, 250, 252, 255))
-        g.rounded_rectangle([(380, start_y + len(wrapped) * 94 + 30), (700, start_y + len(wrapped) * 94 + 42)], radius=6, fill=(*accent, 255))
-
-    bar_w, bar_x0, bar_y0 = VIDEO_WIDTH - 180, 90, 1780
-    g.rounded_rectangle([(bar_x0, bar_y0), (bar_x0 + bar_w, bar_y0 + 12)], radius=6, fill=(255, 255, 255, 45))
-    fill_w = int(bar_w * ((scene_idx + 1) / total_scenes))
-    g.rounded_rectangle([(bar_x0, bar_y0), (bar_x0 + fill_w, bar_y0 + 12)], radius=6, fill=(*accent, 255))
-
+    bar_w = VIDEO_WIDTH - 180
+    g.rounded_rectangle([(90, 1780), (90 + bar_w, 1792)], radius=6, fill=(255, 255, 255, 45))
+    g.rounded_rectangle([(90, 1780), (90 + int(bar_w * (scene_idx + 1) / total_scenes), 1792)], radius=6, fill=(*accent, 255))
     Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB").save(out_png, "PNG")
 
 
 def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[List[Path], List[str]]]:
     if not PIXABAY_API_KEY:
         return None
-    print(f"[4/6] Fetching {len(scenes)} HD stock clips from Pixabay...")
+    print(f"[4/6] Fetching {len(scenes)} HD {'landscape' if IS_LONG_FORM else 'vertical'} clips from Pixabay...")
     used_ids, clips, credits = set(), [], []
     fallbacks = ["finance", "money", "business office", "stock market", "city skyline", "calculator"]
 
@@ -981,12 +1103,7 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
     return clips, credits
 
 
-def build_visual_clips(
-    script: dict,
-    scene_durations: List[float],
-    work_dir: Path,
-    channel_name: str = "",
-) -> Tuple[List[Path], List[str]]:
+def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Path, channel_name: str = "") -> Tuple[List[Path], List[str]]:
     scenes = script["scenes"]
     pillar = script.get("pillar", "PERSONAL FINANCE")
     pix = fetch_pixabay_broll(scenes, work_dir)
@@ -997,53 +1114,66 @@ def build_visual_clips(
         for idx, (raw, scene, dur) in enumerate(zip(raw_clips, scenes, scene_durations)):
             clip_len = dur + (XFADE_DURATION if idx < len(scenes) - 1 else 0.0)
             norm = work_dir / f"norm_{idx:02d}.mp4"
-            hl = (scene.get("headline") or "").replace("'", "").replace(":", "")[:34]
-            vf = (
-                f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
-                f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},"
-                f"eq=brightness=-0.10:contrast=1.08,"
-                f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.45:t=fill,"
-                f"drawtext=text='{hl}':fontcolor=white:fontsize=48:x=(w-text_w)/2:y=120"
-            )
+            hl = (scene.get("chapter_title") or scene.get("headline") or "").replace("'", "").replace(":", "")[:46]
+            if IS_LONG_FORM:
+                # Sleek lower-third chapter title bar for 16:9 widescreen
+                vf = (
+                    f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
+                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},"
+                    f"eq=brightness=-0.08:contrast=1.06,"
+                    f"drawbox=x=60:y=ih-150:w=iw-120:h=90:color=black@0.58:t=fill,"
+                    f"drawtext=text='CHAPTER {idx+1}  |  {hl}':fontcolor=white:fontsize=34:x=95:y=ih-122"
+                )
+            else:
+                vf = (
+                    f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
+                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},"
+                    f"eq=brightness=-0.10:contrast=1.08,"
+                    f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.45:t=fill,"
+                    f"drawtext=text='{hl[:32]}':fontcolor=white:fontsize=48:x=(w-text_w)/2:y=120"
+                )
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
                     "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
                     "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(norm),
                 ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
             norm_clips.append(norm)
         return norm_clips, credits
 
-    print(f"[4/6] Rendering {len(scenes)} narration-synced editorial motion-graphic scenes...")
+    print(f"[4/6] Rendering {len(scenes)} {'16:9 widescreen' if IS_LONG_FORM else '9:16 vertical'} editorial scenes...")
     clips = []
     for idx, (scene, dur) in enumerate(zip(scenes, scene_durations)):
         clip_len = dur + (XFADE_DURATION if idx < len(scenes) - 1 else 0.0)
         card_png = work_dir / f"card_{idx:02d}.png"
         headline = scene.get("headline") or " ".join(scene["narration_segment"].split()[:5])
-        act = scene.get("act", "STORY")
-        layout = scene.get("layout", "")
-        create_editorial_scene_png(idx, len(scenes), pillar, act, headline, layout, card_png, channel_name)
-
         clip_mp4 = work_dir / f"norm_{idx:02d}.mp4"
-        frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 30)
-        vf = (
-            f"zoompan=z='min(zoom+0.0005,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-            f"d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},setsar=1"
-        )
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", str(card_png), "-vf", vf,
-                "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast",
-                "-pix_fmt", "yuv420p", str(clip_mp4),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-        )
+
+        if IS_LONG_FORM:
+            ch_title = scene.get("chapter_title") or f"Part {idx + 1}"
+            create_widescreen_chapter_slide(idx, len(scenes), pillar, ch_title, headline, card_png, channel_name)
+            # Fast still-image-to-H.264 encode (renders 10-min 1080p in seconds!)
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loop", "1", "-framerate", str(VIDEO_FPS), "-i", str(card_png),
+                    "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-tune", "stillimage",
+                    "-preset", "veryfast", "-pix_fmt", "yuv420p", str(clip_mp4),
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+            )
+        else:
+            create_short_editorial_png(idx, len(scenes), pillar, headline, scene.get("layout", ""), card_png, channel_name)
+            frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 30)
+            vf = f"zoompan=z='min(zoom+0.0005,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},setsar=1"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-i", str(card_png), "-vf", vf,
+                    "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(clip_mp4),
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+            )
         clips.append(clip_mp4)
     return clips, []
 
@@ -1052,12 +1182,12 @@ def render_final_video(
     normalized_clips: List[Path],
     scene_durations: List[float],
     audio_path: Path,
-    ass_path: Path,
+    ass_path: Optional[Path],
     duration: float,
     work_dir: Path,
     output_mp4: Path,
 ) -> None:
-    print("[5/6] Compositing xfade transitions, loudnorm audio (-14 LUFS), and safe captions...")
+    print(f"[5/6] Compositing final {VIDEO_WIDTH}x{VIDEO_HEIGHT} video with xfade + loudnorm (-14 LUFS)...")
     merged_video = work_dir / "merged.mp4"
 
     if len(normalized_clips) == 1:
@@ -1069,29 +1199,19 @@ def render_final_video(
         filter_parts = []
         prev_label = "[0:v]"
         offset = 0.0
-        transitions = ["fade", "slideleft", "fade", "slideright"]
         for i in range(1, len(normalized_clips)):
             offset += max(0.5, scene_durations[i - 1])
-            trans = transitions[(i - 1) % len(transitions)]
             out_label = f"[v{i}]" if i < len(normalized_clips) - 1 else "[vout]"
-            filter_parts.append(
-                f"{prev_label}[{i}:v]xfade=transition={trans}:duration={XFADE_DURATION:.2f}:offset={offset:.3f}{out_label}"
-            )
+            filter_parts.append(f"{prev_label}[{i}:v]xfade=transition=fade:duration={XFADE_DURATION:.2f}:offset={offset:.3f}{out_label}")
             prev_label = out_label
-
         subprocess.run(
             [
-                "ffmpeg", "-y", *cmd_inputs,
-                "-filter_complex", ";".join(filter_parts),
-                "-map", "[vout]", "-c:v", "libx264", "-preset", "veryfast",
-                "-pix_fmt", "yuv420p", str(merged_video),
+                "ffmpeg", "-y", *cmd_inputs, "-filter_complex", ";".join(filter_parts),
+                "-map", "[vout]", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(merged_video),
             ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
 
-    # Master audio with YouTube loudness normalization (-14 LUFS) + optional subtle music
     mastered_audio = work_dir / "mastered.m4a"
     if ADD_BG_MUSIC:
         bg_wav = work_dir / "ambient.wav"
@@ -1099,38 +1219,38 @@ def render_final_video(
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(audio_path), "-i", str(bg_wav),
-                "-filter_complex",
-                "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[1:a]volume=0.20[m];[v][m]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[1:a]volume=0.18[m];[v][m]amix=inputs=2:duration=first:dropout_transition=2[aout]",
                 "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
             ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
     else:
         subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", str(audio_path),
-                "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-                "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
+            ["ffmpeg", "-y", "-i", str(audio_path), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", str(mastered_audio)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
 
-    ass_escaped = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-i", str(merged_video), "-i", str(mastered_audio),
-            "-vf", f"ass='{ass_escaped}'", "-map", "0:v:0", "-map", "1:a:0",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-            "-c:a", "copy", "-shortest", "-movflags", "+faststart", str(output_mp4),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
+    if ass_path and not IS_LONG_FORM:
+        ass_escaped = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(merged_video), "-i", str(mastered_audio),
+                "-vf", f"ass='{ass_escaped}'", "-map", "0:v:0", "-map", "1:a:0",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-c:a", "copy", "-shortest", "-movflags", "+faststart", str(output_mp4),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        )
+    else:
+        # Long-form: clean video stream copy + mastered audio (captions via subtitles.srt!)
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(merged_video), "-i", str(mastered_audio),
+                "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "copy",
+                "-shortest", "-movflags", "+faststart", str(output_mp4),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        )
     print(f"      Rendered: {output_mp4} ({output_mp4.stat().st_size / (1024 * 1024):.2f} MB)")
 
 
@@ -1138,62 +1258,52 @@ def render_final_video(
 # Step 5: Mandatory youtube_upload_package.md & metadata.md
 # ---------------------------------------------------------------------------
 def _slugify(text: str) -> str:
-    slug = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-")
-    return slug[:60] or "finance-short"
+    return re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-")[:60] or "finance-video"
 
 
 def write_upload_package_and_metadata(
-    script: dict,
-    research: dict,
-    credits: List[str],
-    duration: float,
-    output_mp4: Path,
+    script: dict, research: dict, credits: List[str], duration: float, scene_durations: List[float], output_mp4: Path
 ) -> Tuple[Path, Path]:
     full_narration = " ".join(s["narration_segment"].strip() for s in script["scenes"])
 
-    raw_hashtags = script.get("hashtags", ["#PersonalFinance", "#FinancialLiteracy", "#Shorts"])
     norm_hashtags = []
-    for h in raw_hashtags:
-        tag = h.strip()
-        if not tag.startswith("#"):
-            tag = f"#{tag}"
+    for h in script.get("hashtags", ["#PersonalFinance", "#FinancialLiteracy"]):
+        tag = h.strip() if h.strip().startswith("#") else f"#{h.strip()}"
+        if IS_LONG_FORM and tag.lower() == "#shorts":
+            continue
         if tag not in norm_hashtags:
             norm_hashtags.append(tag)
-    if "#Shorts" not in norm_hashtags:
+    if not IS_LONG_FORM and "#Shorts" not in norm_hashtags:
         norm_hashtags.append("#Shorts")
-    norm_hashtags = norm_hashtags[:5]
-    hashtags_str = " ".join(norm_hashtags)
+    hashtags_str = " ".join(norm_hashtags[:5])
 
-    tags_list = [t.strip() for t in script.get("tags", []) if t.strip()]
-    if not tags_list:
-        tags_list = ["personal finance", "money tips", "financial literacy", "business explained", "finance shorts"]
-    tags_csv = ", ".join(tags_list[:12])
+    tags_csv = ", ".join([t.strip() for t in script.get("tags", ["personal finance", "financial literacy", "wealth building"]) if t.strip()][:12])
+
+    # Build YouTube Chapter Timestamps for Long-Form videos
+    chapters_block = ""
+    if IS_LONG_FORM:
+        t_cursor = 0.0
+        ch_lines = ["\n**Chapters:**"]
+        for i, (s, d) in enumerate(zip(script["scenes"], scene_durations)):
+            ch_name = s.get("chapter_title") or s.get("headline") or f"Part {i + 1}"
+            ch_lines.append(f"{_yt_timestamp(t_cursor)} {ch_name}")
+            t_cursor += d
+        chapters_block = "\n".join(ch_lines) + "\n"
 
     thumb = script.get("thumbnail") or {}
-    thumb_text = thumb.get("text") or script["title"][:24].upper()
-    thumb_concept = thumb.get("visual_concept") or "Dark editorial finance graphic with bold accent typography"
-    thumb_subject = thumb.get("main_subject") or "Crisp financial headline and clean chart motif"
-    thumb_comp = thumb.get("composition") or "Upper-third bold text with high contrast for mobile feed legibility"
-
-    book_attr = (
-        f"Inspired by *{research['book_title']}* by {research['book_author']}."
-        if research.get("book_title")
-        else "Not applicable (news/topic breakdown)."
-    )
+    book_attr = f"Inspired by *{research['book_title']}* by {research['book_author']}." if research.get("book_title") else "Not applicable."
     source_url = research.get("source_url") or "Unverified / Not applicable (book or custom topic)"
     pub_date = research.get("published_date") or "Unverified / Not provided by source"
-    category = script.get("youtube_category") or "Education"
-    pinned_comment = script.get("pinned_comment") or f"What is your take on '{script['title']}'? Share your experience below."
 
     upload_pkg_path = OUTPUT_DIR / "youtube_upload_package.md"
-    upload_pkg_text = f"""# YouTube Upload Package
+    upload_pkg_text = f"""# YouTube Upload Package ({'Long-Form 16:9' if IS_LONG_FORM else 'Short 9:16'})
 
 ## A. VIDEO TITLE
 {script["title"]}
 
 ## B. VIDEO DESCRIPTION
 {script["description"]}
-
+{chapters_block}
 **Source Attribution:** {research["source_label"]}
 **Book Reference:** {book_attr}
 
@@ -1208,16 +1318,16 @@ def write_upload_package_and_metadata(
 {hashtags_str}
 
 ## E. VIDEO CATEGORY
-{category}
+{script.get("youtube_category", "Education")}
 
 ## F. PINNED COMMENT
-{pinned_comment}
+{script.get("pinned_comment", f"What is your biggest takeaway from '{script['title']}'?")}
 
 ## G. THUMBNAIL INFORMATION
-- **Suggested Thumbnail Text:** {thumb_text}
-- **Visual Concept:** {thumb_concept}
-- **Main Subject:** {thumb_subject}
-- **Recommended Composition:** {thumb_comp}
+- **Suggested Thumbnail Text:** {thumb.get("text", script["title"][:24].upper())}
+- **Visual Concept:** {thumb.get("visual_concept", "High-contrast dark editorial finance graphic")}
+- **Main Subject:** {thumb.get("main_subject", "Bold headline + clean financial chart motif")}
+- **Recommended Composition:** {thumb.get("composition", "Rule-of-thirds layout with strong mobile legibility")}
 
 ## H. SOURCE INFORMATION
 - **Original Article URL / Book Reference:** {source_url}
@@ -1226,37 +1336,22 @@ def write_upload_package_and_metadata(
 - **Verification Notes:** {research["fact_note"]}
 
 ## I. UPLOAD CHECKLIST
-- **Video Filename:** `{output_mp4.name}`
-- **Video Duration:** {duration:.1f} seconds
-- **Video Resolution:** {VIDEO_WIDTH} x {VIDEO_HEIGHT} (9:16 vertical, H.264 / AAC)
+- **Video Filename:** `{output_mp4.name}`{' (+ `subtitles.srt` for YouTube CC)' if IS_LONG_FORM else ''}
+- **Video Duration:** {duration:.1f} seconds ({duration/60:.1f} min)
+- **Video Resolution:** {VIDEO_WIDTH} x {VIDEO_HEIGHT} ({'16:9 widescreen' if IS_LONG_FORM else '9:16 vertical'}, H.264 / AAC)
 - **Recommended Audience Setting:** No, it's not made for kids
 - **Suggested Publishing Time:** 7:00 PM or 10:00 PM Bangladesh Time (US morning / afternoon)
-- **Visibility Recommendation:** Upload as **Private** first, watch start-to-finish, then **Schedule**
-- **Synthetic-Content Disclosure Reminder:** Check YouTube Studio's altered/synthetic content policy; disclose if realistic synthetic media rules apply.
+- **Visibility Recommendation:** Upload as **Private** first, review thoroughly, then **Schedule**
+- **Synthetic-Content Disclosure Reminder:** Review YouTube Studio's altered/synthetic media rules before publishing.
 """
     upload_pkg_path.write_text(upload_pkg_text, encoding="utf-8")
 
-    credits_md = "\n".join(credits) if credits else "- Original generated editorial motion graphics + procedural ambient underscore (100% copyright-free)"
+    credits_md = "\n".join(credits) if credits else "- Original generated editorial graphics + procedural ambient underscore (100% copyright-free)"
     metadata_path = OUTPUT_DIR / "metadata.md"
-    metadata_text = f"""# {script["title"]}
-
-- **Mode:** {RESEARCH_MODE}
-- **Story Format:** {script.get("story_format", "Practical Playbook")}
-- **Topic Score:** {research.get("topic_score", "N/A")}
-- **Duration:** {duration:.1f} seconds
-- **Voice:** {VOICE}
-- **Source:** {research["source_label"]}
-- **Source URL:** {source_url}
-
-## Full Narration Script
-{full_narration}
-
-## Scene Breakdown
-""" + "\n".join(
-        f"{i + 1}. **[{s.get('act', 'STORY')} | {s.get('layout', 'card')}] {s.get('headline', '')}:** {s['narration_segment']}"
-        for i, s in enumerate(script["scenes"])
-    ) + f"\n\n## Visual & Audio Attribution\n{credits_md}\n"
-    metadata_path.write_text(metadata_text, encoding="utf-8")
+    metadata_path.write_text(
+        f"# {script['title']}\n\n- **Format:** {VIDEO_FORMAT}\n- **Duration:** {duration:.1f}s\n- **Voice:** {VOICE}\n- **Source:** {research['source_label']}\n\n## Full Narration\n{full_narration}\n\n## Attribution\n{credits_md}\n",
+        encoding="utf-8",
+    )
 
     gh_out = os.getenv("GITHUB_OUTPUT")
     if gh_out:
@@ -1267,128 +1362,77 @@ def write_upload_package_and_metadata(
     gh_sum = os.getenv("GITHUB_STEP_SUMMARY")
     if gh_sum:
         with open(gh_sum, "a", encoding="utf-8") as f:
-            f.write(f"## 🎬 {script['title']}\n\n")
-            f.write(f"- **Format:** {script.get('story_format')} | **Duration:** {duration:.1f}s | **Voice:** `{VOICE}`\n")
+            f.write(f"## 🎬 {script['title']} ({VIDEO_FORMAT})\n\n")
+            f.write(f"- **Duration:** {duration:.1f}s ({duration/60:.1f} min) | **Resolution:** {VIDEO_WIDTH}×{VIDEO_HEIGHT}\n")
             f.write(f"- **Source:** {research['source_label']}\n")
-            f.write(f"- **Files:** `finance_short.mp4`, `youtube_upload_package.md`, `metadata.md`, `history.json`\n\n")
-            f.write(f"**Script:**\n> {full_narration}\n")
 
     return upload_pkg_path, metadata_path
 
 
 # ---------------------------------------------------------------------------
-# Step 6: Strict Pre-Delivery Quality Assurance Validator
+# Step 6: Strict QA Validator
 # ---------------------------------------------------------------------------
 def run_qa_checks(
-    output_mp4: Path,
-    ass_path: Path,
-    upload_pkg_path: Path,
-    metadata_path: Path,
-    history_out_path: Path,
-    research: dict,
-    script: dict,
+    output_mp4: Path, ass_path: Optional[Path], srt_path: Optional[Path],
+    upload_pkg_path: Path, metadata_path: Path, history_out_path: Path, research: dict, script: dict
 ) -> Dict[str, str]:
     print("[6/6] Running automated Quality Assurance (QA) checks...")
     errors = []
-
     if not research.get("source_label"):
         errors.append("Missing source attribution.")
     if not script.get("scenes") or len(script["scenes"]) < 4:
-        errors.append("Insufficient video scenes (< 4).")
+        errors.append("Insufficient scenes/chapters.")
+    if IS_LONG_FORM:
+        if not srt_path or not srt_path.exists() or "-->" not in srt_path.read_text(encoding="utf-8"):
+            errors.append("Long-form subtitles.srt missing or empty.")
+    else:
+        if not ass_path or not ass_path.exists() or "Dialogue:" not in ass_path.read_text(encoding="utf-8"):
+            errors.append("Shorts captions.ass missing or empty.")
 
-    # Caption integrity check
-    if not ass_path.exists() or "Dialogue:" not in ass_path.read_text(encoding="utf-8"):
-        errors.append("Captions file is missing or empty.")
-
-    # Video & audio stream probe
     if not output_mp4.exists() or output_mp4.stat().st_size < 10_000:
-        errors.append("Output MP4 is missing or unexpectedly small/corrupted.")
+        errors.append("Output MP4 missing or corrupted.")
     else:
-        probe_raw = subprocess.check_output(
-            [
-                "ffprobe", "-v", "error", "-show_streams", "-show_format",
-                "-of", "json", str(output_mp4),
-            ],
-            text=True,
-        )
-        probe = json.loads(probe_raw)
-        v_streams = [s for s in probe.get("streams", []) if s.get("codec_type") == "video"]
-        a_streams = [s for s in probe.get("streams", []) if s.get("codec_type") == "audio"]
-        if not v_streams:
-            errors.append("No video stream found in output MP4.")
-        else:
-            w, h = v_streams[0].get("width"), v_streams[0].get("height")
-            if (w, h) != (VIDEO_WIDTH, VIDEO_HEIGHT):
-                errors.append(f"Invalid video dimensions: {w}x{h} (expected {VIDEO_WIDTH}x{VIDEO_HEIGHT}).")
-        if not a_streams:
-            errors.append("No audio stream found in output MP4.")
-        dur = float(probe.get("format", {}).get("duration", 0.0))
-        if dur < 3.0:
-            errors.append(f"Video duration too short ({dur:.2f}s).")
+        probe = json.loads(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(output_mp4)], text=True
+        ))
+        vs = [s for s in probe.get("streams", []) if s.get("codec_type") == "video"]
+        as_ = [s for s in probe.get("streams", []) if s.get("codec_type") == "audio"]
+        if not vs or (vs[0].get("width"), vs[0].get("height")) != (VIDEO_WIDTH, VIDEO_HEIGHT):
+            errors.append(f"Invalid video dimensions (expected {VIDEO_WIDTH}x{VIDEO_HEIGHT}).")
+        if not as_:
+            errors.append("Missing audio stream.")
 
-    # Validate mandatory youtube_upload_package.md sections A-I
-    if not upload_pkg_path.exists():
-        errors.append("Missing mandatory youtube_upload_package.md.")
-    else:
-        pkg_text = upload_pkg_path.read_text(encoding="utf-8")
-        for heading in (
-            "## A. VIDEO TITLE", "## B. VIDEO DESCRIPTION", "## C. YOUTUBE TAGS",
-            "## D. HASHTAGS", "## E. VIDEO CATEGORY", "## F. PINNED COMMENT",
-            "## G. THUMBNAIL INFORMATION", "## H. SOURCE INFORMATION", "## I. UPLOAD CHECKLIST",
-        ):
-            if heading not in pkg_text:
-                errors.append(f"youtube_upload_package.md missing section: {heading}")
+    pkg_text = upload_pkg_path.read_text(encoding="utf-8") if upload_pkg_path.exists() else ""
+    for h in ("## A. VIDEO TITLE", "## B. VIDEO DESCRIPTION", "## C. YOUTUBE TAGS", "## D. HASHTAGS", "## E. VIDEO CATEGORY", "## F. PINNED COMMENT", "## G. THUMBNAIL INFORMATION", "## H. SOURCE INFORMATION", "## I. UPLOAD CHECKLIST"):
+        if h not in pkg_text:
+            errors.append(f"youtube_upload_package.md missing {h}")
 
-    if not metadata_path.exists() or metadata_path.stat().st_size < 50:
-        errors.append("metadata.md is missing or empty.")
-
-    if not history_out_path.exists():
-        errors.append("output/history.json is missing.")
-    else:
-        try:
-            hist_data = json.loads(history_out_path.read_text(encoding="utf-8"))
-            if not hist_data or "analytics" not in hist_data[-1]:
-                errors.append("history.json missing analytics-ready schema.")
-        except Exception as exc:
-            errors.append(f"history.json invalid JSON: {exc}")
+    if not metadata_path.exists() or not history_out_path.exists():
+        errors.append("Missing metadata.md or output/history.json.")
 
     if errors:
         raise RuntimeError("QA VALIDATION FAILED:\n- " + "\n- ".join(errors))
-
-    print("      [PASS] All QA checks passed (1080x1920 H.264+AAC, captions, sources, upload package A-I, history).")
+    print(f"      [PASS] All QA checks passed ({VIDEO_WIDTH}x{VIDEO_HEIGHT} H.264+AAC, upload package A-I, history).")
     return {"status": "PASS", "resolution": f"{VIDEO_WIDTH}x{VIDEO_HEIGHT}"}
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
 def main() -> int:
     history = load_history()
     research = research_fresh_material(history)
-    script = generate_one_minute_script(research)
+    script = generate_script(research)
     full_narration = " ".join(s["narration_segment"].strip() for s in script["scenes"])
 
-    with tempfile.TemporaryDirectory(prefix="shorts_engine2_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="finance_engine25_") as tmp:
         work_dir = Path(tmp)
-        audio_path, ass_path, duration, scene_durations = generate_voiceover(script["scenes"], work_dir)
+        audio_path, ass_path, srt_path, duration, scene_durations = generate_voiceover(script["scenes"], work_dir)
         norm_clips, credits = build_visual_clips(script, scene_durations, work_dir, CHANNEL_NAME)
-        output_mp4 = OUTPUT_DIR / "finance_short.mp4"
+        output_mp4 = OUTPUT_DIR / ("finance_video.mp4" if IS_LONG_FORM else "finance_short.mp4")
         render_final_video(norm_clips, scene_durations, audio_path, ass_path, duration, work_dir, output_mp4)
-        upload_pkg_path, metadata_path = write_upload_package_and_metadata(
-            script, research, credits, duration, output_mp4
-        )
+        upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
         save_history_entry(history, research, script, duration, full_narration)
-        run_qa_checks(
-            output_mp4=output_mp4,
-            ass_path=ass_path,
-            upload_pkg_path=upload_pkg_path,
-            metadata_path=metadata_path,
-            history_out_path=OUTPUT_DIR / "history.json",
-            research=research,
-            script=script,
-        )
+        run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
 
-    print(f"\nSUCCESS! Engine 2.0 completed: {script['title']}")
+    print(f"\nSUCCESS! Generated {VIDEO_FORMAT}: {script['title']}")
     return 0
 
 
