@@ -25,11 +25,22 @@ on:
           - "en-US-AndrewNeural (American Male)"
           - "en-US-AvaNeural (American Female)"
           - "en-GB-RyanNeural (British Male)"
+      add_music:
+        description: "Add subtle copyright-free background music?"
+        required: true
+        type: boolean
+        default: true
       channel_name:
         description: "Optional watermark text (leave blank for none)"
         required: false
         type: string
         default: ""
+
+  # Uncomment these 3 lines later to auto-generate 2 Shorts every day
+  # (13:00 UTC = 7:00 PM Bangladesh Time | 16:00 UTC = 10:00 PM Bangladesh Time)
+  # schedule:
+  #   - cron: "0 13 * * *"
+  #   - cron: "0 16 * * *"
 
 permissions:
   contents: write
@@ -57,11 +68,14 @@ jobs:
         run: pip install --no-cache-dir -r requirements.txt
 
       - name: Research & Generate 1-Minute Short
+        id: gen
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           RESEARCH_MODE: ${{ github.event.inputs.research_mode || 'Live Finance News (Auto)' }}
           CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
           SHORT_VOICE: ${{ github.event.inputs.voice || 'en-US-AndrewNeural' }}
+          ADD_BG_MUSIC: ${{ github.event.inputs.add_music || 'true' }}
           CHANNEL_NAME: ${{ github.event.inputs.channel_name || '' }}
           OUTPUT_DIR: output
         run: python generate_short.py
@@ -79,7 +93,7 @@ jobs:
       - name: Upload finished Short & Metadata
         uses: actions/upload-artifact@v4
         with:
-          name: finance-short-${{ github.run_number }}
+          name: ${{ steps.gen.outputs.artifact_slug || 'finance-short' }}-${{ github.run_number }}
           path: |
             output/short_final.mp4
             output/metadata.md
