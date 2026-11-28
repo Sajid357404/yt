@@ -275,6 +275,7 @@
         workerUrl: "",
         studioPin: "",
         mode: "demo", // "demo" | "live"
+        defaultFormat: "Short (1-Min 9:16)",
         defaultVoice: "en-US-AndrewNeural (American Male)",
         defaultChannel: "",
         defaultMusic: true,
@@ -629,6 +630,8 @@
             files.metadataMd = await entry.async("string");
           } else if (base === "history.json") {
             files.historyJson = await entry.async("string");
+          } else if (base.endsWith(".srt")) {
+            files.srtText = await entry.async("string");
           }
         }
 
@@ -694,6 +697,7 @@
               <button id="dlHistBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition">
                 <i data-lucide="database" class="w-3.5 h-3.5"></i><span>history.json</span>
               </button>
+              ${files.srtText ? `<button id="dlSrtBtn" class="col-span-2 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/30 text-sky-200 text-xs font-semibold transition"><i data-lucide="subtitles" class="w-3.5 h-3.5"></i><span>Download subtitles.srt (YouTube CC)</span></button>` : ""}
             </div>
           </div>
           <div class="lg:col-span-3 space-y-3">
@@ -747,6 +751,9 @@
       document.getElementById("dlUploadMdBtn").onclick = () => downloadBlob(new Blob([files.uploadMd || ""], { type: "text/markdown" }), "youtube_upload_package.md");
       document.getElementById("dlMetaBtn").onclick = () => downloadBlob(new Blob([files.metadataMd || ""], { type: "text/markdown" }), "metadata.md");
       document.getElementById("dlHistBtn").onclick = () => downloadBlob(new Blob([files.historyJson || "[]"], { type: "application/json" }), "history.json");
+      if (files.srtText && document.getElementById("dlSrtBtn")) {
+        document.getElementById("dlSrtBtn").onclick = () => downloadBlob(new Blob([files.srtText], { type: "text/plain" }), "subtitles.srt");
+      }
 
       if (parsed) {
         body.querySelectorAll("[data-copy-field]").forEach((btn) => {
@@ -885,6 +892,13 @@
             <p class="text-xs text-slate-400 mt-0.5">Matches your existing <code class="text-emerald-300">.github/workflows/main.yml</code> inputs.</p>
           </div>
           <form id="generateForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Video Format</label>
+              <select id="genFormat" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <option value="Short (1-Min 9:16)">Short (1-Min · 9:16 Vertical)</option>
+                <option value="Long-Form (8-10 Min 16:9)">Long-Form (8–10 Min · 16:9 Widescreen · Higher RPM)</option>
+              </select>
+            </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1.5">Research Mode</label>
               <select id="genMode" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
@@ -1128,6 +1142,7 @@
         genForm.onsubmit = (e) => {
           e.preventDefault();
           triggerGeneration({
+            video_format: document.getElementById("genFormat").value,
             research_mode: document.getElementById("genMode").value,
             custom_input: document.getElementById("genCustom").value.trim(),
             voice: document.getElementById("genVoice").value,
