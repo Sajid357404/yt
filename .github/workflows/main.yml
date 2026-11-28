@@ -18,6 +18,8 @@ on:
         default: "Live Finance News (Auto)"
         options:
           - "Live Finance News (Auto)"
+          - "Economics & Macro (20,000+ Topics)"
+          - "Business & Strategy (20,000+ Topics)"
           - "Classic Finance Book Lesson (Auto)"
       custom_input:
         description: "Optional: paste an article URL, book title, or topic (overrides auto)"
