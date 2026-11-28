@@ -855,7 +855,7 @@ def create_editorial_scene_png(
         g.text(((VIDEO_WIDTH - (bb[2] - bb[0])) // 2, 95), channel_name.upper(), font=bf, fill=(226, 232, 240, 210))
 
     pf = _load_font(28, bold=True)
-    pt = f"{pillar.upper()[:18]}  •  {act_label.upper()[:10]}  •  {scene_idx + 1}/{total_scenes}"
+    pt = pillar.upper()[:24]
     pb = g.textbbox((0, 0), pt, font=pf)
     pw = pb[2] - pb[0] + 54
     px0, py0 = (VIDEO_WIDTH - pw) // 2, 180
