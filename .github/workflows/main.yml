@@ -80,16 +80,6 @@ jobs:
           OUTPUT_DIR: output
         run: python generate_short.py
 
-      - name: Save analytics-ready topic history (prevents repeats)
-        run: |
-          if [ -f history.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add history.json
-            git diff --staged --quiet || git commit -m "chore: log generated short in history.json"
-            git push
-          fi
-
       - name: Upload Complete YouTube Production Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -100,3 +90,15 @@ jobs:
             output/metadata.md
             output/history.json
           retention-days: 7
+
+      - name: Save analytics-ready topic history (prevents repeats)
+        continue-on-error: true
+        run: |
+          if [ -f history.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add history.json
+            git diff --staged --quiet || git commit -m "chore: log generated short in history.json"
+            git pull --rebase --autostash origin main
+            git push
+          fi
