@@ -64,8 +64,34 @@ XFADE_DURATION = 0.25
 FINANCE_RSS_FEEDS = [
     ("CNBC Personal Finance", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=21324812"),
     ("CNBC Business", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147"),
+    ("CNBC Economy", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
+    ("CNBC Investing", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"),
+    ("Yahoo Finance News", "https://finance.yahoo.com/news/rssindex"),
     ("Google News Personal Finance", "https://news.google.com/rss/search?q=personal+finance+OR+investing+tips+OR+money+habits&hl=en-US&gl=US&ceid=US:en"),
     ("Google News Business Strategy", "https://news.google.com/rss/search?q=how+company+makes+money+OR+business+strategy+earnings&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Macroeconomics", "https://news.google.com/rss/search?q=inflation+OR+central+bank+OR+interest+rates+OR+GDP+economy&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Global Economics", "https://news.google.com/rss/search?q=housing+market+OR+labor+market+OR+global+trade+economics&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Startups & Tech Business", "https://news.google.com/rss/search?q=startup+business+model+OR+tech+company+revenue+profit&hl=en-US&gl=US&ceid=US:en"),
+]
+
+# Massive 20,000+ Topic Pool via Free Public Wikipedia Economics, Business & Finance Categories
+WIKIPEDIA_TOPIC_CATEGORIES = [
+    "Category:Personal_finance",
+    "Category:Behavioral_economics",
+    "Category:Corporate_finance",
+    "Category:Business_models",
+    "Category:Economic_bubbles",
+    "Category:Financial_crises",
+    "Category:Macroeconomics",
+    "Category:Microeconomics",
+    "Category:Investment",
+    "Category:Entrepreneurship",
+    "Category:Economic_history",
+    "Category:Monetary_economics",
+    "Category:International_trade",
+    "Category:Financial_markets",
+    "Category:Business_terms",
+    "Category:Market_failure",
 ]
 
 BOILERPLATE_PHRASES = (
@@ -248,7 +274,7 @@ def save_history_entry(
         },
     }
     history.append(entry)
-    trimmed = history[-400:]
+    trimmed = history[-5000:]
     HISTORY_FILE.write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
     (OUTPUT_DIR / "history.json").write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
     return entry
@@ -321,6 +347,98 @@ def classify_fact_vs_opinion(title: str, desc: str) -> str:
     return "Reported news / factual development — stick strictly to reported details."
 
 
+def fetch_wikipedia_econ_business_topic(history: List[dict]) -> Optional[dict]:
+    """
+    Tap into 20,000+ free public Economics, Business & Finance articles via Wikipedia's
+    MediaWiki API (category + subcategory exploration), skipping anything in history.json.
+    """
+    api_url = "https://en.wikipedia.org/w/api.php"
+    headers = {"User-Agent": "FinanceMediaEngine/2.5 (educational video research)"}
+    cats = list(WIKIPEDIA_TOPIC_CATEGORIES)
+    random.shuffle(cats)
+
+    for root_cat in cats[:5]:
+        try:
+            # Step A: list pages + subcategories inside the root category
+            r = requests.get(
+                api_url,
+                headers=headers,
+                params={
+                    "action": "query", "list": "categorymembers", "cmtitle": root_cat,
+                    "cmtype": "page|subcat", "cmlimit": 50, "format": "json",
+                },
+                timeout=15,
+            )
+            if r.status_code != 200:
+                continue
+            members = r.json().get("query", {}).get("categorymembers", [])
+            pages = [m for m in members if m.get("ns") == 0]
+            subcats = [m for m in members if m.get("ns") == 14]
+
+            # 50% chance to dive one level deeper into a random subcategory for massive 20,000+ topic breadth
+            if subcats and (not pages or random.random() < 0.55):
+                sub = random.choice(subcats)["title"]
+                r2 = requests.get(
+                    api_url,
+                    headers=headers,
+                    params={
+                        "action": "query", "list": "categorymembers", "cmtitle": sub,
+                        "cmtype": "page", "cmlimit": 50, "format": "json",
+                    },
+                    timeout=15,
+                )
+                if r2.status_code == 200:
+                    sub_pages = [m for m in r2.json().get("query", {}).get("categorymembers", []) if m.get("ns") == 0]
+                    if sub_pages:
+                        pages = sub_pages
+
+            random.shuffle(pages)
+            for pg in pages[:12]:
+                title = pg.get("title", "").strip()
+                if not title or title.lower().startswith(("list of ", "index of ", "outline of ", "glossary of ")):
+                    continue
+                key = f"wiki:{title.lower()}"
+                if is_duplicate_topic(key, title, history, threshold=0.45):
+                    continue
+
+                # Step B: fetch clean plain-text extract + canonical URL
+                r3 = requests.get(
+                    api_url,
+                    headers=headers,
+                    params={
+                        "action": "query", "prop": "extracts|info", "inprop": "url",
+                        "explaintext": 1, "exchars": 3000, "titles": title, "format": "json",
+                    },
+                    timeout=15,
+                )
+                if r3.status_code != 200:
+                    continue
+                page_obj = next(iter(r3.json().get("query", {}).get("pages", {}).values()), {})
+                extract = (page_obj.get("extract") or "").strip()
+                full_url = page_obj.get("fullurl") or f"https://en.wikipedia.org/wiki/{title.replace(' ', '_')}"
+                if len(extract) < 280:
+                    continue
+
+                cat_clean = root_cat.replace("Category:", "").replace("_", " ")
+                print(f"      Picked fresh Wikipedia topic ({cat_clean}): {title}")
+                return {
+                    "key": key,
+                    "pillar": "ECONOMICS & BUSINESS" if any(k in cat_clean.lower() for k in ("econ", "business", "trade", "entrepreneur", "market")) else "FINANCE EXPLAINED",
+                    "source_label": f"Wikipedia ({cat_clean}) — {title}",
+                    "source_url": full_url,
+                    "published_date": None,
+                    "book_title": None,
+                    "book_author": None,
+                    "fact_note": "Public encyclopedia reference — explain clearly in plain English with practical everyday examples; never invent extra stats.",
+                    "topic_score": 90.0,
+                    "raw_title": title,
+                    "raw_notes": f"Topic: {title}\nCategory: {cat_clean}\nSource URL: {full_url}\nReference Summary:\n{extract[:2600]}",
+                }
+        except Exception as exc:
+            print(f"      Skipped Wikipedia category '{root_cat}': {exc}")
+    return None
+
+
 def research_fresh_material(history: List[dict]) -> dict:
     if CUSTOM_INPUT:
         if CUSTOM_INPUT.startswith(("http://", "https://")):
@@ -354,8 +472,14 @@ def research_fresh_material(history: List[dict]) -> dict:
             "raw_notes": f"Create a clear, practical educational breakdown about: {CUSTOM_INPUT}",
         }
 
-    # Classic Book / Deep-Dive Library (strictly separated libraries + global history check!)
+    # Classic Book / 20,000+ Economics & Business Knowledge Engine
     if "book" in RESEARCH_MODE.lower():
+        # 50% of runs explore the 20,000+ Wikipedia Economics/Business/Finance graph so topics never run dry!
+        if random.random() < 0.50:
+            print("[1/6] Exploring 20,000+ Economics, Business & Finance knowledge topics (Wikipedia API)...")
+            wiki_topic = fetch_wikipedia_econ_business_topic(history)
+            if wiki_topic:
+                return wiki_topic
         if IS_LONG_FORM:
             print(f"[1/6] Selecting unused Long-Form Deep Dive (cross-checked against all Shorts & Long history)...")
             unused = [
