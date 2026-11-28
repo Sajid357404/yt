@@ -964,19 +964,69 @@ def build_srt_subtitles(word_timings: List[dict], srt_path: Path, max_words: int
     srt_path.write_text("".join(out), encoding="utf-8")
 
 
-async def _synthesize_edge_tts(text: str, voice: str, audio_path: Path) -> List[dict]:
+def _sanitize_tts_text(text: str) -> str:
+    clean = (text or "").replace("&", " and ").replace("<", "").replace(">", "")
+    clean = clean.replace("—", ", ").replace("–", ", ")
+    return re.sub(r"\s+", " ", clean).strip()
+
+
+async def _synthesize_single_chunk(text: str, voice: str, out_mp3: Path, rate: str) -> List[dict]:
+    voices_to_try = [voice, "en-US-GuyNeural", "en-US-AriaNeural"]
+    last_err = None
+    for v in voices_to_try:
+        for attempt in range(3):
+            try:
+                communicate = edge_tts.Communicate(text=text, voice=v, rate=rate)
+                timings = []
+                with open(out_mp3, "wb") as af:
+                    async for chunk in communicate.stream():
+                        if chunk["type"] == "audio":
+                            af.write(chunk["data"])
+                        elif chunk["type"] == "WordBoundary":
+                            start_s = chunk["offset"] / 10_000_000.0
+                            dur_s = chunk["duration"] / 10_000_000.0
+                            timings.append({"text": chunk["text"], "start": start_s, "end": start_s + dur_s})
+                if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                    return timings
+            except Exception as exc:
+                last_err = exc
+                await asyncio.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"edge-tts failed after retries: {last_err}")
+
+
+async def _synthesize_edge_tts(scenes_or_text, voice: str, audio_path: Path, work_dir: Path) -> Tuple[List[dict], List[float]]:
     rate = "+0%" if IS_LONG_FORM else "+2%"
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-    word_timings = []
-    with open(audio_path, "wb") as audio_file:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_file.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_s = chunk["offset"] / 10_000_000.0
-                dur_s = chunk["duration"] / 10_000_000.0
-                word_timings.append({"text": chunk["text"], "start": start_s, "end": start_s + dur_s})
-    return word_timings
+    segments = scenes_or_text if isinstance(scenes_or_text, list) else [str(scenes_or_text)]
+    chunk_mp3s, all_timings, exact_durs = [], [], []
+    offset_s = 0.0
+
+    for idx, seg in enumerate(segments):
+        clean_seg = _sanitize_tts_text(seg)
+        if not clean_seg:
+            continue
+        part_mp3 = work_dir / f"tts_part_{idx:02d}.mp3"
+        part_timings = await _synthesize_single_chunk(clean_seg, voice, part_mp3, rate)
+        part_dur = get_media_duration(part_mp3)
+        if not part_timings:
+            words = clean_seg.split()
+            step = part_dur / max(len(words), 1)
+            part_timings = [{"text": w, "start": i * step, "end": (i + 1) * step} for i, w in enumerate(words)]
+        for wt in part_timings:
+            all_timings.append({"text": wt["text"], "start": wt["start"] + offset_s, "end": wt["end"] + offset_s})
+        chunk_mp3s.append(part_mp3)
+        exact_durs.append(round(part_dur, 3))
+        offset_s += part_dur
+
+    if len(chunk_mp3s) == 1:
+        shutil.copy(chunk_mp3s[0], audio_path)
+    else:
+        lst = work_dir / "tts_concat.txt"
+        lst.write_text("\n".join(f"file '{p.resolve()}'" for p in chunk_mp3s) + "\n", encoding="utf-8")
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(audio_path)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        )
+    return all_timings, exact_durs
 
 
 def get_media_duration(path: Path) -> float:
@@ -1007,18 +1057,12 @@ def compute_synced_scene_durations(scenes: List[dict], word_timings: List[dict],
 
 
 def generate_voiceover(scenes: List[dict], work_dir: Path) -> Tuple[Path, Optional[Path], Optional[Path], float, List[float]]:
-    full_narration = " ".join(s["narration_segment"].strip() for s in scenes)
-    print(f"[3/6] Generating {'Long-Form' if IS_LONG_FORM else 'Short'} narration via edge-tts ({VOICE})...")
+    seg_texts = [s["narration_segment"].strip() for s in scenes]
+    print(f"[3/6] Generating {'Long-Form' if IS_LONG_FORM else 'Short'} narration chapter-by-chapter via edge-tts ({VOICE})...")
     audio_path = work_dir / "voiceover.mp3"
-    word_timings = asyncio.run(_synthesize_edge_tts(full_narration, VOICE, audio_path))
+    word_timings, exact_durs = asyncio.run(_synthesize_edge_tts(seg_texts, VOICE, audio_path, work_dir))
     duration = get_media_duration(audio_path)
-
-    if not word_timings:
-        words = full_narration.split()
-        step = duration / max(len(words), 1)
-        word_timings = [{"text": w, "start": i * step, "end": (i + 1) * step} for i, w in enumerate(words)]
-
-    scene_durations = compute_synced_scene_durations(scenes, word_timings, duration)
+    scene_durations = exact_durs if len(exact_durs) == len(scenes) else compute_synced_scene_durations(scenes, word_timings, duration)
     ass_path = None
     srt_path = None
     if IS_LONG_FORM:
