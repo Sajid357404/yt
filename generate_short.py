@@ -683,70 +683,106 @@ def _call_github_models_json(system_msg: str, user_msg: str, max_tokens: int = 3
 
 
 def _fallback_long_script(research: dict) -> dict:
-    """Rich 6-chapter educational fallback (~1,050+ words -> ~7-8 min) if GitHub Models is unavailable."""
-    print("      Using structured 6-chapter Long-Form fallback scriptwriter.")
-    clean_title = research["raw_title"].split(" - ")[0].strip()[:68]
+    """True 8-to-9 minute (~1,320+ words) 8-chapter fallback grounded in the researched Wikipedia/article text."""
+    print("      Using 8-chapter Long-Form (~8.5-9 min) research-grounded scriptwriter.")
+    clean_title = _trim_words(research["raw_title"].split(" - ")[0].strip(), 64)
+    # Extract clean factual sentences from the Wikipedia/RSS research notes
+    raw_body = re.sub(r"^(Topic|Category|Source URL|Reference Summary|Headline|Publication Date|Fact/Opinion Guidance|Summary|Article Excerpt):.*$", "", research.get("raw_notes", ""), flags=re.M).strip()
+    fact_sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", raw_body) if len(s.strip()) > 45 and not _is_boilerplate(s)]
+    fact_chunk_1 = " ".join(fact_sents[:4]) if fact_sents else f"{clean_title} is a revealing case study in how financial incentives, capital allocation, and risk management interact in the real world."
+    fact_chunk_2 = " ".join(fact_sents[4:8]) if len(fact_sents) > 4 else "When you trace the timeline carefully, the turning points rarely happen overnight; instead, quiet structural pressures build up over years before they ever make front-page headlines."
+    fact_chunk_3 = " ".join(fact_sents[8:12]) if len(fact_sents) > 8 else "Economists and institutional analysts often point back to episodes like this because the underlying mechanics repeat across different decades, industries, and credit cycles."
+
     chapters = [
         {
-            "chapter_title": "Why This Topic Matters Now",
-            "headline": clean_title[:42],
+            "chapter_title": "Introduction & Why This Matters",
+            "headline": _trim_words(clean_title, 40),
             "visual_query": "finance city skyline",
             "narration_segment": (
-                f"Most people spend decades working for money, yet almost nobody pauses to understand the hidden rules behind {clean_title}. "
-                "When you scroll past headlines or hear quick financial tips online, it is easy to miss the deeper mechanics that quietly decide who builds lasting wealth and who stays stuck in a stressful cycle. "
-                "Over the next few minutes, we are going to break this down step by step in plain English — no hype, no jargon, and no unrealistic promises. "
-                "We will look at why conventional advice often fails, walk through the real math and incentives underneath, compare two realistic everyday scenarios, and finish with a simple playbook you can apply right away."
+                f"Most people spend decades earning, spending, and investing money without ever studying the real-world financial stories that shape our modern economy. Today, we are taking a deep, plain-English look at {clean_title}. "
+                "When you only see a two-line headline or a quick social media post, it is easy to miss the deeper mechanics underneath — the incentives, the balance-sheet pressures, and the human decisions that actually drive financial outcomes. "
+                "Over the next eight to nine minutes, we are going to break down the full story step by step with zero jargon and zero hype. "
+                "We will start with the documented background and historical context, examine the exact financial mechanism at work, unpack the warning signs that were easy to miss at the time, walk through a concrete everyday comparison, and finish with practical lessons you can apply to your own personal finances and business decisions."
             ),
         },
         {
-            "chapter_title": "The Hidden Mechanism Underneath",
-            "headline": "Follow The Incentives & Math",
+            "chapter_title": "The Background & Core Facts",
+            "headline": "The Real Story Behind The Name",
+            "visual_query": "historic financial district",
+            "narration_segment": (
+                f"Let us ground ourselves in the actual documented facts first. {fact_chunk_1} "
+                "Pause and think about why those details matter. In finance and economics, surface narratives change every decade, new technologies arrive, and regulations evolve, yet the core mathematical constraints never disappear. "
+                "Whether you are looking at a major financial institution, a fast-growing company, or an ordinary household budget, survival always comes down to matching inflows with obligations and respecting downside risk. "
+                "Understanding the real background prevents us from falling for oversimplified myths and lets us see how ordinary incentives slowly compound into extraordinary consequences."
+            ),
+        },
+        {
+            "chapter_title": "How The Financial Mechanism Works",
+            "headline": "Follow The Cash Flow & Incentives",
             "visual_query": "stock market chart",
             "narration_segment": (
-                "To understand any personal finance or business problem, you have to look past the surface story and ask two questions: where does the cash flow, and who bears the risk? "
-                "Financial systems are designed around predictable human behavior. When people focus only on monthly payments instead of total cost, or chase short-term excitement instead of long-term compounding, small percentage leaks quietly grow into massive drains over five, ten, and twenty years. "
-                "On the business side, strong companies survive downturns because they protect cash flow and maintain a margin of safety. Households work the exact same way — your income is revenue, your fixed bills are overhead, and your savings rate is your net profit margin."
+                f"Now let us look deeper at the mechanics behind {clean_title}. {fact_chunk_2} "
+                "Whenever you study an economic event, a business model, or a financial crisis, there are two questions professional analysts ask immediately: first, where is the cash actually coming from, and second, who absorbs the loss if assumptions go wrong? "
+                "During calm, optimistic periods, leverage and rapid expansion look effortless. Borrowed money magnifies returns on the way up, and rising valuations hide operational weaknesses. "
+                "However, the exact same leverage works violently in reverse the moment interest rates shift, credit tightens, or customer demand slows down. "
+                "That asymmetry between upside comfort and downside fragility is the single most important pattern in all of financial history."
             ),
         },
         {
-            "chapter_title": "Where Most People Go Wrong",
-            "headline": "Three Common Financial Traps",
+            "chapter_title": "Deeper Context & Ripple Effects",
+            "headline": "Why The Impact Spreads Wide",
+            "visual_query": "global economy trade",
+            "narration_segment": (
+                f"To appreciate the wider picture, consider the broader context surrounding {clean_title}. {fact_chunk_3} "
+                "Financial systems are deeply interconnected. A decision made inside one boardroom, bank, or policy committee rarely stays isolated; it ripples outward into lending standards, asset prices, employment, and everyday household borrowing costs. "
+                "That is why studying economic history and business strategy gives you an unfair advantage even if you never work on Wall Street. "
+                "Instead of panicking whenever scary headlines appear on the news, you begin recognizing familiar cycles — credit expansion, overconfidence, stress testing, and eventual rebalancing."
+            ),
+        },
+        {
+            "chapter_title": "Three Mistakes That Repeat Every Cycle",
+            "headline": "Traps That Catch Smart People",
             "visual_query": "credit card calculator",
             "narration_segment": (
-                "The first trap is confusing high income with high net worth. Plenty of high earners live paycheck to paycheck because every raise gets swallowed by higher fixed commitments like bigger car payments, subscriptions, and status spending. "
-                "The second trap is relying on willpower instead of systems. If you wait until the end of the month to save whatever is left over, life will almost always find a way to spend it first. "
-                "The third trap is ignoring small recurring percentages. Whether it is high-interest consumer debt, hidden fund fees, or inflation sitting on idle cash, small compounding rates matter far more over decades than most people realize."
+                "Looking across decades of finance and business case studies, three specific mistakes show up again and again. "
+                "The first mistake is extrapolating recent good times forever. When markets or revenues grow smoothly for several years, people assume stability is permanent and take on fixed obligations that leave zero room for error. "
+                "The second mistake is confusing short-term cash inflows with durable long-term profitability. Rapid top-line growth means very little if unit economics are broken or if debt service eats up every spare dollar. "
+                "The third mistake is ignoring liquidity. You can own valuable long-term assets on paper and still be forced into devastating losses if you run out of liquid cash when bills come due."
             ),
         },
         {
-            "chapter_title": "A Concrete Real-World Walkthrough",
-            "headline": "Two Earners, Two Different Outcomes",
+            "chapter_title": "Translating This To Personal Finance",
+            "headline": "How It Applies To Your Money",
             "visual_query": "business office laptop",
             "narration_segment": (
-                "Picture two people earning the exact same salary over ten years. Person A reacts to every headline, carries a revolving balance, upgrades lifestyle immediately after every raise, and waits for the perfect moment to start investing. "
-                "Person B keeps fixed housing and transport costs modest, builds a multi-month cash buffer first, and automates a steady percentage of every paycheck into low-cost diversified investments regardless of whether the news looks optimistic or scary. "
-                "During year one and year two, their lives look almost identical from the outside. By year seven and year ten, the gap between them is dramatic — not because Person B got lucky, but because structure and compounding quietly did the heavy lifting."
+                "So how does a big economic or business lesson like this translate directly to your own wallet? Think of your personal finances as a small, one-person company. "
+                "Your monthly income is your revenue, your rent, utilities, and loan payments are your fixed operating costs, and whatever remains after expenses is your free cash flow. "
+                "Compare two households earning the exact same salary. Household A commits ninety percent of its income to fixed payments and relies on credit cards whenever an unexpected expense hits. "
+                "Household B keeps fixed obligations modest, maintains a dedicated liquid emergency reserve, and steadily channels surplus cash into low-cost diversified investments month after month. "
+                "When an economic downturn or job disruption arrives, Household A faces an immediate crisis, while Household B has the runway to stay calm, adapt, and even take advantage of lower asset prices."
             ),
         },
         {
-            "chapter_title": "Risk Management & Room For Error",
-            "headline": "Building A Real Safety Margin",
+            "chapter_title": "Risk Management & Margin Of Safety",
+            "headline": "Building Real Room For Error",
             "visual_query": "savings money jar",
             "narration_segment": (
-                "One of the most underrated lessons in all of finance is leaving room for error. Spreadsheets assume smooth, predictable years, but real life brings surprise medical bills, job transitions, and sudden market drops. "
-                "Without an emergency buffer, a single bad month forces you to borrow at high interest or sell long-term investments at the worst possible moment. "
-                "Holding a boring liquid cash reserve might look unproductive during a boom, yet it is the exact foundation that lets your long-term strategy survive rough patches without panicking."
+                "Legendary investors often repeat one phrase: margin of safety. It is not a complicated Wall Street formula; it is simply the discipline of building a buffer between what you expect to happen and what you can survive if things go wrong. "
+                "In business, margin of safety looks like conservative debt levels, diversified customer bases, and healthy cash reserves. "
+                "In personal finance, it means holding several months of essential living expenses in safe, accessible cash, avoiding high-interest revolving debt, and never betting money you need soon on volatile short-term speculation. "
+                "Leaving room for error may feel boring during a booming market, yet it is the exact foundation that keeps compounding alive over twenty or thirty years."
             ),
         },
         {
-            "chapter_title": "Your Step-By-Step Action Playbook",
-            "headline": "Simple Systems Beat Complexity",
+            "chapter_title": "Practical Takeaway & Next Steps",
+            "headline": "Simple Systems Win Long Term",
             "visual_query": "notebook writing desk",
             "narration_segment": (
-                "Let us bring this down to three practical steps you can review this week. First, audit your fixed monthly obligations and identify one recurring leak you can cut without lowering your real quality of life. "
-                "Second, automate your savings and debt-payoff transfers on payday so good decisions happen before you even see the cash in your checking account. "
-                "Third, focus on the big levers — your earning skills, your savings rate, keeping fees low, and staying patient over years rather than days. "
-                "If this breakdown helped clarify how money really works, share your biggest takeaway in the comments and subscribe for more calm, practical finance explainers."
+                f"To wrap up our breakdown of {clean_title}, let us boil everything down to three actionable principles you can review this week. "
+                "First, always look past surface headlines and ask how the underlying cash flow and incentives actually work. "
+                "Second, protect your downside before chasing higher returns — keep fixed costs flexible, pay down expensive debt aggressively, and maintain a real cash buffer. "
+                "Third, automate your good financial habits so consistency does the heavy lifting instead of relying on willpower or market predictions. "
+                "Remember, this breakdown is strictly for educational purposes and not personalized financial advice. If you found this deep dive useful, drop your biggest takeaway in the comments and subscribe for more calm, clear explainers on finance, economics, and business."
             ),
         },
     ]
@@ -754,23 +790,23 @@ def _fallback_long_script(research: dict) -> dict:
         "pillar": research["pillar"],
         "story_format": "Documentary Deep Dive",
         "topic": clean_title,
-        "title": f"{clean_title} (Complete Breakdown)"[:68],
+        "title": f"{clean_title} — Full Breakdown"[:68],
         "description": (
-            f"A complete 8-minute educational breakdown of {clean_title}. "
+            f"A complete educational breakdown of {clean_title}. "
             f"Source: {research['source_label']}. "
             "Educational content only — not financial or investment advice."
         ),
         "tags": [
-            "personal finance", "financial literacy", "wealth building", "business explained",
-            "money management", "investing basics", "compound interest", clean_title.lower()[:30],
+            "personal finance", "economics explained", "financial history", "business strategy",
+            "wealth building", "money management", "financial literacy", clean_title.lower()[:30],
         ],
-        "hashtags": ["#PersonalFinance", "#FinancialLiteracy", "#WealthEducation", "#MoneyExplained"],
+        "hashtags": ["#PersonalFinance", "#Economics", "#FinancialLiteracy", "#BusinessExplained"],
         "youtube_category": "Education",
-        "pinned_comment": f"Which part of '{clean_title}' hit closest to home for you? Let's discuss below.",
+        "pinned_comment": f"What lesson stood out most to you from '{clean_title}'? Share your thoughts below.",
         "thumbnail": {
-            "text": clean_title[:24].upper(),
+            "text": _trim_words(clean_title, 22).upper(),
             "visual_concept": "Clean widescreen 16:9 dark financial publication thumbnail with emerald/gold data motif",
-            "main_subject": "High-contrast 3-word bold headline beside clean upward/comparison graphic",
+            "main_subject": "High-contrast 3-word bold headline beside clean financial chart graphic",
             "composition": "Rule-of-thirds split: bold text left, visual focal graphic right",
         },
         "scenes": chapters,
