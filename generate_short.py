@@ -441,6 +441,24 @@ def fetch_wikipedia_econ_business_topic(history: List[dict]) -> Optional[dict]:
 
 def research_fresh_material(history: List[dict]) -> dict:
     if CUSTOM_INPUT:
+        if CUSTOM_INPUT.startswith("[STUDY_BOOK]"):
+            lines = CUSTOM_INPUT.splitlines()
+            title_line = lines[0].replace("[STUDY_BOOK]", "").strip() or "Study Chapter Breakdown"
+            body_text = "\n".join(lines[1:]).strip() or title_line
+            print(f"[1/6] Processing dropped study book/notes: {title_line} ({len(body_text)} chars)")
+            return {
+                "key": f"study:{title_line.lower()[:70]}:{len(body_text)}",
+                "pillar": "STUDY EXPLAINER",
+                "source_label": f"Study Material — {title_line}",
+                "source_url": None,
+                "published_date": None,
+                "book_title": title_line,
+                "book_author": "User Study Notes / Textbook",
+                "fact_note": "Teach the exact concepts, definitions, and mechanisms from the provided study chapter clearly for exam revision; never invent facts outside the text.",
+                "topic_score": 95.0,
+                "raw_title": title_line,
+                "raw_notes": f"Study Chapter: {title_line}\n\nSource Text:\n{body_text[:10000]}",
+            }
         if CUSTOM_INPUT.startswith(("http://", "https://")):
             print(f"[1/6] Reading custom article URL: {CUSTOM_INPUT}")
             excerpt = fetch_article_excerpt(CUSTOM_INPUT)
