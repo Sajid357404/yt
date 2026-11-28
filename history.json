@@ -60,5 +60,27 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0006",
+    "key": "news:dave ramsey says save 15% of your income for retirement. here's where to put it ",
+    "topic": "Dave Ramsey Says Save 15% of Your Income for Retirement. Here'",
+    "title": "Dave Ramsey Says Save 15% of Your Income for Retirement. Here'",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "Google News Personal Finance \u2014 Dave Ramsey Says Save 15% of Your Income for Retirement. Here's Where To Put It - money.com",
+    "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAtRXZKR3pCdHNqMHl2Q0xmcnlUYWJvc2NoSmVDaU1iUE44TV9aVkRZNEJDR3RlLXk5NldrZ3RCWF9Yekx1emNRTUNVRFVwTFFXQ3pNSTVXeWdCeU9pQktNMFFmVjd2U1owMTc1NmZsOA?oc=5",
+    "published_date": "Wed, 18 Nov 2026 08:00:00 GMT",
+    "duration_sec": 43.85,
+    "script": "Most people will scroll right past this headline, even though it reveals a major money lesson: Dave Ramsey Says Save 15% of Your Income for Retirement. Here'. Dave Ramsey Says Save 15% of Your Income for Retirement. Here's Where To Put It money.com Whenever a big finance story breaks, ignore the noise and look at two numbers: cash flow and margin of safety. In boom periods, companies and households both get tempted to stretch too far. When conditions tighten, the ones with low debt and liquid reserves keep control. You cannot control headlines or market swings, but you can control your savings buffer, fixed bills, and diversification. Read the news to understand incentives, not to panic. Steady financial habits beat reacting to every headline.",
+    "generated_at_utc": "2026-11-28 07:26 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
