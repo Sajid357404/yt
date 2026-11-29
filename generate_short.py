@@ -14,6 +14,7 @@ Strict Anti-Merge & Anti-Repeat:
 """
 
 import asyncio
+import base64
 import html
 import json
 import math
@@ -49,6 +50,7 @@ VOICE = VOICE_RAW.split()[0]
 CHANNEL_NAME = os.getenv("CHANNEL_NAME", "").strip()
 ADD_BG_MUSIC = os.getenv("ADD_BG_MUSIC", "true").strip().lower() == "true"
 
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
 
@@ -665,7 +667,42 @@ def _extract_json_object(raw_text: str) -> dict:
         return json.loads(match.group(0))
 
 
+def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) -> Optional[dict]:
+    if not GEMINI_API_KEY:
+        return None
+    for model_id in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+        try:
+            print(f"[2/6] Calling Gemini API ({model_id})...")
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent",
+                params={"key": GEMINI_API_KEY},
+                headers={"Content-Type": "application/json"},
+                json={
+                    "system_instruction": {"parts": [{"text": system_msg}]},
+                    "contents": [{"parts": [{"text": user_msg}]}],
+                    "generationConfig": {
+                        "temperature": 0.75,
+                        "maxOutputTokens": max_tokens,
+                        "responseMimeType": "application/json",
+                    },
+                },
+                timeout=90,
+            )
+            if resp.status_code != 200 or not resp.text.strip():
+                print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:160]}")
+                continue
+            parts = resp.json()["candidates"][0]["content"]["parts"]
+            text = "".join(pt.get("text", "") for pt in parts)
+            return _extract_json_object(text)
+        except Exception as exc:
+            print(f"      Gemini {model_id} failed ({exc}); trying next...")
+    return None
+
+
 def _call_github_models_json(system_msg: str, user_msg: str, max_tokens: int = 3200) -> Optional[dict]:
+    gem = _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens)
+    if gem:
+        return gem
     if not GITHUB_TOKEN:
         return None
     endpoints_and_models = [
@@ -808,7 +845,13 @@ def _fallback_long_script(research: dict) -> dict:
         "pillar": research["pillar"],
         "story_format": "Documentary Deep Dive",
         "topic": clean_title,
-        "title": f"{clean_title} — Full Breakdown"[:68],
+        "title": _trim_words(random.choice([
+            f"Why {clean_title} Actually Matters",
+            f"The Truth Behind {clean_title}",
+            f"How {clean_title} Quietly Affects You",
+            f"What Nobody Tells You About {clean_title}",
+            clean_title,
+        ]), 68),
         "description": (
             f"A complete educational breakdown of {clean_title}. "
             f"Source: {research['source_label']}. "
@@ -839,7 +882,13 @@ def _fallback_short_script(research: dict, story_format: str) -> dict:
         summary_line = ""
 
     scenes = [
-        {"act": "HOOK", "headline": clean_title[:36], "narration_segment": f"Most people scroll right past this, even though it reveals a major money lesson: {clean_title}.", "visual_query": "business news", "layout": "hook_hero"},
+        {"act": "HOOK", "headline": _trim_words(clean_title, 32), "narration_segment": random.choice([
+            f"Have you ever wondered what actually drives {clean_title}? The real math might surprise you.",
+            f"Here is the hidden financial story behind {clean_title} — explained in under sixty seconds.",
+            f"Everyone talks about {clean_title}, yet almost nobody notices the quiet incentive powering it.",
+            f"Let us break down {clean_title} in plain English — no hype, just how the money really moves.",
+            f"There is one simple money rule hiding inside {clean_title}, and once you see it, you cannot unsee it.",
+        ]), "visual_query": random.choice(["stock chart", "city skyline", "finance office", "money coins", "global trade"]), "layout": "hook_hero"},
         {"act": "CONTEXT", "headline": "What Is Happening", "narration_segment": summary_line or "Behind this topic is a timeless financial principle affecting everyday earners and investors.", "visual_query": "stock market", "layout": "context_card"},
         {"act": "STORY", "headline": "Follow The Cash Flow", "narration_segment": "Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety.", "visual_query": "money cash", "layout": "bar_chart"},
         {"act": "STORY", "headline": "Hype vs. Fundamentals", "narration_segment": "In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control.", "visual_query": "calculator finance", "layout": "comparison_split"},
@@ -863,7 +912,7 @@ def _fallback_short_script(research: dict, story_format: str) -> dict:
 
 def generate_script(research: dict) -> dict:
     if IS_LONG_FORM:
-        sys_msg = "You are a senior financial journalist and YouTube documentary scriptwriter. Return ONLY valid JSON."
+        sys_msg = "You are a sharp, witty financial storyteller (like Morning Brew meets Johnny Harris). Write entertaining, conversational scripts with dry relatable humor and zero robotic AI clichés. Return ONLY valid JSON."
         user_msg = f"""
 Write ONE deep, engaging, high-retention 8-to-10 minute YouTube Long-Form video script (target 1,250 to 1,500 spoken words total) broken into 6 well-paced chapters.
 
@@ -877,6 +926,8 @@ STRICT RULES:
 - Total narration across all 6 chapters MUST be roughly 1,250 to 1,500 words (~200-250 words per chapter) so it runs ~8-10 minutes spoken naturally.
 - Chapter 1 opens with a sharp 15-second hook + clear promise (no "Hey guys, welcome back to my channel").
 - Include concrete math examples, clear real-world comparisons, and practical takeaways — zero fluff, zero repetitive AI filler.
+- TONE & HUMOR: Sound like a smart, funny human creator talking to a friend — weave in 2 to 3 dry, relatable jokes or sarcastic observations about everyday money habits (use "..." for comic beat pauses). Never sound like a textbook or robot.
+- TITLE VARIETY: NEVER start every title with the same formula or use generic words like "Complete Breakdown" or "Explained". Rotate naturally between punchy questions, contrarian statements, unexpected math reveals, or story hooks under 68 chars.
 - NEVER invent fake statistics, fake studies, or fake quotes not in the research notes or indisputable math.
 - Educational only — never personalized investment advice.
 - Provide 3 to 5 hashtags (do NOT include #Shorts — this is a 16:9 long-form video!) and 8 to 12 SEO YouTube tags.
@@ -917,14 +968,14 @@ Return ONLY valid JSON:
 
     # Short (1-Min) mode
     story_format = random.choice(STORY_FORMATS)
-    sys_msg = "You are a senior financial journalist and YouTube Shorts scriptwriter. Return ONLY valid JSON."
+    sys_msg = "You are a sharp, witty YouTube Shorts creator who makes money and economics genuinely entertaining with relatable everyday humor and zero AI clichés. Return ONLY valid JSON."
     user_msg = f"""
 Create ONE original 1-minute YouTube Short script (140 to 165 words total, ~55-60s) using format "{story_format}".
 SOURCE: {research["source_label"]} | PILLAR: {research["pillar"]} | GUIDANCE: {research["fact_note"]}
 RESEARCH NOTES:
 {research["raw_notes"]}
 
-Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes. No fabricated stats, no financial advice, no AI clichés.
+Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes. Sound like a witty, entertaining human creator with 1-2 dry relatable jokes and natural "..." pauses. NEVER repeat generic title templates or "Most people scroll right past". No fabricated stats, no financial advice.
 Return ONLY valid JSON with keys: pillar, story_format, topic, title, description, tags, hashtags (3-5 incl #Shorts), youtube_category, pinned_comment, thumbnail {{text, visual_concept, main_subject, composition}}, scenes [{{act, headline, narration_segment, visual_query, layout}}].
 """.strip()
     data = _call_github_models_json(sys_msg, user_msg, max_tokens=1600)
@@ -1503,6 +1554,130 @@ def render_final_video(
     print(f"      Rendered: {output_mp4} ({output_mp4.stat().st_size / (1024 * 1024):.2f} MB)")
 
 
+def generate_ai_thumbnail(script: dict, research: dict, out_jpg: Path) -> Path:
+    """
+    Generate a high-contrast Capital Ledger thumbnail (1280x720 Long-Form or 1080x1920 Short):
+      1. Try Gemini 2.5 Flash Image (`gemini-2.5-flash-image`) for a custom visual backdrop
+      2. Fallback to Pixabay high-res photo if available
+      3. Fallback to Capital Ledger obsidian-gold-emerald editorial graphic
+      4. Overlay crisp bold 2-4 word hook text via Pillow so text is always razor-sharp.
+    """
+    tw, th = (1280, 720) if IS_LONG_FORM else (1080, 1920)
+    thumb_info = script.get("thumbnail") or {}
+    thumb_text = _trim_words((thumb_info.get("text") or script["title"]).upper(), 26)
+    visual_subject = thumb_info.get("main_subject") or script.get("topic") or "finance wealth concept"
+    bg_img = None
+
+    # 1. Try Gemini 2.5 Flash Image
+    if GEMINI_API_KEY:
+        try:
+            print("[5.5/6] Generating custom AI thumbnail backdrop via Gemini Image API...")
+            img_prompt = (
+                f"Dramatic, cinematic editorial photography/3D illustration representing {visual_subject}. "
+                "Moody dark midnight obsidian and emerald green lighting with subtle warm champagne gold highlights. "
+                "Clean uncluttered composition with dark negative space on the left for text. "
+                "Strictly text-free, no letters, no numbers, no watermarks."
+            )
+            r = requests.post(
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+                headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
+                json={"contents": [{"parts": [{"text": img_prompt}]}]},
+                timeout=45,
+            )
+            if r.status_code == 200:
+                for pt in r.json().get("candidates", [{}])[0].get("content", {}).get("parts", []):
+                    b64 = (pt.get("inlineData") or {}).get("data")
+                    if b64:
+                        from io import BytesIO
+                        bg_img = Image.open(BytesIO(base64.b64decode(b64))).convert("RGB")
+                        break
+        except Exception as exc:
+            print(f"      Gemini image fallback ({exc})")
+
+    # 2. Fallback to Pixabay Photo API
+    if bg_img is None and PIXABAY_API_KEY:
+        try:
+            q = (script["scenes"][0].get("visual_query") or "finance money") if script.get("scenes") else "finance"
+            rp = requests.get(
+                "https://pixabay.com/api/",
+                params={"key": PIXABAY_API_KEY, "q": q, "image_type": "photo", "orientation": "horizontal" if IS_LONG_FORM else "vertical", "per_page": 10},
+                timeout=20,
+            )
+            if rp.status_code == 200 and rp.json().get("hits"):
+                hit = random.choice(rp.json()["hits"][:6])
+                img_url = hit.get("largeImageURL") or hit.get("webformatURL")
+                if img_url:
+                    from io import BytesIO
+                    ir = requests.get(img_url, timeout=20)
+                    if ir.status_code == 200:
+                        bg_img = Image.open(BytesIO(ir.content)).convert("RGB")
+        except Exception:
+            pass
+
+    # 3. Resize/crop or build Capital Ledger obsidian-gold-emerald backdrop
+    if bg_img is not None:
+        src_ratio = bg_img.width / max(1, bg_img.height)
+        tgt_ratio = tw / th
+        if src_ratio > tgt_ratio:
+            nh = th
+            nw = int(nh * src_ratio)
+        else:
+            nw = tw
+            nh = int(nw / src_ratio)
+        bg_img = bg_img.resize((nw, nh), Image.Resampling.LANCZOS)
+        left = (nw - tw) // 2
+        top = (nh - th) // 2
+        bg_img = bg_img.crop((left, top, left + tw, top + th))
+    else:
+        bg_img = Image.new("RGB", (tw, th), (10, 15, 26))
+        d0 = ImageDraw.Draw(bg_img)
+        for y in range(0, th, 4):
+            t = y / th
+            d0.rectangle([(0, y), (tw, y + 4)], fill=(int(10 + 10 * t), int(15 + 16 * t), int(26 + 24 * t)))
+
+    # 4. Dark editorial vignette + crisp bold Capital Ledger text overlay
+    ov = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    g = ImageDraw.Draw(ov)
+    # Darken left/bottom for high-contrast text legibility
+    g.rectangle([(0, 0), (tw, th)], fill=(8, 12, 22, 135))
+    accent = (16, 185, 129)
+    gold = (245, 185, 66)
+    g.rectangle([(0, 0), (tw, 12)], fill=(*gold, 255))
+
+    if IS_LONG_FORM:
+        pill_f = _load_font(28, bold=True)
+        pill_t = (script.get("pillar") or "CAPITAL LEDGER").upper()[:22]
+        pb_t = g.textbbox((0, 0), pill_t, font=pill_f)
+        pw_t = (pb_t[2] - pb_t[0]) + 56
+        g.rounded_rectangle([(70, 80), (70 + pw_t, 132)], radius=26, fill=(*accent, 230))
+        g.text((96, 91), pill_t, font=pill_f, fill=(10, 15, 26, 255))
+
+        hf = _load_font(88, bold=True)
+        lines = textwrap.wrap(thumb_text, width=14)[:3]
+        y_pos = 185
+        for ln in lines:
+            # Drop shadow + crisp white/gold text
+            g.text((74, y_pos + 4), ln, font=hf, fill=(0, 0, 0, 220))
+            g.text((70, y_pos), ln, font=hf, fill=(255, 255, 255, 255))
+            y_pos += 106
+        g.rounded_rectangle([(70, y_pos + 18), (330, y_pos + 30)], radius=6, fill=(*gold, 255))
+    else:
+        hf = _load_font(92, bold=True)
+        lines = textwrap.wrap(thumb_text, width=12)[:4]
+        y_pos = 480
+        for ln in lines:
+            lb = g.textbbox((0, 0), ln, font=hf)
+            x_pos = (tw - (lb[2] - lb[0])) // 2
+            g.text((x_pos + 4, y_pos + 4), ln, font=hf, fill=(0, 0, 0, 220))
+            g.text((x_pos, y_pos), ln, font=hf, fill=(255, 255, 255, 255))
+            y_pos += 112
+
+    final = Image.alpha_composite(bg_img.convert("RGBA"), ov).convert("RGB")
+    final.save(out_jpg, "JPEG", quality=92)
+    print(f"      Thumbnail saved: {out_jpg} ({tw}x{th})")
+    return out_jpg
+
+
 # ---------------------------------------------------------------------------
 # Step 5: Mandatory youtube_upload_package.md & metadata.md
 # ---------------------------------------------------------------------------
@@ -1685,6 +1860,7 @@ def main() -> int:
         norm_clips, credits = build_visual_clips(script, scene_durations, work_dir, CHANNEL_NAME)
         output_mp4 = OUTPUT_DIR / ("finance_video.mp4" if IS_LONG_FORM else "finance_short.mp4")
         render_final_video(norm_clips, scene_durations, audio_path, ass_path, duration, work_dir, output_mp4)
+        generate_ai_thumbnail(script, research, OUTPUT_DIR / "thumbnail.jpg")
         upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
         save_history_entry(history, research, script, duration, full_narration)
         run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
