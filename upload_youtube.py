@@ -51,7 +51,10 @@ def parse_upload_package(md_path: Path) -> Dict[str, object]:
         return m.group(1).strip() if m else ""
 
     title = section("A").splitlines()[0].strip()[:95] if section("A") else "Finance Explained Simply"
-    description = section("B")[:4800]
+    raw_desc = section("B")
+    # Strip Markdown bold/italic syntax since YouTube descriptions are plain text
+    description = re.sub(r"\*\*(.+?)\*\*", r"\1", raw_desc)
+    description = re.sub(r"\*(.+?)\*", r"\1", description).strip()[:4800]
     tags_raw = section("C")
     tags = [t.strip() for t in tags_raw.split(",") if t.strip()][:15]
     cat_name = section("E").strip().lower()
