@@ -311,5 +311,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0017",
+    "video_format": "long",
+    "key": "wiki:asset price inflation",
+    "topic": "Asset price inflation",
+    "title": "How Asset price inflation Quietly Affects You",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Economic bubbles) \u2014 Asset price inflation",
+    "source_url": "https://en.wikipedia.org/wiki/Asset_price_inflation",
+    "published_date": null,
+    "duration_sec": 426.14,
+    "script": "Most people spend decades earning, spending, and investing money without ever studying the real-world financial stories that shape our modern economy. Today, we are taking a deep, plain-English look at Asset price inflation. When you only see a two-line headline or a quick social media post, it is easy to miss the deeper mechanics underneath \u2014 the incentives, the balance-sheet pressures, and the human decisions that actually drive financial outcomes. Over the next eight to nine minutes, we are going to break down the full story step by step with zero jargon and zero hype. We will start with the documented background and historical context, examine the exact financial mechanism at work, unpack the warning signs that were easy to miss at the time, walk through a concrete everyday comparison, and finish with practical lessons you can apply to your own personal finances and business decisions. Let us ground ourselves in the actual documented facts first. Asset price inflation is the economic phenomenon whereby the price of assets rises and becomes inflated. A common reason for higher asset prices is low interest rates. When interest rates are low, investors and savers cannot make easy returns using low-risk methods such as government bonds or savings accounts. To still get a return on their money, investors instead have to buy up other assets such as stocks and real estate, thereby bidding up the price and creating asset price inflation. Pause and think about why those details matter. In finance and economics, surface narratives change every decade, new technologies arrive, and regulations evolve, yet the core mathematical constraints never disappear. Whether you are looking at a major financial institution, a fast-growing company, or an ordinary household budget, survival always comes down to matching inflows with obligations and respecting downside risk. Understanding the real background prevents us from falling for oversimplified myths and lets us see how ordinary incentives slowly compound into extraordinary consequences. Now let us look deeper at the mechanics behind Asset price inflation. When people talk about inflation, they usually refer to ordinary goods and services, which are tracked by the Consumer Price Index (CPI). This index excludes most financial assets and capital assets. Inflation of such assets should not be confused with inflation of consumer goods and services, as prices in the two categories are not directly correlated. The prices of some goods and services, such as housing, energy, and food, do track closely with some financial assets. Whenever you study an economic event, a business model, or a financial crisis, there are two questions professional analysts ask immediately: first, where is the cash actually coming from, and second, who absorbs the loss if assumptions go wrong? During calm, optimistic periods, leverage and rapid expansion look effortless. Borrowed money magnifies returns on the way up, and rising valuations hide operational weaknesses. However, the exact same leverage works violently in reverse the moment interest rates shift, credit tightens, or customer demand slows down. That asymmetry between upside comfort and downside fragility is the single most important pattern in all of financial history. To appreciate the wider picture, consider the broader context surrounding Asset price inflation. The primary beneficiaries of rising asset prices are usually those who earn the highest wages or salaries, since the tendency to save and to invest is higher. Examples of typical assets are shares and bonds (and their related contracts... Financial systems are deeply interconnected. A decision made inside one boardroom, bank, or policy committee rarely stays isolated; it ripples outward into lending standards, asset prices, employment, and everyday household borrowing costs. That is why studying economic history and business strategy gives you an unfair advantage even if you never work on Wall Street",
+    "generated_at_utc": "2026-11-29 14:19 UTC",
+    "analytics": {
+      "video_id": "1jdla0pguVA",
+      "published_at_utc": "2026-11-29T16:19:38Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
