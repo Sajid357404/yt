@@ -40,18 +40,31 @@ on:
         required: true
         type: boolean
         default: true
+      auto_upload:
+        description: "Auto-upload & schedule on YouTube (+2 hours)?"
+        required: true
+        type: boolean
+        default: true
       channel_name:
         description: "Optional watermark text (leave blank for none)"
         required: false
         type: string
         default: ""
 
-  # Automatic Schedule (Bangladesh Time = UTC+6):
-  #   13:00 UTC = 7:00 PM BDT  -> Short (Live Finance News)
-  #   16:00 UTC = 10:00 PM BDT -> Short (Classic Book Lesson)
+  # Automatic Daily Schedule: 4 Shorts + 2 Long-Form Videos (Bangladesh Time = UTC+6)
+  #   01:00 UTC (7:00 AM BDT)  -> Short (Live Finance News)
+  #   07:00 UTC (1:00 PM BDT)  -> Long-Form (Economics & Macro)
+  #   11:00 UTC (5:00 PM BDT)  -> Short (Business & Strategy)
+  #   13:00 UTC (7:00 PM BDT)  -> Short (Classic Book Lesson)
+  #   15:00 UTC (9:00 PM BDT)  -> Long-Form (Business & Strategy)
+  #   17:00 UTC (11:00 PM BDT) -> Short (Economics & Macro)
   schedule:
+    - cron: "0 1 * * *"
+    - cron: "0 7 * * *"
+    - cron: "0 11 * * *"
     - cron: "0 13 * * *"
-    - cron: "0 16 * * *"
+    - cron: "0 15 * * *"
+    - cron: "0 17 * * *"
 
 permissions:
   contents: write
@@ -81,10 +94,11 @@ jobs:
       - name: Research, Generate & QA-Validate Video
         id: gen
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          VIDEO_FORMAT: ${{ github.event.inputs.video_format || 'Short (1-Min 9:16)' }}
-          RESEARCH_MODE: ${{ github.event.inputs.research_mode || (github.event.schedule == '0 16 * * *' && 'Classic Finance Book Lesson (Auto)' || 'Live Finance News (Auto)') }}
+          VIDEO_FORMAT: ${{ github.event.inputs.video_format || ((github.event.schedule == '0 7 * * *' || github.event.schedule == '0 15 * * *') && 'Long-Form (8-10 Min 16:9)' || 'Short (1-Min 9:16)') }}
+          RESEARCH_MODE: ${{ github.event.inputs.research_mode || (github.event.schedule == '0 13 * * *' && 'Classic Finance Book Lesson (Auto)' || ((github.event.schedule == '0 7 * * *' || github.event.schedule == '0 17 * * *') && 'Economics & Macro (20,000+ Topics)' || ((github.event.schedule == '0 11 * * *' || github.event.schedule == '0 15 * * *') && 'Business & Strategy (20,000+ Topics)' || 'Live Finance News (Auto)'))) }}
           CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
           SHORT_VOICE: ${{ github.event.inputs.voice || 'en-US-AndrewNeural' }}
           ADD_BG_MUSIC: ${{ github.event.inputs.add_music || 'true' }}
@@ -98,6 +112,17 @@ jobs:
           name: ${{ steps.gen.outputs.artifact_slug || 'finance-video' }}-${{ github.run_number }}
           path: output/
           retention-days: 7
+
+      - name: Auto-Upload & Schedule on YouTube (+2 Hours)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          AUTO_UPLOAD: ${{ github.event.inputs.auto_upload || 'true' }}
+          CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
+          SCHEDULE_DELAY_HOURS: "2"
+          OUTPUT_DIR: output
+        run: python upload_youtube.py
 
       - name: Save analytics-ready topic history (prevents repeats across Shorts & Long-Form)
         continue-on-error: true
