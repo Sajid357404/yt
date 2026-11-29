@@ -288,5 +288,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0016",
+    "video_format": "short",
+    "key": "wiki:aggregation problem",
+    "topic": "Aggregation problem",
+    "title": "Aggregation problem",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Microeconomics) \u2014 Aggregation problem",
+    "source_url": "https://en.wikipedia.org/wiki/Aggregation_problem",
+    "published_date": null,
+    "duration_sec": 45.26,
+    "script": "Have you ever wondered what actually drives Aggregation problem? The real math might surprise you. In economics, an aggregate is a summary measure. It replaces a vector that is composed of many real numbers by a single real number, or a scalar. Consequently, there occur various problems that are inherent in the formulations that use aggregated variables. Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety. In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control. You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification. Understand incentives instead of reacting to hype. Steady financial habits win over decades.",
+    "generated_at_utc": "2026-11-29 14:09 UTC",
+    "analytics": {
+      "video_id": "j5ZqP4C2zz4",
+      "published_at_utc": "2026-11-29T16:09:53Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
