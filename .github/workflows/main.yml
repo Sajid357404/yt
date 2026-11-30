@@ -51,21 +51,6 @@ on:
         type: string
         default: ""
 
-  # Automatic Daily Schedule: 4 Shorts + 2 Long-Form Videos (Bangladesh Time = UTC+6)
-  #   01:23 UTC (7:23 AM BDT)  -> Short (Live Finance News)
-  #   07:23 UTC (1:23 PM BDT)  -> Long-Form (Economics & Macro)
-  #   11:23 UTC (5:23 PM BDT)  -> Short (Business & Strategy)
-  #   13:23 UTC (7:23 PM BDT)  -> Short (Classic Book Lesson)
-  #   15:23 UTC (9:23 PM BDT)  -> Long-Form (Business & Strategy)
-  #   17:23 UTC (11:23 PM BDT) -> Short (Economics & Macro)
-  schedule:
-    - cron: "23 1 * * *"
-    - cron: "23 7 * * *"
-    - cron: "23 11 * * *"
-    - cron: "23 13 * * *"
-    - cron: "23 15 * * *"
-    - cron: "23 17 * * *"
-
 permissions:
   contents: write
   models: read
@@ -97,8 +82,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          VIDEO_FORMAT: ${{ github.event.inputs.video_format || ((github.event.schedule == '23 7 * * *' || github.event.schedule == '23 15 * * *') && 'Long-Form (8-10 Min 16:9)' || 'Short (1-Min 9:16)') }}
-          RESEARCH_MODE: ${{ github.event.inputs.research_mode || (github.event.schedule == '23 13 * * *' && 'Classic Finance Book Lesson (Auto)' || ((github.event.schedule == '23 7 * * *' || github.event.schedule == '23 17 * * *') && 'Economics & Macro (20,000+ Topics)' || ((github.event.schedule == '23 11 * * *' || github.event.schedule == '23 15 * * *') && 'Business & Strategy (20,000+ Topics)' || 'Live Finance News (Auto)'))) }}
+          VIDEO_FORMAT: ${{ github.event.inputs.video_format || 'Short (1-Min 9:16)' }}
+          RESEARCH_MODE: ${{ github.event.inputs.research_mode || 'Live Finance News (Auto)' }}
           CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
           SHORT_VOICE: ${{ github.event.inputs.voice || 'en-US-AndrewNeural' }}
           ADD_BG_MUSIC: ${{ github.event.inputs.add_music || 'true' }}
