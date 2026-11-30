@@ -1181,6 +1181,44 @@ def generate_voiceover(scenes: List[dict], work_dir: Path) -> Tuple[Path, Option
     return audio_path, ass_path, srt_path, duration, scene_durations
 
 
+def generate_transition_sfx_wav(duration: float, cut_times: List[float], out_wav: Path) -> None:
+    """
+    Generate crisp, subtle whoosh + soft pop accents at major scene/chapter cuts
+    so viewers get a natural audio pattern-interrupt (100% procedural, copyright-free).
+    """
+    sample_rate = 22050
+    total_samples = int((duration + 0.5) * sample_rate)
+    samples = [0.0] * total_samples
+
+    for ct in cut_times:
+        if ct <= 0.2 or ct >= duration - 0.5:
+            continue
+        start_i = int(ct * sample_rate)
+        # 0.28s soft filtered sweep + subtle 660Hz->440Hz pop
+        sfx_len = int(0.28 * sample_rate)
+        for j in range(sfx_len):
+            idx = start_i + j
+            if idx >= total_samples:
+                break
+            t = j / sample_rate
+            env = math.sin(math.pi * (j / sfx_len)) ** 2
+            tone = math.sin(2.0 * math.pi * (520.0 - 240.0 * (j / sfx_len)) * t)
+            noise = random.uniform(-0.35, 0.35)
+            samples[idx] += (tone * 0.14 + noise * 0.08) * env
+
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        for start in range(0, total_samples, 8192):
+            end = min(start + 8192, total_samples)
+            buf = bytearray()
+            for i in range(start, end):
+                s = int(max(-1.0, min(1.0, samples[i])) * 32767)
+                buf += struct.pack("<h", s)
+            wf.writeframes(buf)
+
+
 def generate_ambient_music_wav(duration: float, out_wav: Path) -> None:
     sample_rate = 22050
     total_samples = int((duration + 0.5) * sample_rate)
@@ -1402,35 +1440,139 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
     return clips, credits
 
 
-def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Path, channel_name: str = "") -> Tuple[List[Path], List[str]]:
+def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Path, channel_name: str = "") -> Tuple[List[Path], List[str], List[float]]:
+    """
+    Retention Engine 3.0:
+    - Never loops 1 clip for 60 seconds!
+    - For Long-Form, splits each chapter into ~8-second visual beats, interleaving
+      varied Pixabay HD stock clips with crisp 16:9 Capital Ledger infographic/chart cards.
+    - Returns (clip_paths, credits, actual_beat_durations) for exact xfade + SFX sync.
+    """
     scenes = script["scenes"]
     pillar = script.get("pillar", "PERSONAL FINANCE")
-    pix = fetch_pixabay_broll(scenes, work_dir)
 
+    if IS_LONG_FORM:
+        # Expand each chapter into 8-second visual beats (1 chapter card + B-roll cuts)
+        beats = []
+        for ch_idx, (scene, ch_dur) in enumerate(zip(scenes, scene_durations)):
+            num_beats = max(2, int(round(ch_dur / 8.5)))
+            beat_dur = round(ch_dur / num_beats, 3)
+            ch_title = scene.get("chapter_title") or f"Chapter {ch_idx + 1}"
+            hl = scene.get("headline") or ch_title
+            q_base = scene.get("visual_query") or "finance"
+            # Split narration into short punchy callout phrases for each beat
+            sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", scene["narration_segment"]) if s.strip()]
+            for b in range(num_beats):
+                phrase = _trim_words(sents[b % len(sents)] if sents else hl, 44)
+                beats.append({
+                    "ch_idx": ch_idx,
+                    "beat_in_ch": b,
+                    "is_card": (b == 0 or b == num_beats - 1 and num_beats >= 4),
+                    "chapter_title": ch_title,
+                    "headline": hl if b == 0 else phrase,
+                    "visual_query": q_base if b % 2 == 0 else random.choice(["stock market", "business meeting", "city skyline", "money cash", "office laptop", "economy"]),
+                    "dur": beat_dur,
+                })
+
+        # Fetch a diverse pool of up to 14 unique Pixabay clips (fast, ~15s total download)
+        pix_pool, credits = [], []
+        if PIXABAY_API_KEY:
+            print(f"[4/6] Building {len(beats)} fast-paced 16:9 documentary beats (B-roll + infographic cards)...")
+            used_ids = set()
+            for q in ("finance", "stock market", "business office", "city skyline", "money cash", "economy"):
+                if len(pix_pool) >= 12:
+                    break
+                try:
+                    resp = requests.get(
+                        "https://pixabay.com/api/videos/",
+                        params={"key": PIXABAY_API_KEY, "q": q, "per_page": 15, "safesearch": "true"},
+                        timeout=20,
+                    )
+                    if resp.status_code != 200:
+                        continue
+                    hits = list(resp.json().get("hits", []))
+                    random.shuffle(hits)
+                    for h in hits[:3]:
+                        if h.get("id") in used_ids:
+                            continue
+                        vids = h.get("videos", {})
+                        dl_url = (vids.get("medium") or vids.get("small") or vids.get("large") or {}).get("url")
+                        if not dl_url:
+                            continue
+                        cf = work_dir / f"pool_{len(pix_pool):02d}.mp4"
+                        with requests.get(dl_url, stream=True, timeout=45) as r:
+                            r.raise_for_status()
+                            with open(cf, "wb") as f:
+                                for chunk in r.iter_content(chunk_size=1024 * 256):
+                                    f.write(chunk)
+                        used_ids.add(h["id"])
+                        pix_pool.append(cf)
+                        credits.append(f"- Video by {h.get('user', 'Pixabay Creator')} on Pixabay ({h.get('pageURL', 'https://pixabay.com')})")
+                except Exception:
+                    continue
+
+        norm_clips, beat_durs = [], []
+        for idx, bt in enumerate(beats):
+            clip_len = bt["dur"] + (XFADE_DURATION if idx < len(beats) - 1 else 0.0)
+            norm = work_dir / f"beat_{idx:03d}.mp4"
+            beat_durs.append(bt["dur"])
+
+            if bt["is_card"] or not pix_pool:
+                card_png = work_dir / f"card_{idx:03d}.png"
+                create_widescreen_chapter_slide(
+                    bt["ch_idx"], len(scenes), pillar, bt["chapter_title"], bt["headline"], card_png, channel_name
+                )
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loop", "1", "-framerate", str(VIDEO_FPS), "-i", str(card_png),
+                        "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-tune", "stillimage",
+                        "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(norm),
+                    ],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                )
+            else:
+                raw = pix_pool[idx % len(pix_pool)]
+                callout = bt["headline"].replace("'", "").replace(":", "")
+                ch_lbl = bt["chapter_title"].replace("'", "").replace(":", "")[:38]
+                # Dynamic documentary overlay: top-left badge + crisp lower-third key insight
+                vf = (
+                    f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
+                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
+                    f"eq=brightness=-0.10:contrast=1.08,"
+                    f"drawbox=x=60:y=50:w=560:h=52:color=black@0.55:t=fill,"
+                    f"drawtext=text='CH {bt['ch_idx']+1}  -  {ch_lbl}':fontcolor=0x34D399:fontsize=24:x=82:y=64,"
+                    f"drawbox=x=60:y=ih-140:w=iw-120:h=86:color=black@0.62:t=fill,"
+                    f"drawtext=text='{callout}':fontcolor=white:fontsize=34:x=95:y=h-114"
+                )
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
+                        "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
+                        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-video_track_timescale", "90000", str(norm),
+                    ],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                )
+            norm_clips.append(norm)
+        return norm_clips, credits, beat_durs
+
+    # Shorts (9:16): already fast-paced 6-8s cuts; keep & mix 1 graphic card on payoff!
+    pix = fetch_pixabay_broll(scenes, work_dir)
     if pix:
         raw_clips, credits = pix
         norm_clips = []
         for idx, (raw, scene, dur) in enumerate(zip(raw_clips, scenes, scene_durations)):
             clip_len = dur + (XFADE_DURATION if idx < len(scenes) - 1 else 0.0)
             norm = work_dir / f"norm_{idx:02d}.mp4"
-            hl_raw = (scene.get("chapter_title") or scene.get("headline") or "").replace("'", "").replace(":", "")
-            hl = _trim_words(hl_raw, 44 if IS_LONG_FORM else 28)
-            if IS_LONG_FORM:
-                vf = (
-                    f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
-                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
-                    f"eq=brightness=-0.08:contrast=1.06,"
-                    f"drawbox=x=60:y=ih-150:w=iw-120:h=90:color=black@0.58:t=fill,"
-                    f"drawtext=text='CHAPTER {idx+1}  -  {hl}':fontcolor=white:fontsize=34:x=95:y=h-122"
-                )
-            else:
-                vf = (
-                    f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
-                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
-                    f"eq=brightness=-0.10:contrast=1.08,"
-                    f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.45:t=fill,"
-                    f"drawtext=text='{hl}':fontcolor=white:fontsize=46:x=(w-text_w)/2:y=120"
-                )
+            hl_raw = (scene.get("headline") or "").replace("'", "").replace(":", "")
+            hl = _trim_words(hl_raw, 28)
+            vf = (
+                f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
+                f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
+                f"eq=brightness=-0.10:contrast=1.08,"
+                f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.45:t=fill,"
+                f"drawtext=text='{hl}':fontcolor=white:fontsize=46:x=(w-text_w)/2:y=120"
+            )
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
@@ -1441,41 +1583,27 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
             norm_clips.append(norm)
-        return norm_clips, credits
+        return norm_clips, credits, scene_durations
 
-    print(f"[4/6] Rendering {len(scenes)} {'16:9 widescreen' if IS_LONG_FORM else '9:16 vertical'} editorial scenes...")
+    print(f"[4/6] Rendering {len(scenes)} 9:16 vertical editorial scenes...")
     clips = []
     for idx, (scene, dur) in enumerate(zip(scenes, scene_durations)):
         clip_len = dur + (XFADE_DURATION if idx < len(scenes) - 1 else 0.0)
         card_png = work_dir / f"card_{idx:02d}.png"
         headline = scene.get("headline") or " ".join(scene["narration_segment"].split()[:5])
         clip_mp4 = work_dir / f"norm_{idx:02d}.mp4"
-
-        if IS_LONG_FORM:
-            ch_title = scene.get("chapter_title") or f"Part {idx + 1}"
-            create_widescreen_chapter_slide(idx, len(scenes), pillar, ch_title, headline, card_png, channel_name)
-            # Fast still-image-to-H.264 encode (renders 10-min 1080p in seconds!)
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-loop", "1", "-framerate", str(VIDEO_FPS), "-i", str(card_png),
-                    "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-tune", "stillimage",
-                    "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
-                ],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-            )
-        else:
-            create_short_editorial_png(idx, len(scenes), pillar, headline, scene.get("layout", ""), card_png, channel_name)
-            frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 30)
-            vf = f"zoompan=z='min(zoom+0.0005,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},setsar=1"
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-i", str(card_png), "-vf", vf,
-                    "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
-                ],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-            )
+        create_short_editorial_png(idx, len(scenes), pillar, headline, scene.get("layout", ""), card_png, channel_name)
+        frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 30)
+        vf = f"zoompan=z='min(zoom+0.0005,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},setsar=1"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(card_png), "-vf", vf,
+                "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        )
         clips.append(clip_mp4)
-    return clips, []
+    return clips, [], scene_durations
 
 
 def render_final_video(
@@ -1513,20 +1641,32 @@ def render_final_video(
         )
 
     mastered_audio = work_dir / "mastered.m4a"
+    cut_times = []
+    acc_t = 0.0
+    for d in scene_durations[:-1]:
+        acc_t += d
+        cut_times.append(acc_t)
+    sfx_wav = work_dir / "sfx.wav"
+    generate_transition_sfx_wav(duration, cut_times[::2] if len(cut_times) > 12 else cut_times, sfx_wav)
+
     if ADD_BG_MUSIC:
         bg_wav = work_dir / "ambient.wav"
         generate_ambient_music_wav(duration, bg_wav)
         subprocess.run(
             [
-                "ffmpeg", "-y", "-i", str(audio_path), "-i", str(bg_wav),
-                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[1:a]volume=0.18[m];[v][m]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                "ffmpeg", "-y", "-i", str(audio_path), "-i", str(bg_wav), "-i", str(sfx_wav),
+                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[1:a]volume=0.18[m];[2:a]volume=0.35[s];[v][m][s]amix=inputs=3:duration=first:dropout_transition=2[aout]",
                 "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
             ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
     else:
         subprocess.run(
-            ["ffmpeg", "-y", "-i", str(audio_path), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", str(mastered_audio)],
+            [
+                "ffmpeg", "-y", "-i", str(audio_path), "-i", str(sfx_wav),
+                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[1:a]volume=0.35[s];[v][s]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
+            ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
 
@@ -1857,9 +1997,9 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="finance_engine25_") as tmp:
         work_dir = Path(tmp)
         audio_path, ass_path, srt_path, duration, scene_durations = generate_voiceover(script["scenes"], work_dir)
-        norm_clips, credits = build_visual_clips(script, scene_durations, work_dir, CHANNEL_NAME)
+        norm_clips, credits, beat_durs = build_visual_clips(script, scene_durations, work_dir, CHANNEL_NAME)
         output_mp4 = OUTPUT_DIR / ("finance_video.mp4" if IS_LONG_FORM else "finance_short.mp4")
-        render_final_video(norm_clips, scene_durations, audio_path, ass_path, duration, work_dir, output_mp4)
+        render_final_video(norm_clips, beat_durs, audio_path, ass_path, duration, work_dir, output_mp4)
         generate_ai_thumbnail(script, research, OUTPUT_DIR / "thumbnail.jpg")
         upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
         save_history_entry(history, research, script, duration, full_narration)
