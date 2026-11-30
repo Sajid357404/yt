@@ -357,5 +357,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0019",
+    "video_format": "short",
+    "key": "wiki:bankruptcy costs of debt",
+    "topic": "Bankruptcy costs of debt",
+    "title": "Bankruptcy costs of debt",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Corporate finance) \u2014 Bankruptcy costs of debt",
+    "source_url": "https://en.wikipedia.org/wiki/Bankruptcy_costs_of_debt",
+    "published_date": null,
+    "duration_sec": 81.1,
+    "script": "Let us break down Bankruptcy costs of debt in plain English \u2014 no hype, just how the money really moves. Within the theory of corporate finance, bankruptcy costs of debt are the increased costs of financing with debt instead of equity that result from a higher probability of bankruptcy. The fact that bankruptcy is generally a costly process in itself and not only a transfer of ownership implies that these costs negatively affect the total value of the firm.  These costs can be thought of as a financial cost, in the sense that the cost of financing increases because the probability of bankruptcy increases. One way to understand this is to realize that when a firm goes bankrupt investors holding its debt are likely to lose part or all of their investment, and therefore investors require a higher rate of return when investing in bonds of a firm that can easily go bankrupt. This implies that an increase in debt which ends up increasing a firm's bankruptcy probability causes an increase in these bankruptcy costs of debt. Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety. In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control. You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification. Understand incentives instead of reacting to hype. Steady financial habits win over decades.",
+    "generated_at_utc": "2026-11-30 11:03 UTC",
+    "analytics": {
+      "video_id": "RvSRXKxpkTc",
+      "published_at_utc": "2026-11-30T13:03:31Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
