@@ -163,6 +163,71 @@ def update_history_video_id(video_id: str, publish_at_iso: str) -> None:
             print(f"[YT] Warning: could not update {path}: {exc}")
 
 
+
+
+def post_pending_comments(token: str, history_path: Path = HISTORY_FILE) -> None:
+    """
+    Posts the saved first comment (`pinned_comment`) on any recent video whose
+    +2h scheduled `youtube_scheduled_publish_utc` has already passed (video is now public).
+    Requires `https://www.googleapis.com/auth/youtube.force-ssl` scope; skips gracefully otherwise.
+    """
+    if not history_path.exists():
+        return
+    try:
+        history = json.loads(history_path.read_text(encoding="utf-8"))
+        if not isinstance(history, list):
+            return
+    except Exception:
+        return
+
+    now_utc = datetime.now(timezone.utc)
+    changed = False
+    for entry in history[-15:]:
+        vid = str(entry.get("youtube_video_id") or "").strip()
+        comment_text = str(entry.get("pinned_comment") or "").strip()
+        pub_str = str(entry.get("youtube_scheduled_publish_utc") or "").strip()
+        if not vid or not comment_text or entry.get("comment_posted") or not pub_str:
+            continue
+        try:
+            pub_dt = datetime.strptime(pub_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+        # Wait at least 5 minutes after scheduled publish time so video is live & public
+        if now_utc < pub_dt + timedelta(minutes=5):
+            continue
+
+        try:
+            resp = requests.post(
+                "https://www.googleapis.com/youtube/v3/commentThreads",
+                params={"part": "snippet"},
+                headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                json={
+                    "snippet": {
+                        "videoId": vid,
+                        "topLevelComment": {"snippet": {"textOriginal": comment_text[:2000]}},
+                    }
+                },
+                timeout=20,
+            )
+            if resp.status_code in (200, 201):
+                entry["comment_posted"] = True
+                changed = True
+                print(f"[YT] Auto-comment posted on https://youtu.be/{vid}")
+            elif resp.status_code in (401, 403):
+                print("[YT] Auto-comment skipped (add youtube.force-ssl scope to YOUTUBE_REFRESH_TOKEN to enable).")
+                break
+            else:
+                print(f"[YT] Auto-comment note ({resp.status_code}) on {vid}: {resp.text[:140]}")
+        except Exception as exc:
+            print(f"[YT] Auto-comment warning on {vid}: {exc}")
+
+    if changed:
+        if HAS_GUARD:
+            atomic_write_json(history_path, history, keep_backup=True)
+        else:
+            history_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+
+
 def main() -> int:
     if not AUTO_UPLOAD:
         print("[YT] AUTO_UPLOAD is disabled — skipping YouTube upload.")
@@ -231,6 +296,7 @@ def main() -> int:
         except Exception as exc:
             print(f"[YT] Thumbnail upload warning: {exc}")
     update_history_video_id(video_id, publish_at_iso)
+    post_pending_comments(token, HISTORY_FILE)
 
     if HAS_GUARD:
         try:
