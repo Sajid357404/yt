@@ -94,6 +94,10 @@ WIKIPEDIA_TOPIC_CATEGORIES = [
     "Category:Financial_markets",
     "Category:Business_terms",
     "Category:Market_failure",
+    "Category:Financial_scandals",
+    "Category:Consumer_behaviour",
+    "Category:Economic_crises",
+    "Category:Marketing",
 ]
 
 BOILERPLATE_PHRASES = (
@@ -349,6 +353,35 @@ def classify_fact_vs_opinion(title: str, desc: str) -> str:
     return "Reported news / factual development — stick strictly to reported details."
 
 
+def score_knowledge_topic(title: str) -> float:
+    """Rank interesting, relatable stories/psychology/bubbles high; push dry academic theory to the back."""
+    low = title.lower()
+    score = 50.0
+    if any(k in low for k in ("scandal", "bubble", "crash", "crisis", "fraud", "mania", "psychology", "bias", "fallacy", "effect", "trap", "inflation", "monopoly", "cartel", "bankruptcy", "million", "billion", "debt", "credit", "tax", "wealth", "startup", "empire", "strategy", "brand", "pricing", "subscription")):
+        score += 25.0
+    if 2 <= len(title.split()) <= 5:
+        score += 8.0
+    if any(dry in low for dry in ("theorem", "lemma", "aggregation", "equilibrium", "econometric", "stochastic", "axiom", "topology", "isomorphism", "regression", "elasticity of substitution", "paradox of", "ontology", "methodology")):
+        score -= 30.0
+    return score
+
+
+def _ai_pick_most_interesting(candidates: List[Tuple[str, str, float]]) -> Optional[str]:
+    """Use Gemini (or GitHub Models) to pick the #1 most engaging topic from the top-scored pool."""
+    if not candidates or (not GEMINI_API_KEY and not GITHUB_TOKEN):
+        return None
+    titles_str = "\n".join(f"- {t}" for t, _, _ in candidates[:12])
+    sys_m = "You are a viral YouTube finance/business producer. Return ONLY JSON: {\"best_title\": \"...\"}."
+    usr_m = (
+        "Pick the SINGLE most fascinating, relatable, curiosity-driven topic for everyday YouTube viewers "
+        "from this list. Avoid dry academic math/theory unless nothing better exists:\n" + titles_str
+    )
+    res = _call_gemini_json(sys_m, usr_m, max_tokens=150)
+    if res and res.get("best_title"):
+        return str(res["best_title"]).strip()
+    return None
+
+
 def fetch_wikipedia_econ_business_topic(history: List[dict]) -> Optional[dict]:
     """
     Tap into 20,000+ free public Economics, Business & Finance articles via Wikipedia's
@@ -359,9 +392,11 @@ def fetch_wikipedia_econ_business_topic(history: List[dict]) -> Optional[dict]:
     cats = list(WIKIPEDIA_TOPIC_CATEGORIES)
     random.shuffle(cats)
 
-    for root_cat in cats[:5]:
+    pool: List[Tuple[str, str, float]] = []
+    seen_titles = set()
+
+    for root_cat in cats[:6]:
         try:
-            # Step A: list pages + subcategories inside the root category
             r = requests.get(
                 api_url,
                 headers=headers,
@@ -377,16 +412,12 @@ def fetch_wikipedia_econ_business_topic(history: List[dict]) -> Optional[dict]:
             pages = [m for m in members if m.get("ns") == 0]
             subcats = [m for m in members if m.get("ns") == 14]
 
-            # 50% chance to dive one level deeper into a random subcategory for massive 20,000+ topic breadth
             if subcats and (not pages or random.random() < 0.55):
                 sub = random.choice(subcats)["title"]
                 r2 = requests.get(
                     api_url,
                     headers=headers,
-                    params={
-                        "action": "query", "list": "categorymembers", "cmtitle": sub,
-                        "cmtype": "page", "cmlimit": 50, "format": "json",
-                    },
+                    params={"action": "query", "list": "categorymembers", "cmtitle": sub, "cmtype": "page", "cmlimit": 50, "format": "json"},
                     timeout=15,
                 )
                 if r2.status_code == 200:
@@ -394,50 +425,63 @@ def fetch_wikipedia_econ_business_topic(history: List[dict]) -> Optional[dict]:
                     if sub_pages:
                         pages = sub_pages
 
-            random.shuffle(pages)
-            for pg in pages[:12]:
+            for pg in pages:
                 title = pg.get("title", "").strip()
-                if not title or title.lower().startswith(("list of ", "index of ", "outline of ", "glossary of ")):
+                if not title or title in seen_titles or title.lower().startswith(("list of ", "index of ", "outline of ", "glossary of ")):
                     continue
                 key = f"wiki:{title.lower()}"
                 if is_duplicate_topic(key, title, history, threshold=0.45):
                     continue
-
-                # Step B: fetch clean plain-text extract + canonical URL
-                r3 = requests.get(
-                    api_url,
-                    headers=headers,
-                    params={
-                        "action": "query", "prop": "extracts|info", "inprop": "url",
-                        "explaintext": 1, "exchars": 3000, "titles": title, "format": "json",
-                    },
-                    timeout=15,
-                )
-                if r3.status_code != 200:
-                    continue
-                page_obj = next(iter(r3.json().get("query", {}).get("pages", {}).values()), {})
-                extract = (page_obj.get("extract") or "").strip()
-                full_url = page_obj.get("fullurl") or f"https://en.wikipedia.org/wiki/{title.replace(' ', '_')}"
-                if len(extract) < 280:
-                    continue
-
-                cat_clean = root_cat.replace("Category:", "").replace("_", " ")
-                print(f"      Picked fresh Wikipedia topic ({cat_clean}): {title}")
-                return {
-                    "key": key,
-                    "pillar": "ECONOMICS & BUSINESS" if any(k in cat_clean.lower() for k in ("econ", "business", "trade", "entrepreneur", "market")) else "FINANCE EXPLAINED",
-                    "source_label": f"Wikipedia ({cat_clean}) — {title}",
-                    "source_url": full_url,
-                    "published_date": None,
-                    "book_title": None,
-                    "book_author": None,
-                    "fact_note": "Public encyclopedia reference — explain clearly in plain English with practical everyday examples; never invent extra stats.",
-                    "topic_score": 90.0,
-                    "raw_title": title,
-                    "raw_notes": f"Topic: {title}\nCategory: {cat_clean}\nSource URL: {full_url}\nReference Summary:\n{extract[:2600]}",
-                }
+                seen_titles.add(title)
+                pool.append((title, root_cat, score_knowledge_topic(title)))
         except Exception as exc:
             print(f"      Skipped Wikipedia category '{root_cat}': {exc}")
+
+    if not pool:
+        return None
+
+    # Sort best/most interesting topics to the top (boring academic ones stay at the bottom until needed!)
+    pool.sort(key=lambda x: x[2], reverse=True)
+    ai_choice = _ai_pick_most_interesting(pool[:12])
+    if ai_choice:
+        matched = [item for item in pool if item[0].lower() == ai_choice.lower()]
+        if matched:
+            pool.remove(matched[0])
+            pool.insert(0, matched[0])
+
+    for title, root_cat, t_score in pool[:10]:
+        try:
+            r3 = requests.get(
+                api_url,
+                headers=headers,
+                params={"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": 1, "exchars": 3000, "titles": title, "format": "json"},
+                timeout=15,
+            )
+            if r3.status_code != 200:
+                continue
+            page_obj = next(iter(r3.json().get("query", {}).get("pages", {}).values()), {})
+            extract = (page_obj.get("extract") or "").strip()
+            full_url = page_obj.get("fullurl") or f"https://en.wikipedia.org/wiki/{title.replace(' ', '_')}"
+            if len(extract) < 280:
+                continue
+
+            cat_clean = root_cat.replace("Category:", "").replace("_", " ")
+            print(f"      AI/Scored Top Topic ({t_score} pts | {cat_clean}): {title}")
+            return {
+                "key": f"wiki:{title.lower()}",
+                "pillar": "ECONOMICS & BUSINESS" if any(k in cat_clean.lower() for k in ("econ", "business", "trade", "entrepreneur", "market", "scandal", "crises")) else "FINANCE EXPLAINED",
+                "source_label": f"Wikipedia ({cat_clean}) — {title}",
+                "source_url": full_url,
+                "published_date": None,
+                "book_title": None,
+                "book_author": None,
+                "fact_note": "Public encyclopedia reference — explain clearly in plain English with practical everyday examples; never invent extra stats.",
+                "topic_score": t_score,
+                "raw_title": title,
+                "raw_notes": f"Topic: {title}\nCategory: {cat_clean}\nSource URL: {full_url}\nReference Summary:\n{extract[:2600]}",
+            }
+        except Exception:
+            continue
     return None
 
 
