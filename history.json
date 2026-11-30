@@ -403,5 +403,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0021",
+    "video_format": "short",
+    "key": "news:fed\u2019s preferred inflation gauge accelerated to 3.8% in october, raising the 2027",
+    "topic": "Fed\u2019s preferred inflation gauge accelerated to 3.8% in",
+    "title": "Fed\u2019s preferred inflation gauge accelerated to 3.8% in",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "CNBC Economy \u2014 Fed\u2019s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank",
+    "source_url": "https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html",
+    "published_date": "Wed, 25 Nov 2026 14:18:45 GMT",
+    "duration_sec": 43.25,
+    "script": "Let us break down Fed\u2019s preferred inflation gauge accelerated to 3.8% in in plain English \u2014 no hype, just how the money really moves. The personal consumption expenditures price index was expected to show an annual inflation rate of 3.8% in October, according to the Dow Jones consensus. Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety. In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control. You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification. Understand incentives instead of reacting to hype. Steady financial habits win over decades.",
+    "generated_at_utc": "2026-11-30 13:35 UTC",
+    "analytics": {
+      "video_id": "IMz04EWPDIM",
+      "published_at_utc": "2026-11-30T15:35:34Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
