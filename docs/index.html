@@ -6,7 +6,7 @@
   <title>Finance Shorts Studio — Automated Media Control Panel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
@@ -26,14 +26,46 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #070B14; color: #F1F5F9; }
-    .glass { background: rgba(17, 24, 39, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.14); }
-    .nav-item.active { background: rgba(16, 185, 129, 0.14); color: #34D399; border-color: rgba(16, 185, 129, 0.35); }
-    .pulse-dot { animation: pulseGlow 1.8s infinite; }
+    :root { --cyber-cyan: #00f0ff; --cyber-mint: #00ff9d; --cyber-bg: #04070d; --cyber-panel: rgba(9, 14, 24, 0.86); }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--cyber-bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(0, 240, 255, 0.09), transparent),
+        linear-gradient(rgba(0, 240, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      color: #E2E8F0;
+    }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
+    .font-mono-tech, code, pre { font-family: 'JetBrains Mono', monospace; }
+    .glass {
+      background: var(--cyber-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.14);
+      box-shadow: 0 0 0 1px rgba(0, 255, 157, 0.03) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass:hover { border-color: rgba(0, 240, 255, 0.28); }
+    aside#sidebar {
+      background: rgba(5, 9, 17, 0.94) !important;
+      border-right: 1px solid rgba(0, 240, 255, 0.16) !important;
+    }
+    header {
+      background: rgba(4, 7, 13, 0.85) !important;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.15) !important;
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.14), rgba(0, 255, 157, 0.05));
+      color: #00f0ff;
+      border-color: rgba(0, 240, 255, 0.38);
+      box-shadow: 0 0 18px -6px rgba(0, 240, 255, 0.35);
+    }
+    .pulse-dot { animation: pulseGlow 1.6s infinite; box-shadow: 0 0 10px #00ff9d; }
     @keyframes pulseGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0B1120; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #04070d; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.25); border-radius: 999px; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -42,12 +74,12 @@
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-surface-900 border-r border-slate-800/80 flex flex-col">
       <div class="px-5 py-5 border-b border-slate-800/80 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-            <i data-lucide="clapperboard" class="w-5 h-5 text-slate-950"></i>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+            <i data-lucide="terminal" class="w-5 h-5 text-slate-950"></i>
           </div>
           <div>
-            <div class="text-sm font-bold tracking-tight text-white">Finance Shorts</div>
-            <div class="text-[11px] font-medium text-emerald-400">Studio Engine 2.0</div>
+            <div class="text-sm font-bold tracking-tight text-white font-display">FBE BRIEF</div>
+            <div class="text-[10px] font-mono-tech uppercase tracking-widest text-cyan-400">SYS // ENGINE 3.0</div>
           </div>
         </div>
         <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-800" aria-label="Close menu">
@@ -115,7 +147,7 @@
           <button id="refreshAllBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 transition">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Sync</span>
           </button>
-          <button id="quickGenerateBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 transition">
+          <button id="quickGenerateBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 transition">
             <i data-lucide="play" class="w-3.5 h-3.5"></i><span>New Short</span>
           </button>
         </div>
@@ -138,7 +170,7 @@
             <a id="monitorRunLink" href="https://github.com/Sajid357404/yt/actions" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>GitHub Run</span>
             </a>
-            <button id="monitorInspectBtn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">
+            <button id="monitorInspectBtn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold transition">
               <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Open Files</span>
             </button>
           </div>
@@ -686,7 +718,7 @@
           <div class="lg:col-span-2 space-y-3">
             ${videoBlock}
             <div class="grid grid-cols-2 gap-2">
-              <button id="dlMp4Btn" ${files.mp4 ? "" : "disabled"} class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold ${files.mp4 ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950" : "bg-slate-800 text-slate-500 cursor-not-allowed"} transition">
+              <button id="dlMp4Btn" ${files.mp4 ? "" : "disabled"} class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold ${files.mp4 ? "bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950" : "bg-slate-800 text-slate-500 cursor-not-allowed"} transition">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i><span>MP4 Video</span>
               </button>
               <button id="dlUploadMdBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition">
@@ -845,7 +877,7 @@
               <h3 class="text-sm font-bold text-white">Live Finance News</h3>
               <p class="text-xs text-slate-400 mt-1">Scans CNBC & Google News RSS, scores top stories, and builds a fresh 1-min Short.</p>
             </div>
-            <button data-quick-mode="Live Finance News (Auto)" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Generate News Short</button>
+            <button data-quick-mode="Live Finance News (Auto)" class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold transition">Generate News Short</button>
           </div>
           <div class="glass rounded-2xl p-5 flex flex-col justify-between">
             <div>
@@ -931,7 +963,7 @@
               <input id="genMusic" type="checkbox" ${state.config.defaultMusic ? "checked" : ""} class="w-4 h-4 rounded border-slate-600 bg-slate-950 text-emerald-500 focus:ring-emerald-500" />
               <span class="text-xs text-slate-300 font-medium">Include subtle copyright-free ambient background music (-14 LUFS mastered)</span>
             </label>
-            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition">
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-sm font-bold shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition">
               <i data-lucide="sparkles" class="w-4 h-4"></i><span>Generate Video</span>
             </button>
           </form>
@@ -951,7 +983,7 @@
             <h2 class="text-base font-bold text-white">Live Finance News Engine</h2>
             <p class="text-xs text-slate-400 mt-1">Scores candidates on 7 criteria, filters clickbait & duplicates via Jaccard similarity, and preserves original source URLs.</p>
           </div>
-          <button data-quick-mode="Live Finance News (Auto)" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Generate Live News Short</button>
+          <button data-quick-mode="Live Finance News (Auto)" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold transition">Generate Live News Short</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${feeds.map((f) => `
@@ -972,7 +1004,7 @@
       return `
         <div class="flex flex-col sm:flex-row gap-3 justify-between">
           <input id="bookSearchInput" type="text" value="${escapeHtml(state.bookSearch)}" placeholder="Search books, authors, or concepts..." class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-          <button data-quick-mode="Classic Finance Book Lesson (Auto)" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shrink-0 transition">Auto-Pick Unused Book Lesson</button>
+          <button data-quick-mode="Classic Finance Book Lesson (Auto)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold shrink-0 transition">Auto-Pick Unused Book Lesson</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           ${filtered.map((b) => `
@@ -1022,7 +1054,7 @@
               </div>
               <textarea id="customInputBox" rows="5" required placeholder="Drop a PDF/TXT book chapter above, OR paste an article URL or topic here..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
             </div>
-            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">Generate Study / Custom Video</button>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-sm font-bold transition">Generate Study / Custom Video</button>
           </form>
         </div>`;
     }
@@ -1051,7 +1083,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="${r.html_url}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200">Logs</a>
-                  ${r.conclusion === "success" ? `<button data-open-run="${r.id}" data-demo-id="${r.demo_history_id || ""}" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Files & Upload Pkg</button>` : ""}
+                  ${r.conclusion === "success" ? `<button data-open-run="${r.id}" data-demo-id="${r.demo_history_id || ""}" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold">Files & Upload Pkg</button>` : ""}
                 </div>
               </div>`).join("")}
           </div>
@@ -1128,7 +1160,7 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2.5 pt-2">
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Save Settings</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold transition">Save Settings</button>
               <button type="button" id="testWorkerBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Test Worker Health</button>
             </div>
           </form>
