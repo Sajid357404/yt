@@ -37,6 +37,16 @@ import edge_tts
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+try:
+    from reliability_guard import atomic_write_json, check_required_env, log_event, safe_load_json, update_system_health_report
+    from fact_checker import verify_script_claims
+    from storytelling_engine import check_script_originality, get_recent_openings, pick_fresh_archetype
+    from quality_inspector import inspect_thumbnail, inspect_video_package
+    from content_intelligence import analyze_performance_and_recommend
+    HAS_EXCELLENCE_MODULES = True
+except ImportError:
+    HAS_EXCELLENCE_MODULES = False
+
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
@@ -240,6 +250,9 @@ def is_duplicate_topic(candidate_key: str, candidate_title: str, history: List[d
 
 
 def load_history() -> List[dict]:
+    if HAS_EXCELLENCE_MODULES:
+        data = safe_load_json(HISTORY_FILE, [])
+        return data if isinstance(data, list) else []
     if HISTORY_FILE.exists():
         try:
             data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
@@ -281,8 +294,12 @@ def save_history_entry(
     }
     history.append(entry)
     trimmed = history[-11000:]
-    HISTORY_FILE.write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
-    (OUTPUT_DIR / "history.json").write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
+    if HAS_EXCELLENCE_MODULES:
+        atomic_write_json(HISTORY_FILE, trimmed, keep_backup=True)
+        atomic_write_json(OUTPUT_DIR / "history.json", trimmed, keep_backup=False)
+    else:
+        HISTORY_FILE.write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
+        (OUTPUT_DIR / "history.json").write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
     return entry
 
 
@@ -954,7 +971,20 @@ def _fallback_short_script(research: dict, story_format: str) -> dict:
     }
 
 
-def generate_script(research: dict) -> dict:
+def generate_script(research: dict, history: Optional[List[dict]] = None) -> dict:
+    archetype_note = ""
+    analytics_note = ""
+    if HAS_EXCELLENCE_MODULES:
+        arch = pick_fresh_archetype(history or [])
+        recent_titles = get_recent_openings(history or [], limit=6)
+        archetype_note = (
+            f"NARRATIVE ARCHETYPE FOR THIS VIDEO: '{arch['name']}' — {arch['hook_rule']} "
+            f"(Structure: {arch['arc']}). Avoid repeating these recent titles: {recent_titles}."
+        )
+        ci = analyze_performance_and_recommend(Path("analytics_history.json"))
+        if ci.get("confident") and ci.get("prompt_guidance"):
+            analytics_note = f"CHANNEL PERFORMANCE INSIGHT: {ci['prompt_guidance']}"
+
     anti_slop = (
         "BANNED AI CLICHES (NEVER USE): 'In today\'s fast-paced world', 'Let\'s dive in', 'Buckle up', "
         "'Wait until the end', 'Most people don\'t realize', 'Here\'s the secret', 'Game-changer', "
@@ -979,6 +1009,8 @@ STRICT RULES:
 - Total narration across all 6 chapters MUST be roughly 1,250 to 1,500 words (~200-250 words per chapter).
 - Chapter 1 opens immediately with a surprising concrete fact, number, or real event from the notes (never "Hey guys, welcome back").
 - {anti_slop}
+- {archetype_note}
+- {analytics_note}
 - Include concrete math examples, real-world comparisons, and practical takeaways grounded in the notes or indisputable math.
 - NEVER invent fake statistics, fake studies, or fake quotes not in the research notes.
 - Educational only — never personalized investment advice.
@@ -2291,25 +2323,126 @@ def run_qa_checks(
 
 
 def main() -> int:
+    stages: Dict[str, Any] = {}
+    if HAS_EXCELLENCE_MODULES:
+        env_chk = check_required_env([], ["GEMINI_API_KEY", "PIXABAY_API_KEY", "GITHUB_TOKEN"])
+        log_event("INIT", "INFO", "Environment check complete", missing_optional=env_chk["missing_optional"])
+
     history = load_history()
+
+    # Stage 1: TOPIC DISCOVERY
     research = research_fresh_material(history)
-    script = generate_script(research)
+    stages["TOPIC_DISCOVERY"] = {"status": "PASS", "key": research.get("key"), "pillar": research.get("pillar")}
+
+    # Stage 2: SCRIPT GENERATION
+    script = generate_script(research, history=history)
+    stages["SCRIPT_GENERATION"] = {"status": "PASS", "title": script.get("title"), "scenes": len(script.get("scenes", []))}
+
+    # Stage 3: FINANCIAL VERIFICATION
+    fact_ok = True
+    if HAS_EXCELLENCE_MODULES:
+        fc_report = verify_script_claims(script, research, OUTPUT_DIR, allow_live_api=True)
+        fact_ok = bool(fc_report.get("passed", True))
+        if not fact_ok:
+            log_event("FACT_CHECK", "WARN", "Critical claim failed verification; regenerating script once...")
+            script = generate_script(research, history=history)
+            fc_report = verify_script_claims(script, research, OUTPUT_DIR, allow_live_api=True)
+            fact_ok = bool(fc_report.get("passed", False))
+        stages["FINANCIAL_VERIFICATION"] = {
+            "status": "PASS" if fact_ok else "FAIL",
+            "counts": fc_report.get("counts", {}),
+            "critical_issues": fc_report.get("critical_issues", []),
+        }
+    else:
+        stages["FINANCIAL_VERIFICATION"] = {"status": "SKIP"}
+
+    # Stage 4: DUAL-AI AUDIT & ORIGINALITY CHECK
     script = second_mind_script_audit(script, research)
+    orig_res = check_script_originality(script, history) if HAS_EXCELLENCE_MODULES else {"passed": True}
+    stages["DUAL_AI_AUDIT"] = {"status": "PASS", "originality_passed": orig_res.get("passed", True)}
+
     full_narration = " ".join(s["narration_segment"].strip() for s in script["scenes"])
+    qa_approved = False
+    thumb_ok = False
+    vision_ok = True
 
     with tempfile.TemporaryDirectory(prefix="finance_engine25_") as tmp:
         work_dir = Path(tmp)
         audio_path, ass_path, srt_path, duration, scene_durations = generate_voiceover(script["scenes"], work_dir)
+
+        # Stage 5: VISUAL VALIDATION
         norm_clips, credits, beat_durs = build_visual_clips(script, scene_durations, work_dir, CHANNEL_NAME)
+        stages["VISUAL_VALIDATION"] = {"status": "PASS" if norm_clips else "FAIL", "clips": len(norm_clips), "unique_credits": len(set(credits))}
+
+        # Stage 6: VIDEO RENDERING
         output_mp4 = OUTPUT_DIR / ("finance_video.mp4" if IS_LONG_FORM else "finance_short.mp4")
         render_final_video(norm_clips, beat_durs, audio_path, ass_path, duration, work_dir, output_mp4)
-        generate_ai_thumbnail(script, research, OUTPUT_DIR / "thumbnail.jpg")
+        stages["VIDEO_RENDERING"] = {"status": "PASS" if output_mp4.exists() else "FAIL", "duration_sec": round(duration, 2)}
+
+        # Stage 8 (generate thumbnail before QA checks)
+        thumb_path = OUTPUT_DIR / "thumbnail.jpg"
+        generate_ai_thumbnail(script, research, thumb_path)
         upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
         save_history_entry(history, research, script, duration, full_narration)
-        run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
-        second_mind_visual_audit(output_mp4, script, work_dir, duration)
 
-    print(f"\nSUCCESS! Generated {VIDEO_FORMAT}: {script['title']}")
+        # Stage 7 & 8: VIDEO QUALITY INSPECTION + THUMBNAIL VALIDATION
+        run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
+        vision_ok = second_mind_visual_audit(output_mp4, script, work_dir, duration)
+
+        if HAS_EXCELLENCE_MODULES:
+            q_rep = inspect_video_package(
+                output_mp4=output_mp4,
+                thumb_path=thumb_path,
+                ass_path=ass_path,
+                srt_path=srt_path,
+                expected_width=VIDEO_WIDTH,
+                expected_height=VIDEO_HEIGHT,
+                is_long_form=IS_LONG_FORM,
+                credits=credits,
+                output_dir=OUTPUT_DIR,
+            )
+            qa_approved = bool(q_rep.get("approved", False))
+            thumb_ok = bool(q_rep.get("thumbnail", {}).get("passed", False))
+            stages["VIDEO_QUALITY_INSPECTION"] = {
+                "status": "PASS" if (qa_approved and vision_ok) else "FAIL",
+                "critical_failures": q_rep.get("critical_failures", []),
+                "warnings": q_rep.get("warnings", []),
+                "vision_ok": vision_ok,
+            }
+            stages["THUMBNAIL_VALIDATION"] = {"status": "PASS" if thumb_ok else "FAIL", "details": q_rep.get("thumbnail", {})}
+        else:
+            qa_approved = True
+            thumb_ok = thumb_path.exists()
+            stages["VIDEO_QUALITY_INSPECTION"] = {"status": "PASS" if vision_ok else "FAIL"}
+            stages["THUMBNAIL_VALIDATION"] = {"status": "PASS" if thumb_ok else "FAIL"}
+
+    # Stage 9: FINAL PUBLICATION APPROVAL
+    final_approval = bool(fact_ok and qa_approved and thumb_ok and vision_ok)
+    stages["FINAL_PUBLICATION_APPROVAL"] = {"status": "PASS" if final_approval else "BLOCKED", "approved": final_approval}
+    qa_block_file = OUTPUT_DIR / ".qa_blocked"
+    if not final_approval and not qa_block_file.exists():
+        qa_block_file.write_text("Blocked by Final Publication Approval gate (see quality_report.json / fact_check_report.json).", encoding="utf-8")
+
+    gate_payload = {
+        "evaluated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "title": script["title"],
+        "video_format": VIDEO_FORMAT,
+        "final_approval": final_approval,
+        "stages": stages,
+    }
+    if HAS_EXCELLENCE_MODULES:
+        atomic_write_json(OUTPUT_DIR / "publication_gate.json", gate_payload, keep_backup=False)
+        update_system_health_report(
+            OUTPUT_DIR,
+            stage_results=stages,
+            video_format=VIDEO_FORMAT,
+            title=script["title"],
+            qa_approved=final_approval,
+        )
+    else:
+        (OUTPUT_DIR / "publication_gate.json").write_text(json.dumps(gate_payload, indent=2), encoding="utf-8")
+
+    print(f"\nSUCCESS! Generated {VIDEO_FORMAT}: {script['title']} | Publication Gate: {'APPROVED' if final_approval else 'BLOCKED'}")
     return 0
 
 

@@ -24,6 +24,13 @@ from typing import Dict, Optional
 
 import requests
 
+try:
+    from reliability_guard import atomic_write_json, is_already_uploaded, log_event, request_with_retry, safe_load_json, update_system_health_report
+    from youtube_analytics import collect_channel_analytics
+    HAS_GUARD = True
+except ImportError:
+    HAS_GUARD = False
+
 OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", "output"))
 HISTORY_FILE = Path(os.getenv("HISTORY_FILE", "history.json"))
 AUTO_UPLOAD = os.getenv("AUTO_UPLOAD", "true").strip().lower() == "true"
@@ -168,8 +175,18 @@ def main() -> int:
     qa_block_file = OUTPUT_DIR / ".qa_blocked"
     if qa_block_file.exists():
         reason = qa_block_file.read_text(encoding="utf-8").strip()
-        print(f"[YT] 2nd Mind Visual QA blocked upload ({reason}) — skipping YouTube scheduling.")
+        print(f"[YT] Publication Gate blocked upload ({reason}) — skipping YouTube scheduling.")
         return 0
+
+    gate_file = OUTPUT_DIR / "publication_gate.json"
+    if gate_file.exists():
+        try:
+            gate_data = json.loads(gate_file.read_text(encoding="utf-8"))
+            if not gate_data.get("final_approval", False):
+                print("[YT] publication_gate.json final_approval is False — skipping YouTube scheduling.")
+                return 0
+        except Exception as exc:
+            print(f"[YT] Warning reading publication_gate.json: {exc}")
 
     if not (CLIENT_ID and CLIENT_SECRET and REFRESH_TOKEN):
         print("[YT] YouTube OAuth secrets not configured yet (YOUTUBE_CLIENT_ID / SECRET / REFRESH_TOKEN). Skipping upload.")
@@ -187,6 +204,11 @@ def main() -> int:
         raise RuntimeError("Missing rendered MP4 or youtube_upload_package.md in output/.")
 
     meta = parse_upload_package(pkg_path)
+    if HAS_GUARD:
+        dup = is_already_uploaded(HISTORY_FILE, meta["title"])
+        if dup:
+            log_event("YT_UPLOAD", "WARN", "Duplicate upload prevented — already in history.json", video_id=dup.get("youtube_video_id"), title=meta["title"])
+            return 0
     publish_dt = datetime.now(timezone.utc) + timedelta(hours=SCHEDULE_DELAY_HOURS)
     publish_at_iso = publish_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -209,6 +231,12 @@ def main() -> int:
         except Exception as exc:
             print(f"[YT] Thumbnail upload warning: {exc}")
     update_history_video_id(video_id, publish_at_iso)
+
+    if HAS_GUARD:
+        try:
+            collect_channel_analytics(HISTORY_FILE, Path("analytics_history.json"))
+        except Exception as exc:
+            log_event("ANALYTICS", "WARN", f"Post-upload analytics collection skipped: {exc}")
 
     gh_sum = os.getenv("GITHUB_STEP_SUMMARY")
     if gh_sum:

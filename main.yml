@@ -1,0 +1,123 @@
+name: Finance Shorts Engine 2.0 (Auto-Research)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_format:
+        description: "Video Format (Short 9:16 vs Long-Form 16:9)"
+        required: true
+        type: choice
+        default: "Short (1-Min 9:16)"
+        options:
+          - "Short (1-Min 9:16)"
+          - "Long-Form (8-10 Min 16:9)"
+      research_mode:
+        description: "What should it research?"
+        required: true
+        type: choice
+        default: "Live Finance News (Auto)"
+        options:
+          - "Live Finance News (Auto)"
+          - "Economics & Macro (20,000+ Topics)"
+          - "Business & Strategy (20,000+ Topics)"
+          - "Classic Finance Book Lesson (Auto)"
+      custom_input:
+        description: "Optional: paste an article URL, book title, or topic (overrides auto)"
+        required: false
+        type: string
+        default: ""
+      voice:
+        description: "Narration Voice"
+        required: true
+        type: choice
+        default: "en-US-AndrewNeural (American Male)"
+        options:
+          - "en-US-AndrewNeural (American Male)"
+          - "en-US-AvaNeural (American Female)"
+          - "en-GB-RyanNeural (British Male)"
+      add_music:
+        description: "Add subtle copyright-free background music?"
+        required: true
+        type: boolean
+        default: true
+      auto_upload:
+        description: "Auto-upload & schedule on YouTube (+2 hours)?"
+        required: true
+        type: boolean
+        default: true
+      channel_name:
+        description: "Optional watermark text (leave blank for none)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  build-short:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Research, Generate & QA-Validate Video
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          VIDEO_FORMAT: ${{ github.event.inputs.video_format || 'Short (1-Min 9:16)' }}
+          RESEARCH_MODE: ${{ github.event.inputs.research_mode || 'Live Finance News (Auto)' }}
+          CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
+          SHORT_VOICE: ${{ github.event.inputs.voice || 'en-US-AndrewNeural' }}
+          ADD_BG_MUSIC: ${{ github.event.inputs.add_music || 'true' }}
+          CHANNEL_NAME: ${{ github.event.inputs.channel_name || '' }}
+          OUTPUT_DIR: output
+        run: python generate_short.py
+
+      - name: Upload Complete YouTube Production Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.gen.outputs.artifact_slug || 'finance-video' }}-${{ github.run_number }}
+          path: output/
+          retention-days: 7
+
+      - name: Auto-Upload & Schedule on YouTube (+2 Hours)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          AUTO_UPLOAD: ${{ github.event.inputs.auto_upload || 'true' }}
+          CUSTOM_INPUT: ${{ github.event.inputs.custom_input || '' }}
+          SCHEDULE_DELAY_HOURS: "2"
+          OUTPUT_DIR: output
+        run: python upload_youtube.py
+
+      - name: Save analytics-ready topic history (prevents repeats across Shorts & Long-Form)
+        continue-on-error: true
+        run: |
+          if [ -f history.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add history.json
+            [ -f analytics_history.json ] && git add analytics_history.json || true
+            git diff --staged --quiet || git commit -m "chore: log generated video in history.json"
+            git pull --rebase --autostash origin main
+            git push
+          fi

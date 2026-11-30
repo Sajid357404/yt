@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""
+test_pipeline.py — Comprehensive Non-Destructive Test Suite for Project Finance Engine
+Covers:
+  1. Python syntax checks across all 8 modules
+  2. Financial Fact-Checking Engine (VERIFIED / PARTIALLY_VERIFIED / UNVERIFIED / CONTRADICTED)
+  3. Storytelling & Originality Engine (narrative diversity + AI-slop detection)
+  4. Invalid / missing API responses & retry backoff
+  5. Failed video rendering, silent audio & missing thumbnail QA blocking
+  6. Duplicate-upload prevention
+  7. history.json atomic write & .bak corruption recovery
+  8. +2h YouTube scheduling & Publication Gate enforcement (dry-run)
+"""
+
+import json
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+# Allow importing generate_short without edge_tts installed in offline test env
+sys.modules.setdefault("edge_tts", types.SimpleNamespace())
+OUT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(OUT_DIR))
+
+import reliability_guard as rg
+import fact_checker as fc
+import storytelling_engine as se
+import quality_inspector as qi
+import content_intelligence as ci
+import upload_youtube as uy
+
+
+class TestFinanceEngineExcellence(unittest.TestCase):
+    def test_01_all_python_modules_compile(self):
+        py_files = [
+            "reliability_guard.py", "fact_checker.py", "storytelling_engine.py",
+            "quality_inspector.py", "youtube_analytics.py", "content_intelligence.py",
+            "generate_short.py", "upload_youtube.py",
+        ]
+        for f in py_files:
+            p = OUT_DIR / f
+            self.assertTrue(p.exists(), f"Missing {f}")
+            subprocess.check_call([sys.executable, "-m", "py_compile", str(p)])
+
+    def test_02_financial_verification_statuses(self):
+        research = {
+            "source_label": "CNBC Personal Finance",
+            "source_url": "https://www.cnbc.com/example",
+            "raw_notes": "In 2025, average credit card APR reached 21.5% according to Federal Reserve data. Minimum payments mostly cover interest.",
+        }
+        script = {
+            "title": "Why Minimum Payments Cost Thousands",
+            "scenes": [
+                {"narration_segment": "In 2025, average credit card APR reached 21.5% in Federal Reserve data."},
+                {"narration_segment": "Minimum payments can keep balances compounding for years."},
+                {"narration_segment": "This strategy is guaranteed to make you 100% certain risk-free return."},
+                {"narration_segment": "In 2035, a secret 99% tax will hit every checking account."},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            rep = fc.verify_script_claims(script, research, Path(td), allow_live_api=False)
+            self.assertFalse(rep["passed"])
+            self.assertGreaterEqual(rep["counts"]["VERIFIED"], 1)
+            self.assertGreaterEqual(rep["counts"]["CONTRADICTED"], 2)
+            self.assertTrue((Path(td) / "fact_check_report.json").exists())
+
+    def test_03_storytelling_diversity_and_cliches(self):
+        history = [
+            {"story_format": "Micro-History Mystery", "hook": "In 1998 Long Term Capital collapsed fast."},
+            {"story_format": "Contrarian Math Breakdown", "hook": "Most people save wrong."},
+        ]
+        arch = se.pick_fresh_archetype(history)
+        self.assertNotIn(arch["name"], {"Micro-History Mystery", "Contrarian Math Breakdown"})
+        bad_script = {"scenes": [{"narration_segment": "In today's fast-paced world, let's dive in!"}]}
+        res = se.check_script_originality(bad_script, history)
+        self.assertFalse(res["passed"])
+        self.assertIn("let's dive in", res["banned_cliches_found"])
+
+    def test_04_api_retry_and_auth_error_handling(self):
+        mock_401 = MagicMock(status_code=401, headers={})
+        mock_503 = MagicMock(status_code=503, headers={})
+        mock_200 = MagicMock(status_code=200, headers={})
+        with patch("reliability_guard.requests.request", side_effect=[mock_401]):
+            r = rg.request_with_retry("GET", "https://example.com/api", max_retries=2, base_delay=0.01)
+            self.assertEqual(r.status_code, 401)
+        with patch("reliability_guard.requests.request", side_effect=[mock_503, mock_200]):
+            r = rg.request_with_retry("GET", "https://example.com/api", max_retries=2, base_delay=0.01)
+            self.assertEqual(r.status_code, 200)
+
+    def test_05_history_atomic_write_and_bak_recovery(self):
+        with tempfile.TemporaryDirectory() as td:
+            hp = Path(td) / "history.json"
+            rg.atomic_write_json(hp, [{"id": "short-0001", "title": "First"}], keep_backup=True)
+            rg.atomic_write_json(hp, [{"id": "short-0001", "title": "First"}, {"id": "short-0002", "title": "Second"}], keep_backup=True)
+            # Corrupt primary history.json
+            hp.write_text("{corrupted_json!!!", encoding="utf-8")
+            recovered = rg.safe_load_json(hp, [])
+            self.assertEqual(len(recovered), 1)
+            self.assertEqual(recovered[0]["id"], "short-0001")
+
+    def test_06_duplicate_upload_prevention(self):
+        with tempfile.TemporaryDirectory() as td:
+            hp = Path(td) / "history.json"
+            rg.atomic_write_json(hp, [{"id": "short-0001", "title": "Rule of 72 Explained", "youtube_video_id": "abc123XYZ"}])
+            dup = rg.is_already_uploaded(hp, "rule of 72   explained")
+            self.assertIsNotNone(dup)
+            self.assertEqual(dup["youtube_video_id"], "abc123XYZ")
+            self.assertIsNone(rg.is_already_uploaded(hp, "Brand New Topic"))
+
+    def test_07_video_qa_missing_render_and_missing_thumbnail(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            rep = qi.inspect_video_package(
+                output_mp4=td / "missing.mp4",
+                thumb_path=td / "missing_thumb.jpg",
+                ass_path=td / "missing.ass",
+                srt_path=None,
+                expected_width=1080,
+                expected_height=1920,
+                is_long_form=False,
+                credits=[],
+                output_dir=td,
+            )
+            self.assertFalse(rep["approved"])
+            self.assertGreaterEqual(len(rep["critical_failures"]), 3)
+            self.assertTrue((td / "quality_report.json").exists())
+
+    def test_08_real_ffmpeg_render_qa_and_silent_audio_detection(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            mp4 = td / "silent_short.mp4"
+            thumb = td / "thumb.jpg"
+            ass = td / "captions.ass"
+            ass.write_text(
+                "[V4+ Styles]\nStyle: Shorts,DejaVu Sans,60,&H00FFFFFF,&H009DFF00,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,140,600,1\n"
+                "[Events]\nDialogue: 0,0:00:00.10,0:00:02.00,Shorts,,0,0,0,,TEST\n",
+                encoding="utf-8",
+            )
+            from PIL import Image
+            Image.new("RGB", (1280, 720), (10, 20, 40)).save(thumb, "JPEG", quality=95)
+            # Generate 3s silent black video to confirm QA catches BOTH silent audio AND black screen!
+            subprocess.check_call(
+                [
+                    "ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:d=3",
+                    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "3",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(mp4),
+                ],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            rep = qi.inspect_video_package(
+                output_mp4=mp4, thumb_path=thumb, ass_path=ass, srt_path=None,
+                expected_width=1080, expected_height=1920, is_long_form=False,
+                credits=["Pixabay 1", "Pixabay 2"], output_dir=td,
+            )
+            self.assertFalse(rep["approved"])
+            joined = " ".join(rep["critical_failures"])
+            self.assertIn("silent", joined.lower())
+            self.assertIn("black-screen", joined.lower())
+
+    def test_09_small_sample_analytics_guardrail(self):
+        with tempfile.TemporaryDirectory() as td:
+            ap = Path(td) / "analytics_history.json"
+            rg.atomic_write_json(ap, {"records": [{"pillar": "Finance", "views": 100}] * 3})
+            rec = ci.analyze_performance_and_recommend(ap)
+            self.assertFalse(rec["confident"])
+            self.assertEqual(rec["prompt_guidance"], "")
+
+    def test_10_publication_gate_blocks_upload_dry_run(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            gate = td / "publication_gate.json"
+            rg.atomic_write_json(gate, {"final_approval": False})
+            with patch.object(uy, "OUTPUT_DIR", td), \
+                 patch.object(uy, "AUTO_UPLOAD", True), \
+                 patch.object(uy, "CUSTOM_INPUT", ""), \
+                 patch.object(uy, "CLIENT_ID", "x"), \
+                 patch.object(uy, "CLIENT_SECRET", "y"), \
+                 patch.object(uy, "REFRESH_TOKEN", "z"):
+                rc = uy.main()
+                self.assertEqual(rc, 0)  # Safely skipped upload without calling YouTube API
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
