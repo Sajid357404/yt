@@ -426,5 +426,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0022",
+    "video_format": "short",
+    "key": "book:Thinking, Fast and Slow:The sunk cost fallacy \u2014 why smart investors cut losing projects instead of throwing good money after bad",
+    "topic": "Thinking, Fast and Slow: The sunk cost fallacy \u2014 why smart",
+    "title": "Thinking, Fast and Slow: The sunk cost fallacy \u2014 why smart",
+    "category": "FINANCE BOOKS",
+    "story_format": "Hidden Mechanism",
+    "source": "Thinking, Fast and Slow by Daniel Kahneman",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 39.48,
+    "script": "Everyone talks about Thinking, Fast and Slow: The sunk cost fallacy \u2014 why smart, yet almost nobody notices the quiet incentive powering it. Behind this topic is a timeless financial principle affecting everyday earners and investors. Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety. In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control. You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification. Understand incentives instead of reacting to hype. Steady financial habits win over decades.",
+    "generated_at_utc": "2026-11-30 13:51 UTC",
+    "analytics": {
+      "video_id": "nxTpBMiPEBA",
+      "published_at_utc": "2026-11-30T15:51:46Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
