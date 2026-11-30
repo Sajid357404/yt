@@ -1755,6 +1755,86 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
     return clips, credits
 
 
+def fetch_stock_photos_pool(queries: List[str], work_dir: Path, max_photos: int = 6) -> Tuple[List[Path], List[str]]:
+    """
+    Expands visual variety beyond Pixabay Videos using:
+      1. Pixabay Images API (same PIXABAY_API_KEY, millions of high-res photos)
+      2. Wikimedia Commons API (keyless, free public-domain/CC historical & finance photos)
+    """
+    photos, credits = [], []
+    seen_urls = set()
+
+    # 1. Pixabay Photos API
+    if PIXABAY_API_KEY:
+        for q in queries:
+            if len(photos) >= max_photos:
+                break
+            try:
+                r = requests.get(
+                    "https://pixabay.com/api/",
+                    params={"key": PIXABAY_API_KEY, "q": q, "image_type": "photo", "per_page": 10, "safesearch": "true"},
+                    timeout=15,
+                )
+                if r.status_code != 200:
+                    continue
+                for h in r.json().get("hits", [])[:4]:
+                    if not _is_valid_pixabay_hit(h):
+                        continue
+                    img_url = h.get("largeImageURL") or h.get("webformatURL")
+                    if not img_url or img_url in seen_urls:
+                        continue
+                    ext_p = work_dir / f"photo_{len(photos):02d}.jpg"
+                    ir = requests.get(img_url, timeout=20)
+                    if ir.status_code == 200 and len(ir.content) > 15_000:
+                        ext_p.write_bytes(ir.content)
+                        seen_urls.add(img_url)
+                        photos.append(ext_p)
+                        credits.append(f"- Photo by {h.get('user', 'Pixabay Creator')} on Pixabay ({h.get('pageURL', 'https://pixabay.com')})")
+                        if len(photos) >= max_photos:
+                            break
+            except Exception:
+                continue
+
+    # 2. Wikimedia Commons Keyless Fallback (great for real-world landmarks & economic history)
+    if len(photos) < max_photos:
+        for q in queries[:3]:
+            if len(photos) >= max_photos:
+                break
+            try:
+                wr = requests.get(
+                    "https://commons.wikimedia.org/w/api.php",
+                    params={
+                        "action": "query", "generator": "search", "gsrsearch": f"{q} filetype:bitmap",
+                        "gsrnamespace": 6, "gsrlimit": 5, "prop": "imageinfo",
+                        "iiprop": "url|mime|extmetadata", "iiurlwidth": 1280, "format": "json",
+                    },
+                    headers={"User-Agent": "FBEBriefBot/3.0 (educational finance channel)"},
+                    timeout=15,
+                )
+                if wr.status_code != 200:
+                    continue
+                pages = (wr.json().get("query") or {}).get("pages", {}).values()
+                for pg in pages:
+                    info = (pg.get("imageinfo") or [{}])[0]
+                    u = info.get("thumburl") or info.get("url")
+                    mime = str(info.get("mime", ""))
+                    if not u or u in seen_urls or "jpeg" not in mime.lower():
+                        continue
+                    ext_p = work_dir / f"photo_{len(photos):02d}.jpg"
+                    ir = requests.get(u, headers={"User-Agent": "FBEBriefBot/3.0"}, timeout=20)
+                    if ir.status_code == 200 and len(ir.content) > 15_000:
+                        ext_p.write_bytes(ir.content)
+                        seen_urls.add(u)
+                        photos.append(ext_p)
+                        credits.append(f"- Wikimedia Commons: {pg.get('title', 'File')} ({info.get('descriptionurl', 'https://commons.wikimedia.org')})")
+                        if len(photos) >= max_photos:
+                            break
+            except Exception:
+                continue
+
+    return photos, credits
+
+
 def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Path, channel_name: str = "") -> Tuple[List[Path], List[str], List[float]]:
     """
     Retention Engine 3.0:
@@ -1925,6 +2005,41 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 )
             norm_clips.append(norm)
         return norm_clips, credits, scene_durations
+
+    # Try Pixabay Photos + Wikimedia Commons with Ken Burns zoompan before pure cards
+    photo_queries = [s.get("visual_query") or "stock market graph" for s in scenes[:4]]
+    photo_pool, photo_credits = fetch_stock_photos_pool(photo_queries, work_dir, max_photos=len(scenes))
+    if photo_pool:
+        print(f"[4/6] Rendering {len(scenes)} 9:16 scenes mixing Pixabay/Wikimedia photos + editorial cards...")
+        clips = []
+        for idx, (scene, dur) in enumerate(zip(scenes, scene_durations)):
+            clip_len = dur + (XFADE_DURATION if idx < len(scenes) - 1 else 0.0)
+            clip_mp4 = work_dir / f"norm_{idx:02d}.mp4"
+            headline = scene.get("headline") or " ".join(scene["narration_segment"].split()[:5])
+            use_card = (idx == len(scenes) - 1) or (idx % 3 == 1)
+            if use_card:
+                card_png = work_dir / f"card_{idx:02d}.png"
+                create_short_editorial_png(idx, len(scenes), pillar, headline, scene.get("layout", ""), card_png, channel_name)
+                src_img = card_png
+            else:
+                src_img = photo_pool[idx % len(photo_pool)]
+            frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 30)
+            vf = (
+                f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
+                f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,"
+                f"zoompan=z='min(zoom+0.0006,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                f"d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},setsar=1"
+            )
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-i", str(src_img), "-vf", vf,
+                    "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                    "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+            )
+            clips.append(clip_mp4)
+        return clips, photo_credits, scene_durations
 
     print(f"[4/6] Rendering {len(scenes)} 9:16 vertical editorial scenes...")
     clips = []
