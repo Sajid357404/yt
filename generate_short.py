@@ -1047,6 +1047,155 @@ Return ONLY valid JSON with keys: pillar, story_format, topic, title, descriptio
     return _fallback_short_script(research, story_format)
 
 
+
+
+# ---------------------------------------------------------------------------
+# 2nd Conscious Mind: Independent Pre-Render Script Critic + Post-Render Vision QA
+# ---------------------------------------------------------------------------
+def _call_critic_ai_json(system_msg: str, user_msg: str, max_tokens: int = 2400) -> Optional[dict]:
+    """Uses GitHub Models (GPT-4o-mini) as an independent 2nd AI brain; falls back to Gemini Flash-Lite."""
+    if GITHUB_TOKEN:
+        for url, model_id in (
+            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
+            ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+        ):
+            try:
+                print(f"[2.5/6] 2nd Conscious Mind auditing via {model_id}...")
+                resp = requests.post(
+                    url,
+                    headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Content-Type": "application/json"},
+                    json={
+                        "model": model_id,
+                        "messages": [
+                            {"role": "system", "content": system_msg},
+                            {"role": "user", "content": user_msg},
+                        ],
+                        "response_format": {"type": "json_object"},
+                        "temperature": 0.25,
+                        "max_tokens": max_tokens,
+                    },
+                    timeout=60,
+                )
+                if resp.status_code == 200 and resp.text.strip():
+                    return _extract_json_object(resp.json()["choices"][0]["message"]["content"])
+            except Exception as exc:
+                print(f"      Critic {model_id} failed ({exc}); trying fallback...")
+    return _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens)
+
+
+def second_mind_script_audit(script: dict, research: dict) -> dict:
+    """Cross-checks title, facts, tone, and Pixabay visual queries before voice/video rendering."""
+    scenes_brief = [
+        {"idx": i, "headline": s.get("headline", ""), "visual_query": s.get("visual_query", ""), "narration_preview": s.get("narration_segment", "")[:180]}
+        for i, s in enumerate(script.get("scenes", []))
+    ]
+    sys_msg = (
+        "You are a strict Executive Producer & Fact-Checker (2nd Conscious Mind) for a Finance, Business & Economics channel. "
+        "Catch off-topic stock-video queries (never allow vague words like 'virus', 'crisis', 'crash', 'danger' that return medical/weird clips), "
+        "AI clichés, or clickbait/overlong titles. Return ONLY valid JSON."
+    )
+    user_msg = f"""
+Audit this script before rendering:
+TITLE: {script.get("title", "")}
+SOURCE: {research.get("source_label", "")}
+SCENES: {json.dumps(scenes_brief, ensure_ascii=False)}
+
+Check:
+1. Is the title punchy, honest, and under 68 chars? If not, provide `fixed_title`.
+2. For each scene, is `visual_query` concrete and strictly safe for Finance/Business/Economics stock video (e.g., 'stock market chart', 'corporate office meeting', 'dollar bills cash', 'city skyline', 'bankruptcy legal papers')? Replace any ambiguous or off-topic query in `fixed_queries` (map of string index -> 2-3 safe keywords).
+3. List any minor issues in `notes`.
+
+Return ONLY valid JSON:
+{{"approved": true, "fixed_title": "", "fixed_queries": {{"0": "stock market chart"}}, "notes": ["..."]}}
+""".strip()
+
+    audit = _call_critic_ai_json(sys_msg, user_msg, max_tokens=900)
+    if not isinstance(audit, dict):
+        return script
+
+    fixed_title = str(audit.get("fixed_title") or "").strip()
+    if fixed_title and 12 <= len(fixed_title) <= 72:
+        print(f"      [2nd Mind] Polished title -> {fixed_title}")
+        script["title"] = fixed_title
+
+    fixed_q = audit.get("fixed_queries")
+    if isinstance(fixed_q, dict):
+        for k, v in fixed_q.items():
+            try:
+                idx = int(k)
+                if 0 <= idx < len(script["scenes"]) and isinstance(v, str) and v.strip():
+                    script["scenes"][idx]["visual_query"] = v.strip()
+            except Exception:
+                pass
+    if audit.get("notes"):
+        print(f"      [2nd Mind] Script audit notes: {'; '.join(str(x) for x in audit['notes'][:3])}")
+    return script
+
+
+def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, duration: float) -> bool:
+    """Extracts 3 frames from the finished MP4 and verifies them with Gemini Vision before YouTube scheduling."""
+    qa_block_file = OUTPUT_DIR / ".qa_blocked"
+    if qa_block_file.exists():
+        qa_block_file.unlink()
+    if not GEMINI_API_KEY or not output_mp4.exists() or duration <= 2.0:
+        return True
+
+    import base64 as _b64
+    parts = [{"text": (
+        f"You are the final Visual QA Director for FBE Brief (Finance, Business & Economics YouTube channel). "
+        f"Video title: '{script.get('title', '')}'. Inspect these 3 frames from the finished MP4. "
+        'Reply ONLY valid JSON: {"pass": true, "reason": "ok"}. '
+        f"Set pass=false ONLY for severe defects: bizarre off-topic imagery (like viruses, medical cells, cartoons, animals), "
+        f"solid black/corrupted frames, or completely unreadable garbled text."
+    )}]
+
+    for idx, frac in enumerate((0.18, 0.50, 0.82)):
+        frame_jpg = work_dir / f"qa_frame_{idx}.jpg"
+        ts = max(0.5, min(duration - 0.5, duration * frac))
+        try:
+            subprocess.run(
+                ["ffmpeg", "-y", "-ss", f"{ts:.2f}", "-i", str(output_mp4), "-vframes", "1", "-q:v", "4", str(frame_jpg)],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+            )
+            if frame_jpg.exists() and frame_jpg.stat().st_size > 2000:
+                parts.append({"inline_data": {"mime_type": "image/jpeg", "data": _b64.b64encode(frame_jpg.read_bytes()).decode("ascii")}})
+        except Exception:
+            continue
+
+    if len(parts) < 2:
+        return True
+
+    try:
+        print("[6/6] 2nd Conscious Mind inspecting 3 rendered frames via Gemini Vision...")
+        resp = requests.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            params={"key": GEMINI_API_KEY},
+            headers={"Content-Type": "application/json"},
+            json={
+                "contents": [{"parts": parts}],
+                "generationConfig": {"temperature": 0.1, "maxOutputTokens": 250, "responseMimeType": "application/json"},
+            },
+            timeout=45,
+        )
+        if resp.status_code != 200:
+            return True
+        txt = "".join(p.get("text", "") for p in resp.json()["candidates"][0]["content"]["parts"])
+        verdict = _extract_json_object(txt)
+        if isinstance(verdict, dict) and verdict.get("pass") is False:
+            reason = str(verdict.get("reason", "Visual QA failed"))
+            print(f"      [2nd Mind BLOCKED] {reason}")
+            qa_block_file.write_text(reason, encoding="utf-8")
+            gh_sum = os.getenv("GITHUB_STEP_SUMMARY")
+            if gh_sum:
+                with open(gh_sum, "a", encoding="utf-8") as f:
+                    f.write(f"\n> ⚠️ **2nd Mind Visual QA Blocked Upload:** {reason}\n")
+            return False
+        print("      [2nd Mind] Visual frame inspection PASSED.")
+    except Exception as exc:
+        print(f"      [2nd Mind] Vision check skipped ({exc}); proceeding.")
+    return True
+
+
 # ---------------------------------------------------------------------------
 # Step 3: Narration, SRT Subtitles, Chapter Timestamps & ASS Captions
 # ---------------------------------------------------------------------------
@@ -1083,7 +1232,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Shorts,DejaVu Sans,62,&H00FFFFFF,&H009DFF00,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,340,1
+Style: Shorts,DejaVu Sans,60,&H00FFFFFF,&H009DFF00,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,140,600,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -1512,12 +1661,25 @@ def create_short_editorial_png(
     Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB").save(out_png, "PNG")
 
 
+_BANNED_PIXABAY_TAGS = {
+    "virus", "coronavirus", "covid", "covid-19", "bacteria", "microbe", "germ",
+    "blood", "surgery", "hospital", "vaccine", "syringe", "skeleton", "skull",
+    "zombie", "anime", "cartoon", "confetti", "wedding", "baby", "puppy", "kitten",
+}
+
+
+def _is_valid_pixabay_hit(hit: dict) -> bool:
+    tags_str = str(hit.get("tags", "")).lower()
+    tag_words = {t.strip() for t in re.split(r"[,\s]+", tags_str) if t.strip()}
+    return not bool(tag_words & _BANNED_PIXABAY_TAGS)
+
+
 def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[List[Path], List[str]]]:
     if not PIXABAY_API_KEY:
         return None
     print(f"[4/6] Fetching {len(scenes)} HD {'landscape' if IS_LONG_FORM else 'vertical'} clips from Pixabay...")
     used_ids, clips, credits = set(), [], []
-    fallbacks = ["finance", "money", "business office", "stock market", "city skyline", "calculator"]
+    fallbacks = ["stock market chart", "business office", "dollar bills", "city skyline", "financial data", "bank building"]
 
     for idx, scene in enumerate(scenes):
         queries = [scene.get("visual_query") or "finance", fallbacks[idx % len(fallbacks)]]
@@ -1531,7 +1693,8 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
                 )
                 if resp.status_code != 200:
                     continue
-                hits = list(resp.json().get("hits", []))
+                raw_hits = [h for h in resp.json().get("hits", []) if _is_valid_pixabay_hit(h)]
+                hits = raw_hits[:5]
                 random.shuffle(hits)
                 for h in hits:
                     if h.get("id") in used_ids:
@@ -1610,7 +1773,8 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                     )
                     if resp.status_code != 200:
                         continue
-                    hits = list(resp.json().get("hits", []))
+                    raw_hits = [h for h in resp.json().get("hits", []) if _is_valid_pixabay_hit(h)]
+                    hits = raw_hits[:5]
                     random.shuffle(hits)
                     for h in hits[:3]:
                         if h.get("id") in used_ids:
@@ -2130,6 +2294,7 @@ def main() -> int:
     history = load_history()
     research = research_fresh_material(history)
     script = generate_script(research)
+    script = second_mind_script_audit(script, research)
     full_narration = " ".join(s["narration_segment"].strip() for s in script["scenes"])
 
     with tempfile.TemporaryDirectory(prefix="finance_engine25_") as tmp:
@@ -2142,6 +2307,7 @@ def main() -> int:
         upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
         save_history_entry(history, research, script, duration, full_narration)
         run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
+        second_mind_visual_audit(output_mp4, script, work_dir, duration)
 
     print(f"\nSUCCESS! Generated {VIDEO_FORMAT}: {script['title']}")
     return 0
