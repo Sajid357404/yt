@@ -78,8 +78,18 @@ def check_script_originality(script: dict, history: List[dict]) -> Dict[str, obj
             repeated_hook = True
             break
 
+    # Check if any full sentence (>= 45 chars) repeats verbatim from recent 10 videos
+    new_sents = {s.strip().lower() for s in re.split(r"(?<=[.!?])\s+", full_text) if len(s.strip()) >= 45}
+    repeated_sents = []
+    for prev in history[-10:]:
+        prev_txt = str(prev.get("script", "")).lower()
+        for ns in new_sents:
+            if ns in prev_txt and ns not in repeated_sents:
+                repeated_sents.append(ns)
+
     return {
-        "passed": len(hits) == 0 and not repeated_hook,
+        "passed": len(hits) == 0 and not repeated_hook and len(repeated_sents) < 2,
         "banned_cliches_found": hits,
         "repeated_recent_hook": repeated_hook,
+        "repeated_sentences_count": len(repeated_sents),
     }
