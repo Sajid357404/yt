@@ -472,5 +472,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0024",
+    "video_format": "short",
+    "key": "news:india\u2019s economy expands 7.9%, making room for a central bank rate hike",
+    "topic": "India\u2019s economy expands 7.9%, making room for a central",
+    "title": "India\u2019s economy expands 7.9%, making room for a central",
+    "category": "FINANCE NEWS",
+    "story_format": "Case Study Breakdown",
+    "source": "CNBC Economy \u2014 India\u2019s economy expands 7.9%, making room for a central bank rate hike",
+    "source_url": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+    "published_date": "Mon, 30 Nov 2026 11:06:32 GMT",
+    "duration_sec": 41.74,
+    "script": "Here is the hidden financial story behind India\u2019s economy expands 7.9%, making room for a central \u2014 explained in under sixty seconds. A strong economic growth print would give India's central bank more room to tighten the monetary policy to curb rising inflation. Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety. In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control. You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification. Understand incentives instead of reacting to hype. Steady financial habits win over decades.",
+    "generated_at_utc": "2026-11-30 17:03 UTC",
+    "analytics": {
+      "video_id": "zfbB98jGZtk",
+      "published_at_utc": "2026-11-30T19:03:17Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
