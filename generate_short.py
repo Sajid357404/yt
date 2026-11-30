@@ -936,25 +936,41 @@ def _fallback_long_script(research: dict) -> dict:
 
 
 def _fallback_short_script(research: dict, story_format: str) -> dict:
+    """Research-driven Short fallback: extracts unique factual sentences from raw_notes so no two videos repeat lines."""
+    print("      [WARN] Primary AI scriptwriter unavailable; building unique research-grounded Short...")
     clean_title = _trim_words(research["raw_title"].split(" - ")[0].strip(), 60)
-    summary_match = re.search(r"Summary:\s*(.+)", research["raw_notes"])
-    summary_line = summary_match.group(1).strip() if summary_match else ""
-    if _is_boilerplate(summary_line):
-        summary_line = ""
+    raw_body = re.sub(
+        r"^(Topic|Category|Source URL|Reference Summary|Headline|Publication Date|Fact/Opinion Guidance|Summary|Article Excerpt):.*$",
+        "",
+        research.get("raw_notes", ""),
+        flags=re.M,
+    ).strip()
+    fact_sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", raw_body) if len(s.strip()) > 35 and not _is_boilerplate(s)]
+
+    s1 = fact_sents[0] if len(fact_sents) > 0 else f"{clean_title} reveals how incentives quietly shape real financial outcomes."
+    s2 = fact_sents[1] if len(fact_sents) > 1 else f"Looking closely at {clean_title} shows why cash flow matters more than surface headlines."
+    s3 = fact_sents[2] if len(fact_sents) > 2 else f"When conditions tighten around {clean_title}, hidden balance-sheet risks show up fast."
+    s4 = fact_sents[3] if len(fact_sents) > 3 else f"That pattern in {clean_title} is why disciplined risk management beats short-term hype."
+
+    hook_line = random.choice([
+        f"Here is the real story behind {clean_title}.",
+        f"What actually happened with {clean_title}? Let us look at the facts.",
+        f"Most headlines miss the real mechanism inside {clean_title}.",
+        f"There is a sharp financial lesson inside {clean_title}.",
+    ])
+    payoff_line = random.choice([
+        f"Keep that lesson from {clean_title} in mind next time you evaluate risk.",
+        f"That is why studying {clean_title} pays off over the long run.",
+        f"Follow the incentives behind {clean_title}, not the noise.",
+    ])
 
     scenes = [
-        {"act": "HOOK", "headline": _trim_words(clean_title, 32), "narration_segment": random.choice([
-            f"Have you ever wondered what actually drives {clean_title}? The real math might surprise you.",
-            f"Here is the hidden financial story behind {clean_title} — explained in under sixty seconds.",
-            f"Everyone talks about {clean_title}, yet almost nobody notices the quiet incentive powering it.",
-            f"Let us break down {clean_title} in plain English — no hype, just how the money really moves.",
-            f"There is one simple money rule hiding inside {clean_title}, and once you see it, you cannot unsee it.",
-        ]), "visual_query": random.choice(["stock chart", "city skyline", "finance office", "money coins", "global trade"]), "layout": "hook_hero"},
-        {"act": "CONTEXT", "headline": "What Is Happening", "narration_segment": summary_line or "Behind this topic is a timeless financial principle affecting everyday earners and investors.", "visual_query": "stock market", "layout": "context_card"},
-        {"act": "STORY", "headline": "Follow The Cash Flow", "narration_segment": "Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety.", "visual_query": "money cash", "layout": "bar_chart"},
-        {"act": "STORY", "headline": "Hype vs. Fundamentals", "narration_segment": "In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control.", "visual_query": "calculator finance", "layout": "comparison_split"},
-        {"act": "STORY", "headline": "What You Control", "narration_segment": "You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification.", "visual_query": "savings jar", "layout": "quote_spotlight"},
-        {"act": "PAYOFF", "headline": "The Practical Takeaway", "narration_segment": "Understand incentives instead of reacting to hype. Steady financial habits win over decades.", "visual_query": "laptop workspace", "layout": "payoff_takeaway"},
+        {"act": "HOOK", "headline": _trim_words(clean_title, 28), "narration_segment": hook_line, "visual_query": "stock market graph", "layout": "hook_hero"},
+        {"act": "CONTEXT", "headline": _trim_words(s1, 26), "narration_segment": _trim_words(s1, 180), "visual_query": "city skyline night", "layout": "context_card"},
+        {"act": "STORY", "headline": "Core Mechanism", "narration_segment": _trim_words(s2, 180), "visual_query": "dollar bills cash", "layout": "bar_chart"},
+        {"act": "STORY", "headline": "Key Turning Point", "narration_segment": _trim_words(s3, 180), "visual_query": "wall street", "layout": "comparison_split"},
+        {"act": "STORY", "headline": "Why It Matters", "narration_segment": _trim_words(s4, 180), "visual_query": "digital data network", "layout": "quote_spotlight"},
+        {"act": "PAYOFF", "headline": _trim_words(clean_title, 26), "narration_segment": payoff_line, "visual_query": "gold bars", "layout": "payoff_takeaway"},
     ]
     return {
         "pillar": research["pillar"],
@@ -965,7 +981,7 @@ def _fallback_short_script(research: dict, story_format: str) -> dict:
         "tags": ["personal finance", "money tips", "financial literacy", "business explained", "finance shorts"],
         "hashtags": ["#PersonalFinance", "#MoneyExplained", "#FinancialLiteracy", "#Shorts"],
         "youtube_category": "Education",
-        "pinned_comment": f"What is your biggest takeaway from '{clean_title}'?",
+        "pinned_comment": f"What stands out most to you about {clean_title}?",
         "thumbnail": {"text": clean_title[:22].upper(), "visual_concept": "Dark editorial finance graphic", "main_subject": "Bold 3-word hook", "composition": "Centered upper-third mobile layout"},
         "scenes": scenes,
     }
@@ -1048,7 +1064,7 @@ Return ONLY valid JSON:
   ]
 }}
 """.strip()
-        data = _call_github_models_json(sys_msg, user_msg, max_tokens=3800)
+        data = _call_github_models_json(sys_msg, user_msg, max_tokens=6000)
         if data and data.get("scenes") and len(data["scenes"]) >= 4:
             wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
             print(f"      Generated Long-Form script: {len(data['scenes'])} chapters | {wc} words | Title: {data['title']}")
@@ -1072,7 +1088,7 @@ Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes.
 No fabricated stats, no financial advice. Keep each scene's `headline` to 3-5 punchy words.
 Return ONLY valid JSON with keys: pillar, story_format, topic, title, description, tags, hashtags (3-5 incl #Shorts), youtube_category, pinned_comment, thumbnail {{text, visual_concept, main_subject, composition}}, scenes [{{act, headline, narration_segment, visual_query, layout}}].
 """.strip()
-    data = _call_github_models_json(sys_msg, user_msg, max_tokens=1600)
+    data = _call_github_models_json(sys_msg, user_msg, max_tokens=2600)
     if data and data.get("scenes") and len(data["scenes"]) >= 4:
         data.setdefault("story_format", story_format)
         return data
