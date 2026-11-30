@@ -165,6 +165,12 @@ def main() -> int:
         print("[YT] Study Book video detected — skipping public YouTube channel upload.")
         return 0
 
+    qa_block_file = OUTPUT_DIR / ".qa_blocked"
+    if qa_block_file.exists():
+        reason = qa_block_file.read_text(encoding="utf-8").strip()
+        print(f"[YT] 2nd Mind Visual QA blocked upload ({reason}) — skipping YouTube scheduling.")
+        return 0
+
     if not (CLIENT_ID and CLIENT_SECRET and REFRESH_TOKEN):
         print("[YT] YouTube OAuth secrets not configured yet (YOUTUBE_CLIENT_ID / SECRET / REFRESH_TOKEN). Skipping upload.")
         return 0
