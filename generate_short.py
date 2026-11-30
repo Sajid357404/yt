@@ -280,7 +280,7 @@ def save_history_entry(
         },
     }
     history.append(entry)
-    trimmed = history[-5000:]
+    trimmed = history[-11000:]
     HISTORY_FILE.write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
     (OUTPUT_DIR / "history.json").write_text(json.dumps(trimmed, indent=2), encoding="utf-8")
     return entry
