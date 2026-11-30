@@ -1711,7 +1711,7 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
         return None
     print(f"[4/6] Fetching {len(scenes)} HD {'landscape' if IS_LONG_FORM else 'vertical'} clips from Pixabay...")
     used_ids, clips, credits = set(), [], []
-    fallbacks = ["stock market chart", "business office", "dollar bills", "city skyline", "financial data", "bank building"]
+    fallbacks = ["stock market graph", "city skyline night", "gold bars", "dollar bills cash", "digital data network", "wall street"]
 
     for idx, scene in enumerate(scenes):
         queries = [scene.get("visual_query") or "finance", fallbacks[idx % len(fallbacks)]]
@@ -1892,22 +1892,37 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
             norm = work_dir / f"norm_{idx:02d}.mp4"
             hl_raw = (scene.get("headline") or "").replace("'", "").replace(":", "")
             hl = _trim_words(hl_raw, 28)
-            vf = (
-                f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
-                f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
-                f"eq=brightness=-0.10:contrast=1.08,"
-                f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.45:t=fill,"
-                f"drawtext=text='{hl}':fontcolor=white:fontsize=46:x=(w-text_w)/2:y=120"
-            )
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
-                    "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
-                    "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-                    "-video_track_timescale", "90000", str(norm),
-                ],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-            )
+            use_editorial_card = (idx == len(scenes) - 1) or (idx % 3 == 1)
+            if use_editorial_card:
+                card_png = work_dir / f"card_{idx:02d}.png"
+                create_short_editorial_png(idx, len(scenes), pillar, scene.get("headline") or hl, scene.get("layout", ""), card_png, channel_name)
+                frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 30)
+                vf_card = f"zoompan=z='min(zoom+0.0005,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},setsar=1"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-i", str(card_png), "-vf", vf_card,
+                        "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-video_track_timescale", "90000", str(norm),
+                    ],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                )
+            else:
+                vf = (
+                    f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
+                    f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
+                    f"eq=brightness=-0.18:contrast=1.15:saturation=0.72,"
+                    f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.58:t=fill,"
+                    f"drawtext=text='{hl}':fontcolor=white:fontsize=46:x=(w-text_w)/2:y=120"
+                )
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
+                        "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
+                        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-video_track_timescale", "90000", str(norm),
+                    ],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                )
             norm_clips.append(norm)
         return norm_clips, credits, scene_durations
 
