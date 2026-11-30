@@ -1316,13 +1316,32 @@ def create_widescreen_chapter_slide(
     for idx, line in enumerate(wrapped):
         g.text((120, 350 + idx * 96), line, font=hf, fill=(248, 250, 252, 255))
 
-    # Right decorative bar-chart motif
-    bars = [160, 240, 210, 320, 410]
-    base_y = 820
-    for i, bh in enumerate(bars):
-        bx0 = 1240 + i * 112
-        g.rounded_rectangle([(bx0, base_y - bh), (bx0 + 74, base_y)], radius=14, fill=(*accent, min(255, 95 + i * 38)))
-    g.line([(1210, base_y + 4), (1800, base_y + 4)], fill=(255, 255, 255, 110), width=3)
+    # Alternate 3 distinct right-side documentary visuals per chapter
+    mode = scene_idx % 3
+    if mode == 0:
+        # Exponential growth / compounding curve
+        pts = [(1230 + i * 70, int(810 - (i ** 1.75) * 14)) for i in range(9)]
+        g.line([(1220, 820), (1800, 820)], fill=(255, 255, 255, 90), width=3)
+        g.line(pts, fill=(*accent, 235), width=10)
+        for px, py in pts[::2]:
+            g.ellipse([(px - 11, py - 11), (px + 11, py + 11)], fill=(255, 255, 255, 240), outline=(*accent, 255), width=4)
+    elif mode == 1:
+        # 5-bar comparative chart
+        bars = [160, 240, 210, 320, 410]
+        base_y = 820
+        for i, bh in enumerate(bars):
+            bx0 = 1240 + i * 112
+            g.rounded_rectangle([(bx0, base_y - bh), (bx0 + 74, base_y)], radius=14, fill=(*accent, min(255, 95 + i * 38)))
+        g.line([(1210, base_y + 4), (1800, base_y + 4)], fill=(255, 255, 255, 110), width=3)
+    else:
+        # Two-pillar contrast cards (Risk vs Buffer / Short-Term vs Long-Term)
+        g.rounded_rectangle([(1230, 350), (1500, 820)], radius=24, fill=(255, 255, 255, 16), outline=(255, 255, 255, 55), width=2)
+        g.rounded_rectangle([(1530, 350), (1800, 820)], radius=24, fill=(*accent, 34), outline=(*accent, 210), width=3)
+        lbl_f = _load_font(28, bold=True)
+        g.text((1275, 395), "NO SYSTEM", font=lbl_f, fill=(203, 213, 225, 210))
+        g.text((1575, 395), "WITH SYSTEM", font=lbl_f, fill=(*accent, 255))
+        g.rounded_rectangle([(1275, 620), (1455, 760)], radius=14, fill=(244, 63, 94, 150))
+        g.rounded_rectangle([(1575, 480), (1755, 760)], radius=14, fill=(*accent, 220))
 
     # Bottom progress bar
     bar_w = VIDEO_WIDTH - 240
@@ -1517,32 +1536,41 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
             norm = work_dir / f"beat_{idx:03d}.mp4"
             beat_durs.append(bt["dur"])
 
+            # No xfade overlap needed when >14 beats (uses per-clip fade + fast concat)
+            clip_len = bt["dur"]
+            fade_out_st = max(0.3, clip_len - 0.18)
             if bt["is_card"] or not pix_pool:
                 card_png = work_dir / f"card_{idx:03d}.png"
                 create_widescreen_chapter_slide(
                     bt["ch_idx"], len(scenes), pillar, bt["chapter_title"], bt["headline"], card_png, channel_name
                 )
+                frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 24)
+                vf_card = (
+                    f"zoompan=z='min(zoom+0.0004,1.05)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                    f"d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},setsar=1,"
+                    f"fade=t=in:st=0:d=0.18,fade=t=out:st={fade_out_st:.3f}:d=0.18"
+                )
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-loop", "1", "-framerate", str(VIDEO_FPS), "-i", str(card_png),
-                        "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-tune", "stillimage",
-                        "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(norm),
+                        "ffmpeg", "-y", "-i", str(card_png), "-vf", vf_card,
+                        "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                        "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(norm),
                     ],
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                 )
             else:
                 raw = pix_pool[idx % len(pix_pool)]
-                callout = bt["headline"].replace("'", "").replace(":", "")
-                ch_lbl = bt["chapter_title"].replace("'", "").replace(":", "")[:38]
-                # Dynamic documentary overlay: top-left badge + crisp lower-third key insight
+                callout = _trim_words(bt["headline"].replace("'", "").replace(":", ""), 38)
+                ch_lbl = _trim_words(bt["chapter_title"].replace("'", "").replace(":", ""), 34)
                 vf = (
                     f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
                     f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
                     f"eq=brightness=-0.10:contrast=1.08,"
-                    f"drawbox=x=60:y=50:w=560:h=52:color=black@0.55:t=fill,"
+                    f"drawbox=x=60:y=50:w=620:h=52:color=black@0.58:t=fill,"
                     f"drawtext=text='CH {bt['ch_idx']+1}  -  {ch_lbl}':fontcolor=0x34D399:fontsize=24:x=82:y=64,"
-                    f"drawbox=x=60:y=ih-140:w=iw-120:h=86:color=black@0.62:t=fill,"
-                    f"drawtext=text='{callout}':fontcolor=white:fontsize=34:x=95:y=h-114"
+                    f"drawbox=x=60:y=ih-136:w=iw-120:h=82:color=black@0.65:t=fill,"
+                    f"drawtext=text='{callout}':fontcolor=white:fontsize=30:x=95:y=h-108,"
+                    f"fade=t=in:st=0:d=0.18,fade=t=out:st={fade_out_st:.3f}:d=0.18"
                 )
                 subprocess.run(
                     [
@@ -1620,6 +1648,14 @@ def render_final_video(
 
     if len(normalized_clips) == 1:
         shutil.copy(normalized_clips[0], merged_video)
+    elif len(normalized_clips) > 14:
+        # High-beat Long-Form path: clips already have smooth fade-in/out; concat -c copy never OOMs!
+        c_list = work_dir / "long_concat.txt"
+        c_list.write_text("\n".join(f"file '{p.resolve()}'" for p in normalized_clips) + "\n", encoding="utf-8")
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(c_list), "-c", "copy", str(merged_video)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        )
     else:
         cmd_inputs = []
         for p in normalized_clips:
