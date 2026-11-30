@@ -380,5 +380,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0020",
+    "video_format": "short",
+    "key": "wiki:cost-of-living crisis",
+    "topic": "Cost-of-living crisis",
+    "title": "Cost-of-living crisis",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Economic crises) \u2014 Cost-of-living crisis",
+    "source_url": "https://en.wikipedia.org/wiki/Cost-of-living_crisis",
+    "published_date": null,
+    "duration_sec": 67.99,
+    "script": "Let us break down Cost-of-living crisis in plain English \u2014 no hype, just how the money really moves. A cost-of-living crisis is a situation or period of high inflation with increases in the nominal cost of living while real wages decrease. As a result, real income and living standards are squeezed to the point that people cannot afford the standard of living that they were previously accustomed to. The population becomes 'poorer' than it used to be in real terms. This is in contrast to a situation in which wages are rising with inflation and workers' standard of living remains unchanged. The Big Issue defines a cost of living crisis as \"a situation in which the cost of everyday essentials like groceries and bills are rising faster than average household incomes\". Whenever a big money story breaks, ignore the noise and look at cash flow and margin of safety. In boom periods, companies and households both stretch too far. When conditions tighten, liquid reserves keep you in control. You cannot control market headlines, but you can control your savings buffer, fixed bills, and diversification. Understand incentives instead of reacting to hype. Steady financial habits win over decades.",
+    "generated_at_utc": "2026-11-30 13:03 UTC",
+    "analytics": {
+      "video_id": "q4FARAuBPsw",
+      "published_at_utc": "2026-11-30T15:03:52Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
