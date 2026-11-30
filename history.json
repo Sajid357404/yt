@@ -334,5 +334,28 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0018",
+    "video_format": "long",
+    "key": "wiki:monetary economics",
+    "topic": "Monetary economics",
+    "title": "How Monetary economics Quietly Affects You",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Monetary economics) \u2014 Monetary economics",
+    "source_url": "https://en.wikipedia.org/wiki/Monetary_economics",
+    "published_date": null,
+    "duration_sec": 436.87,
+    "script": "Most people spend decades earning, spending, and investing money without ever studying the real-world financial stories that shape our modern economy. Today, we are taking a deep, plain-English look at Monetary economics. When you only see a two-line headline or a quick social media post, it is easy to miss the deeper mechanics underneath \u2014 the incentives, the balance-sheet pressures, and the human decisions that actually drive financial outcomes. Over the next eight to nine minutes, we are going to break down the full story step by step with zero jargon and zero hype. We will start with the documented background and historical context, examine the exact financial mechanism at work, unpack the warning signs that were easy to miss at the time, walk through a concrete everyday comparison, and finish with practical lessons you can apply to your own personal finances and business decisions. Let us ground ourselves in the actual documented facts first. Monetary economics is the branch of economics that studies the nature, role, and impact of money and monetary institutions. It provides a framework for analyzing money and its core functions\u2014as a medium of exchange, a store of value, and a unit of account\u2014and examines how money can achieve widespread acceptance, including through its role as a public good. Historically, monetary economics has both prefigured and remained closely integrated with the development of macroeconomics. The field investigates the functioning and regulation of different monetary systems, the design and role of financial institutions, and the international dimensions of monetary relations such as exchange rates and global liquidity. Pause and think about why those details matter. In finance and economics, surface narratives change every decade, new technologies arrive, and regulations evolve, yet the core mathematical constraints never disappear. Whether you are looking at a major financial institution, a fast-growing company, or an ordinary household budget, survival always comes down to matching inflows with obligations and respecting downside risk. Understanding the real background prevents us from falling for oversimplified myths and lets us see how ordinary incentives slowly compound into extraordinary consequences. Now let us look deeper at the mechanics behind Monetary economics. Central themes in monetary economics include the analysis of inflation, the role of money supply in economic activity, the design and effectiveness of monetary policy, and the relationship between money, output, and employment. Research in this area provides the theoretical foundations for central banking and informs debates on issues such as currency regimes, financial stability, and the interaction between monetary and fiscal policy. Modern analysis has attempted to provide microfoundations... Whenever you study an economic event, a business model, or a financial crisis, there are two questions professional analysts ask immediately: first, where is the cash actually coming from, and second, who absorbs the loss if assumptions go wrong? During calm, optimistic periods, leverage and rapid expansion look effortless. Borrowed money magnifies returns on the way up, and rising valuations hide operational weaknesses. However, the exact same leverage works violently in reverse the moment interest rates shift, credit tightens, or customer demand slows down. That asymmetry between upside comfort and downside fragility is the single most important pattern in all of financial history. To appreciate the wider picture, consider the broader context surrounding Monetary economics. Economists and institutional analysts often point back to episodes like this because the underlying mechanics repeat across different decades, industries, and credit cycles. Financial systems are deeply interconnected. A decision made inside one boardroom, bank, or policy committee rarely stays isolated; it ripples outward into lending standards, asset prices, empl",
+    "generated_at_utc": "2026-11-30 07:10 UTC",
+    "analytics": {
+      "video_id": "mE6En5CzGcQ",
+      "published_at_utc": "2026-11-30T09:11:08Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
