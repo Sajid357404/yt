@@ -78,6 +78,43 @@
     }
     #skullCanvas { touch-action: none; cursor: grab; }
     #skullCanvas:active { cursor: grabbing; }
+    .hud-panel {
+      position: relative;
+      background: linear-gradient(160deg, rgba(8, 15, 28, 0.92) 0%, rgba(4, 9, 18, 0.95) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      box-shadow: 0 0 28px -14px rgba(0, 240, 255, 0.28), inset 0 0 18px rgba(0, 240, 255, 0.03);
+      backdrop-filter: blur(14px);
+    }
+    .hud-panel::before, .hud-panel::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+    .hud-panel::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid #00f0ff;
+      border-left: 2px solid #00f0ff;
+    }
+    .hud-panel::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid #00ff9d;
+      border-right: 2px solid #00ff9d;
+    }
+    .hud-bar-wave span {
+      display: inline-block;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #00f0ff, #00ff9d);
+      animation: hudWave 1.2s ease-in-out infinite;
+    }
+    .hud-bar-wave span:nth-child(2) { animation-delay: 0.15s; }
+    .hud-bar-wave span:nth-child(3) { animation-delay: 0.3s; }
+    .hud-bar-wave span:nth-child(4) { animation-delay: 0.45s; }
+    .hud-bar-wave span:nth-child(5) { animation-delay: 0.6s; }
+    .hud-bar-wave span:nth-child(6) { animation-delay: 0.75s; }
+    @keyframes hudWave { 0%, 100% { height: 6px; opacity: 0.5; } 50% { height: 20px; opacity: 1; } }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -126,15 +163,21 @@
         </button>
       </nav>
 
-      <div class="p-4 border-t border-slate-800/80">
-        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
-          <div class="flex items-center justify-between mb-1.5">
+      <div class="p-3.5 border-t border-cyan-500/15 space-y-2.5">
+        <div class="rounded-xl bg-slate-950/80 border border-cyan-500/20 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-mono-tech uppercase tracking-widest text-cyan-400">CORE PULSE</span>
+            <div class="hud-bar-wave flex items-end gap-1 h-5">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mb-1">
             <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Connection</span>
             <span id="connBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Demo Mode
             </span>
           </div>
-          <div id="connRepoLabel" class="text-xs text-slate-400 truncate">Sajid357404/yt · main.yml</div>
+          <div id="connRepoLabel" class="text-[11px] font-mono-tech text-slate-400 truncate">Sajid357404/yt · main.yml</div>
         </div>
       </div>
     </aside>
@@ -144,22 +187,31 @@
 
     <!-- Main Area -->
     <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
-      <!-- Top Header -->
-      <header class="sticky top-0 z-20 bg-surface-950/85 backdrop-blur-md border-b border-slate-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- Top HUD Header -->
+      <header class="sticky top-0 z-20 bg-surface-950/90 backdrop-blur-md border-b border-cyan-500/20 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button id="openSidebarBtn" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" aria-label="Open menu">
+          <button id="openSidebarBtn" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-cyan-500/25 text-cyan-300 hover:text-white" aria-label="Open menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
           <div class="min-w-0">
-            <h1 id="pageTitle" class="text-base sm:text-lg font-bold text-white truncate">Dashboard</h1>
-            <p id="pageSubtitle" class="text-xs text-slate-400 truncate">Control panel for your automated GitHub Actions Shorts engine</p>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/30 text-[10px] font-mono-tech text-emerald-300 tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>SYSTEM OPTIMAL
+              </span>
+              <h1 id="pageTitle" class="text-sm sm:text-base font-bold text-white truncate font-display">Dashboard</h1>
+            </div>
+            <p id="pageSubtitle" class="text-[11px] text-slate-400 truncate">FBE Brief Autonomous Media &amp; YouTube Command</p>
           </div>
         </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <button id="refreshAllBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-200 transition">
+        <div class="hidden md:flex flex-col items-center px-4 py-1 rounded-lg bg-slate-950/80 border border-cyan-500/20">
+          <div id="hudDate" class="text-[9px] font-mono-tech uppercase tracking-widest text-slate-400">--</div>
+          <div id="hudClock" class="text-sm font-mono-tech font-bold text-cyan-300 tracking-wider">00:00:00</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="refreshAllBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/25 text-xs font-medium text-cyan-200 transition">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Sync</span>
           </button>
-          <button id="quickGenerateBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 transition">
+          <button id="quickGenerateBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold shadow-lg shadow-cyan-500/25 transition">
             <i data-lucide="play" class="w-3.5 h-3.5"></i><span>New Short</span>
           </button>
         </div>
@@ -854,112 +906,154 @@
     }
 
     let skullAnimId = null;
+    let skullHudMode = "skull"; // "skull" or "core"
     function initCyberSkull3D() {
       const canvas = document.getElementById("skullCanvas");
       if (!canvas || typeof THREE === "undefined") return;
       if (skullAnimId) { cancelAnimationFrame(skullAnimId); skullAnimId = null; }
 
-      const width = canvas.clientWidth || 320;
-      const height = canvas.clientHeight || 240;
+      const width = canvas.clientWidth || 360;
+      const height = canvas.clientHeight || 280;
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-      camera.position.set(0, 0.15, 5.1);
+      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+      camera.position.set(0, 0.1, 5.4);
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height, false);
 
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
       const skullGroup = new THREE.Group();
-      scene.add(skullGroup);
+      rootGroup.add(skullGroup);
 
-      // Materials: Obsidian armor + Neon Cyan wireframe + Glowing Eyes
-      const darkArmor = new THREE.MeshStandardMaterial({ color: 0x0b1220, metalness: 0.85, roughness: 0.25, flatShading: true });
-      const wireMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.34 });
+      // High-tech obsidian armor + neon cyan wireframe + glowing visor eyes
+      const darkArmor = new THREE.MeshStandardMaterial({ color: 0x07101f, metalness: 0.9, roughness: 0.2, flatShading: true });
+      const wireMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.42 });
       const eyeGlow = new THREE.MeshBasicMaterial({ color: 0x00ff9d });
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.45 });
+      const cyanGlow = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.85 });
 
-      // Cranium (faceted low-poly cyber skull)
-      const craniumGeo = new THREE.IcosahedronGeometry(1.15, 1);
+      // Sculpted Cranium
+      const craniumGeo = new THREE.IcosahedronGeometry(1.06, 2);
       const cranium = new THREE.Mesh(craniumGeo, darkArmor);
-      cranium.scale.set(0.95, 1.08, 1.12);
-      cranium.position.set(0, 0.35, 0);
+      cranium.scale.set(0.92, 1.05, 1.1);
+      cranium.position.set(0, 0.34, 0);
       skullGroup.add(cranium);
-
       const craniumWire = new THREE.Mesh(craniumGeo, wireMat);
-      craniumWire.scale.set(0.97, 1.10, 1.14);
+      craniumWire.scale.set(0.94, 1.07, 1.12);
       craniumWire.position.copy(cranium.position);
       skullGroup.add(craniumWire);
 
+      // Armored Brow Ridge
+      const browGeo = new THREE.BoxGeometry(1.42, 0.22, 0.56);
+      const brow = new THREE.Mesh(browGeo, darkArmor);
+      brow.position.set(0, 0.12, 0.62);
+      skullGroup.add(brow);
+      const browWire = new THREE.Mesh(browGeo, wireMat);
+      browWire.scale.set(1.02, 1.05, 1.05);
+      browWire.position.copy(brow.position);
+      skullGroup.add(browWire);
+
       // Cheekbones & Faceplate
-      const faceGeo = new THREE.BoxGeometry(1.38, 0.72, 1.05);
+      const faceGeo = new THREE.BoxGeometry(1.26, 0.62, 0.95);
       const face = new THREE.Mesh(faceGeo, darkArmor);
-      face.position.set(0, -0.28, 0.38);
+      face.position.set(0, -0.26, 0.34);
       skullGroup.add(face);
       const faceWire = new THREE.Mesh(faceGeo, wireMat);
       faceWire.scale.set(1.02, 1.02, 1.02);
       faceWire.position.copy(face.position);
       skullGroup.add(faceWire);
 
-      // Cyber Jaw / Chin
-      const jawGeo = new THREE.BoxGeometry(0.96, 0.56, 0.92);
+      // Cyber Jaw / Chin + Vent Teeth
+      const jawGeo = new THREE.BoxGeometry(0.86, 0.5, 0.82);
       const jaw = new THREE.Mesh(jawGeo, darkArmor);
-      jaw.position.set(0, -0.88, 0.32);
+      jaw.position.set(0, -0.82, 0.28);
       skullGroup.add(jaw);
       const jawWire = new THREE.Mesh(jawGeo, wireMat);
       jawWire.scale.set(1.03, 1.03, 1.03);
       jawWire.position.copy(jaw.position);
       skullGroup.add(jawWire);
 
-      // Glowing Cyber Eye Visors
-      const eyeGeo = new THREE.BoxGeometry(0.36, 0.14, 0.12);
+      // Glowing Cyber Eye Visors + Core Pupils
+      const eyeGeo = new THREE.BoxGeometry(0.36, 0.12, 0.14);
       const leftEye = new THREE.Mesh(eyeGeo, eyeGlow);
-      leftEye.position.set(-0.34, -0.15, 0.94);
-      leftEye.rotation.z = -0.12;
+      leftEye.position.set(-0.32, -0.1, 0.88);
+      leftEye.rotation.z = -0.14;
       skullGroup.add(leftEye);
       const rightEye = new THREE.Mesh(eyeGeo, eyeGlow);
-      rightEye.position.set(0.34, -0.15, 0.94);
-      rightEye.rotation.z = 0.12;
+      rightEye.position.set(0.32, -0.1, 0.88);
+      rightEye.rotation.z = 0.14;
       skullGroup.add(rightEye);
 
-      // Holo Orbit Rings
-      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.015, 8, 64), ringMat);
-      ring1.rotation.x = Math.PI / 2.4;
-      scene.add(ring1);
-      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.01, 8, 64), new THREE.MeshBasicMaterial({ color: 0x00ff9d, transparent: true, opacity: 0.28 }));
+      // Outer Holographic Neural Sphere (visible in both modes, emphasized in Core mode)
+      const holoSphereGeo = new THREE.IcosahedronGeometry(1.72, 2);
+      const holoSphere = new THREE.Mesh(holoSphereGeo, new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.14 }));
+      rootGroup.add(holoSphere);
+
+      // Gyroscopic HUD Orbit Rings
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.98, 0.014, 8, 72), new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.55 }));
+      ring1.rotation.x = Math.PI / 2.3;
+      rootGroup.add(ring1);
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.22, 0.01, 8, 72), new THREE.MeshBasicMaterial({ color: 0x00ff9d, transparent: true, opacity: 0.35 }));
       ring2.rotation.x = -Math.PI / 3;
       ring2.rotation.y = Math.PI / 5;
-      scene.add(ring2);
+      rootGroup.add(ring2);
+      const ring3 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.008, 8, 64), cyanGlow);
+      ring3.rotation.y = Math.PI / 2;
+      rootGroup.add(ring3);
+
+      // Floating Micro Data Particles
+      const pCount = 90;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        const r = 1.65 + Math.random() * 1.1;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        pPos[i * 3 + 2] = r * Math.cos(phi);
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x00f0ff, size: 0.038, transparent: true, opacity: 0.75 }));
+      rootGroup.add(particles);
 
       // Lights
-      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-      const p1 = new THREE.PointLight(0x00f0ff, 2.2, 12);
-      p1.position.set(3, 2, 4);
-      scene.add(p1);
-      const p2 = new THREE.PointLight(0x00ff9d, 1.8, 12);
-      p2.position.set(-3, -2, 3);
-      scene.add(p2);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+      const p1 = new THREE.PointLight(0x00f0ff, 2.5, 14); p1.position.set(3, 2, 4); scene.add(p1);
+      const p2 = new THREE.PointLight(0x00ff9d, 2.0, 14); p2.position.set(-3, -2, 3); scene.add(p2);
 
-      // Hand / Mouse / Touch Drag Rotation
+      // Mode Toggle & Reset buttons
+      const modeBtn = document.getElementById("toggle3dModeBtn");
+      const resetBtn = document.getElementById("reset3dBtn");
+      function apply3dMode() {
+        skullGroup.visible = skullHudMode === "skull";
+        holoSphere.material.opacity = skullHudMode === "core" ? 0.36 : 0.14;
+        if (modeBtn) modeBtn.textContent = skullHudMode === "skull" ? "MODE: CYBER SKULL" : "MODE: NEURAL CORE";
+      }
+      apply3dMode();
+      if (modeBtn) modeBtn.onclick = () => { skullHudMode = skullHudMode === "skull" ? "core" : "skull"; apply3dMode(); };
+      if (resetBtn) resetBtn.onclick = () => { rootGroup.rotation.set(0, 0, 0); };
+
+      // Pointer / Hand / Touch Drag Rotation
       let isDragging = false;
       let prevX = 0, prevY = 0;
-      let velX = 0.006, velY = 0;
+      let velX = 0.005;
 
       canvas.onpointerdown = (e) => {
         isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
+        prevX = e.clientX; prevY = e.clientY;
         canvas.setPointerCapture(e.pointerId);
       };
       canvas.onpointermove = (e) => {
         if (!isDragging) return;
         const dx = e.clientX - prevX;
         const dy = e.clientY - prevY;
-        skullGroup.rotation.y += dx * 0.012;
-        skullGroup.rotation.x = Math.max(-0.8, Math.min(0.8, skullGroup.rotation.x + dy * 0.01));
+        rootGroup.rotation.y += dx * 0.012;
+        rootGroup.rotation.x = Math.max(-0.9, Math.min(0.9, rootGroup.rotation.x + dy * 0.01));
         velX = dx * 0.0025;
-        velY = dy * 0.002;
-        prevX = e.clientX;
-        prevY = e.clientY;
+        prevX = e.clientX; prevY = e.clientY;
       };
       canvas.onpointerup = () => { isDragging = false; };
       canvas.onpointercancel = () => { isDragging = false; };
@@ -967,12 +1061,14 @@
       function animate() {
         if (!document.getElementById("skullCanvas")) return;
         if (!isDragging) {
-          skullGroup.rotation.y += velX || 0.005;
+          rootGroup.rotation.y += velX || 0.0045;
           velX *= 0.96;
           if (Math.abs(velX) < 0.004) velX = 0.004;
         }
         ring1.rotation.z += 0.008;
         ring2.rotation.z -= 0.006;
+        ring3.rotation.x += 0.005;
+        particles.rotation.y -= 0.002;
         renderer.render(scene, camera);
         skullAnimId = requestAnimationFrame(animate);
       }
@@ -984,105 +1080,268 @@
       const successes = state.runs.filter((r) => r.conclusion === "success").length;
       const rate = state.runs.length ? Math.round((successes / state.runs.length) * 100) : 100;
       const latest = state.history[0];
+      const circumference = 2 * Math.PI * 26;
+      const rateOffset = circumference - (rate / 100) * circumference;
+
+      const cronSlots = [
+        { bdt: "07:00", utc: "01:00", label: "Live Finance News", fmt: "9:16 Short" },
+        { bdt: "13:00", utc: "07:00", label: "Economics Deep-Dive", fmt: "16:9 Long" },
+        { bdt: "17:00", utc: "11:00", label: "Business Strategy", fmt: "9:16 Short" },
+        { bdt: "19:00", utc: "13:00", label: "Classic Book Vault", fmt: "9:16 Short" },
+        { bdt: "21:00", utc: "15:00", label: "Business Case Study", fmt: "16:9 Long" },
+        { bdt: "23:00", utc: "17:00", label: "Economics Brief", fmt: "9:16 Short" }
+      ];
+
+      const feedItems = state.history.slice(0, 4);
 
       return `
-        <!-- Enterprise Cyberpunk 3D Command Hero -->
-        <div class="cyber-hero cyber-scanline relative p-5 sm:p-6 overflow-hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div class="lg:col-span-7 space-y-3">
+        <!-- ROW 1: 3-Column Enterprise HUD Command Deck -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <!-- Left: Core Telemetry -->
+          <div class="xl:col-span-3 hud-panel rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between border-b border-cyan-500/15 pb-2">
+              <span class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-300 font-semibold">CORE TELEMETRY</span>
+              <span class="text-[10px] font-mono-tech text-emerald-400">6/6 ONLINE</span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              ${[
+                { name: "RSS Feeds", sub: "10 Live Outlets", pct: 98, status: "ACTIVE", color: "bg-cyan-400" },
+                { name: "Gemini 2.5", sub: "AI Curiosity Picker", pct: 96, status: "ONLINE", color: "bg-emerald-400" },
+                { name: "Neural Voice", sub: "Chunked Edge TTS", pct: 94, status: "READY", color: "bg-sky-400" },
+                { name: "Retention 3.0", sub: "B-Roll + Charts", pct: 100, status: "ARMED", color: "bg-cyan-400" },
+                { name: "YouTube v3", sub: "+2h Auto-Schedule", pct: 95, status: "LINKED", color: "bg-emerald-400" },
+                { name: "Budget Guard", sub: "Zero Paid APIs", pct: 100, status: "$0/MO", color: "bg-emerald-400" }
+              ].map((s) => `
+                <div class="p-2 rounded-lg bg-slate-950/75 border border-slate-800/80">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-semibold text-slate-200">${s.name}</span>
+                    <span class="text-[10px] font-mono-tech text-cyan-300">${s.status}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex-1 h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                      <div class="h-full ${s.color} rounded-full" style="width:${s.pct}%"></div>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-mono-tech">${s.sub}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Center: 3D Holographic Command Core -->
+          <div class="xl:col-span-6 hud-panel cyber-scanline rounded-xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 z-10">
               <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-400/30 text-[10px] font-mono-tech uppercase tracking-widest text-cyan-300">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
-                <span>FBE BRIEF // AUTONOMOUS MEDIA CORE</span>
+                <span>FBE BRIEF // MEDIA CORE v3.0</span>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white font-display leading-tight">
-                Zero-Cost <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">AI Media Command</span>
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-                Automated research, Gemini storytelling, neural voice, dynamic visuals, and YouTube scheduling running 6x daily across Finance, Business &amp; Economics.
-              </p>
-              <div class="flex flex-wrap gap-2 pt-1 font-mono-tech text-[10px] text-slate-400">
-                <span class="px-2.5 py-1 rounded bg-slate-950/80 border border-cyan-500/20 text-cyan-300">CRON: 4 SHORTS + 2 LONG/DAY</span>
-                <span class="px-2.5 py-1 rounded bg-slate-950/80 border border-emerald-500/20 text-emerald-300">COST: $0.00 / MO</span>
-                <span class="px-2.5 py-1 rounded bg-slate-950/80 border border-slate-700 text-slate-300">POOL: 20,000+ TOPICS</span>
+              <div class="flex items-center gap-1.5">
+                <button id="toggle3dModeBtn" class="px-2.5 py-1 rounded bg-slate-950/90 hover:bg-slate-900 border border-cyan-500/30 text-[10px] font-mono-tech text-cyan-300 transition">MODE: CYBER SKULL</button>
+                <button id="reset3dBtn" class="px-2 py-1 rounded bg-slate-950/90 hover:bg-slate-900 border border-slate-700 text-[10px] font-mono-tech text-slate-300 transition">RESET</button>
               </div>
             </div>
-            <div class="lg:col-span-5 relative flex flex-col items-center">
-              <div class="w-full h-56 sm:h-64 rounded-xl bg-slate-950/70 border border-cyan-500/20 relative overflow-hidden">
-                <canvas id="skullCanvas" class="w-full h-full block"></canvas>
-                <div class="pointer-events-none absolute top-2.5 left-3 text-[10px] font-mono-tech text-cyan-400/80 tracking-wider">UNIT-01 // CYBER SKULL</div>
-                <div class="pointer-events-none absolute bottom-2.5 right-3 text-[10px] font-mono-tech text-slate-400">DRAG TO ROTATE 3D</div>
+
+            <div class="relative w-full h-64 sm:h-72 my-2 rounded-xl bg-slate-950/75 border border-cyan-500/20 overflow-hidden">
+              <canvas id="skullCanvas" class="w-full h-full block"></canvas>
+              <div class="pointer-events-none absolute inset-0 border border-cyan-400/10 rounded-xl"></div>
+              <div class="pointer-events-none absolute top-2.5 left-3 text-[10px] font-mono-tech text-cyan-400/80">UNIT-01 // HOLOGRAM</div>
+              <div class="pointer-events-none absolute bottom-2.5 left-3 text-[10px] font-mono-tech text-emerald-400/90">@FBEBriefHQ · 6X DAILY</div>
+              <div class="pointer-events-none absolute bottom-2.5 right-3 text-[10px] font-mono-tech text-slate-400">DRAG TO ROTATE 3D</div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono-tech text-[10px] text-slate-300">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-1 rounded bg-slate-950/80 border border-cyan-500/25 text-cyan-300">4 SHORTS + 2 LONG/DAY</span>
+                <span class="px-2 py-1 rounded bg-slate-950/80 border border-emerald-500/25 text-emerald-300">COST: $0.00/MO</span>
+                <span class="px-2 py-1 rounded bg-slate-950/80 border border-slate-700 text-slate-300">20,000+ TOPICS</span>
               </div>
+              <button data-goto="generate" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold hover:opacity-90 transition">LAUNCH RUN</button>
             </div>
           </div>
-        </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="glass rounded-2xl p-4">
-            <div class="text-xs text-slate-400 font-medium">Total Shorts Logged</div>
-            <div class="text-2xl font-extrabold text-white mt-1">${total}</div>
-            <div class="text-[11px] text-emerald-400 mt-1">Tracked in history.json</div>
-          </div>
-          <div class="glass rounded-2xl p-4">
-            <div class="text-xs text-slate-400 font-medium">Workflow Success Rate</div>
-            <div class="text-2xl font-extrabold text-white mt-1">${rate}%</div>
-            <div class="text-[11px] text-slate-400 mt-1">${successes}/${state.runs.length} recent runs</div>
-          </div>
-          <div class="glass rounded-2xl p-4">
-            <div class="text-xs text-slate-400 font-medium">Operating Cost</div>
-            <div class="text-2xl font-extrabold text-emerald-400 mt-1">$0/mo</div>
-            <div class="text-[11px] text-slate-400 mt-1">GitHub Pages + Actions + CF</div>
-          </div>
-          <div class="glass rounded-2xl p-4">
-            <div class="text-xs text-slate-400 font-medium">Engine Status</div>
-            <div class="text-2xl font-extrabold text-white mt-1">v2.0</div>
-            <div class="text-[11px] text-sky-400 mt-1">1080×1920 · QA-Gated</div>
+
+          <!-- Right: Live Intelligence Feed -->
+          <div class="xl:col-span-3 hud-panel rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between border-b border-cyan-500/15 pb-2">
+              <span class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-300 font-semibold">INTELLIGENCE FEED</span>
+              <span class="text-[10px] font-mono-tech text-slate-400">${total} LOGGED</span>
+            </div>
+            <div class="space-y-2 flex-1 overflow-y-auto max-h-72 pr-0.5">
+              ${feedItems.map((item) => `
+                <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 hover:border-cyan-500/35 transition">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[9px] font-mono-tech px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300">${escapeHtml(item.category || "MEDIA")}</span>
+                    <span class="text-[10px] font-mono-tech text-emerald-400">${item.duration_sec || 60}s</span>
+                  </div>
+                  <div class="text-xs font-semibold text-white line-clamp-2 leading-snug">${escapeHtml(item.title)}</div>
+                  <div class="flex items-center justify-between mt-1.5">
+                    <span class="text-[10px] text-slate-400 truncate">${escapeHtml(item.source || "Auto")}</span>
+                    <button data-inspect-demo="${item.id}" class="text-[10px] font-mono-tech text-cyan-300 hover:text-emerald-300">INSPECT →</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <button data-goto="history" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-cyan-500/25 text-[11px] font-mono-tech text-cyan-300 transition">VIEW ALL RUNS →</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="glass rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3"><i data-lucide="newspaper" class="w-5 h-5"></i></div>
-              <h3 class="text-sm font-bold text-white">Live Finance News</h3>
-              <p class="text-xs text-slate-400 mt-1">Scans CNBC & Google News RSS, scores top stories, and builds a fresh 1-min Short.</p>
+        <!-- ROW 2: Active Pipelines Matrix + Daily Cron Timeline -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-8 hud-panel rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-cyan-500/15 pb-2">
+              <span class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-300 font-semibold">ACTIVE PIPELINES // 6 MODULES</span>
+              <span class="text-[10px] font-mono-tech text-emerald-400">DUAL-FORMAT ENGINE</span>
             </div>
-            <button data-quick-mode="Live Finance News (Auto)" class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold transition">Generate News Short</button>
-          </div>
-          <div class="glass rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3"><i data-lucide="book-open" class="w-5 h-5"></i></div>
-              <h3 class="text-sm font-bold text-white">Classic Book Lesson</h3>
-              <p class="text-xs text-slate-400 mt-1">Picks an unused lesson from 60 timeless personal finance & business book principles.</p>
-            </div>
-            <button data-quick-mode="Classic Finance Book Lesson (Auto)" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Generate Book Short</button>
-          </div>
-          <div class="glass rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3"><i data-lucide="search-code" class="w-5 h-5"></i></div>
-              <h3 class="text-sm font-bold text-white">Custom URL / Topic</h3>
-              <p class="text-xs text-slate-400 mt-1">Paste any public finance article URL, book title, or custom topic to produce on demand.</p>
-            </div>
-            <button data-goto="custom" class="mt-4 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Open Custom Research</button>
-          </div>
-        </div>
-
-        ${latest ? `
-          <div class="glass rounded-2xl p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Latest Generated Short</span>
-                <h3 class="text-base font-bold text-white mt-0.5">${escapeHtml(latest.title)}</h3>
-              </div>
-              <button data-inspect-demo="${latest.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition">
-                <i data-lucide="package-open" class="w-4 h-4"></i><span>View Upload Package</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <button data-quick-mode="Live Finance News (Auto)" class="text-left p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/25 hover:border-cyan-400 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-mono-tech text-cyan-300">01:00 UTC</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="text-sm font-bold text-white group-hover:text-cyan-300 transition">Live Finance News</div>
+                <div class="text-[11px] text-slate-400 mt-1">10 RSS feeds · 1-Min 9:16 Short</div>
+              </button>
+              <button data-goto="generate" class="text-left p-3.5 rounded-xl bg-slate-950/80 border border-emerald-500/25 hover:border-emerald-400 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-mono-tech text-emerald-300">07:00 UTC</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="text-sm font-bold text-white group-hover:text-emerald-300 transition">Long-Form Economics</div>
+                <div class="text-[11px] text-slate-400 mt-1">8–10 Min 16:9 · Charts + B-Roll</div>
+              </button>
+              <button data-goto="generate" class="text-left p-3.5 rounded-xl bg-slate-950/80 border border-sky-500/25 hover:border-sky-400 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-mono-tech text-sky-300">11:00 / 15:00 UTC</span>
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                </div>
+                <div class="text-sm font-bold text-white group-hover:text-sky-300 transition">Business Strategy</div>
+                <div class="text-[11px] text-slate-400 mt-1">Dual Format · Case Studies</div>
+              </button>
+              <button data-quick-mode="Classic Finance Book Lesson (Auto)" class="text-left p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/25 hover:border-amber-400 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-mono-tech text-amber-300">13:00 UTC</span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                </div>
+                <div class="text-sm font-bold text-white group-hover:text-amber-300 transition">Classic Book Vault</div>
+                <div class="text-[11px] text-slate-400 mt-1">60 Principles · Auto-Dedup</div>
+              </button>
+              <button data-goto="custom" class="text-left p-3.5 rounded-xl bg-slate-950/80 border border-purple-500/25 hover:border-purple-400 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-mono-tech text-purple-300">PRIVATE STUDY</span>
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                </div>
+                <div class="text-sm font-bold text-white group-hover:text-purple-300 transition">PDF Study Book</div>
+                <div class="text-[11px] text-slate-400 mt-1">Drop PDF/TXT · Never Auto-Uploads</div>
+              </button>
+              <button data-goto="library" class="text-left p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/25 hover:border-cyan-400 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-mono-tech text-cyan-300">ARTIFACTS</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="text-sm font-bold text-white group-hover:text-cyan-300 transition">Video Library</div>
+                <div class="text-[11px] text-slate-400 mt-1">MP4 · Thumbnails · SRT · Prompts</div>
               </button>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(latest.script)}</p>
-            <div class="flex flex-wrap gap-2 mt-3 text-[11px] text-slate-400">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">${escapeHtml(latest.category)}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">${escapeHtml(latest.source)}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800">${latest.duration_sec}s</span>
+          </div>
+
+          <div class="xl:col-span-4 hud-panel rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between border-b border-cyan-500/15 pb-2">
+              <span class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-300 font-semibold">CRON TIMELINE (BDT)</span>
+              <span class="text-[10px] font-mono-tech text-emerald-400">+2H YT PUBLISH</span>
             </div>
-          </div>` : ""}`;
+            <div class="space-y-1.5 text-xs">
+              ${cronSlots.map((slot) => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/90">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono-tech text-[11px] text-cyan-300 font-bold">${slot.bdt}</span>
+                    <span class="text-slate-200 font-medium">${slot.label}</span>
+                  </div>
+                  <span class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-900 text-slate-400">${slot.fmt}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Bottom Enterprise Telemetry Strip -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Radial Gauges -->
+          <div class="lg:col-span-4 hud-panel rounded-xl p-4">
+            <div class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-300 font-semibold mb-3">SYSTEM METRICS</div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="flex flex-col items-center">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148,163,184,0.15)" stroke-width="5"></circle>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${rateOffset.toFixed(1)}"></circle>
+                </svg>
+                <div class="-mt-11 text-xs font-mono-tech font-bold text-white">${rate}%</div>
+                <div class="mt-6 text-[10px] text-slate-400 font-mono-tech">SUCCESS</div>
+              </div>
+              <div class="flex flex-col items-center">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148,163,184,0.15)" stroke-width="5"></circle>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#00ff9d" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="12"></circle>
+                </svg>
+                <div class="-mt-11 text-xs font-mono-tech font-bold text-white">20K+</div>
+                <div class="mt-6 text-[10px] text-slate-400 font-mono-tech">TOPICS</div>
+              </div>
+              <div class="flex flex-col items-center">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148,163,184,0.15)" stroke-width="5"></circle>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="-mt-11 text-xs font-mono-tech font-bold text-emerald-400">$0</div>
+                <div class="mt-6 text-[10px] text-slate-400 font-mono-tech">COST/MO</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Velocity Sparkline -->
+          <div class="lg:col-span-4 hud-panel rounded-xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-300 font-semibold">OUTPUT VELOCITY</span>
+              <span class="text-[10px] font-mono-tech text-emerald-400">${total} TOTAL</span>
+            </div>
+            <svg viewBox="0 0 260 64" class="w-full h-16 my-1">
+              <defs>
+                <linearGradient id="hudLineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#00f0ff"/>
+                  <stop offset="100%" stop-color="#00ff9d"/>
+                </linearGradient>
+              </defs>
+              <polyline fill="none" stroke="url(#hudLineGrad)" stroke-width="2.2" points="8,48 45,38 82,42 120,24 158,30 196,16 234,20 252,10"/>
+              <circle cx="120" cy="24" r="3" fill="#00f0ff"/>
+              <circle cx="196" cy="16" r="3" fill="#00ff9d"/>
+              <circle cx="252" cy="10" r="3.5" fill="#00ff9d"/>
+            </svg>
+            <div class="flex items-center justify-between text-[10px] font-mono-tech text-slate-400">
+              <span>9:16 SHORTS + 16:9 LONG</span>
+              <span class="text-cyan-300">QA-GATED</span>
+            </div>
+          </div>
+
+          <!-- Active Stack Status -->
+          <div class="lg:col-span-4 hud-panel rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-300 font-semibold">ACTIVE STACK // 6 NODES</span>
+              <button data-goto="settings" class="text-[10px] font-mono-tech text-slate-400 hover:text-cyan-300">CONFIG →</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              ${[
+                "Gemini 2.5 Flash",
+                "Edge Neural TTS",
+                "Pixabay HD API",
+                "FFmpeg 1080p",
+                "YouTube Data v3",
+                "Cloudflare Cron"
+              ].map((n) => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800">
+                  <span class="text-slate-200 truncate">${n}</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 ml-1.5"></span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>`;
     }
 
     function viewGenerate() {
@@ -1510,6 +1769,18 @@
       document.getElementById("sidebar").classList.add("-translate-x-full");
       document.getElementById("sidebarBackdrop").classList.add("hidden");
     }
+
+    // Live HUD Clock
+    function updateHudClock() {
+      const clockEl = document.getElementById("hudClock");
+      const dateEl = document.getElementById("hudDate");
+      if (!clockEl || !dateEl) return;
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString("en-US", { hour12: false });
+      dateEl.textContent = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+    }
+    updateHudClock();
+    setInterval(updateHudClock, 1000);
 
     // Init
     loadConfig();
