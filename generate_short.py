@@ -262,12 +262,21 @@ def load_history() -> List[dict]:
     return []
 
 
+def get_recent_used_media(history: List[dict], lookback: int = 100) -> set:
+    used = set()
+    for h in (history[-lookback:] if history else []):
+        for mid in (h.get("media_ids") or []):
+            used.add(str(mid))
+    return used
+
+
 def save_history_entry(
     history: List[dict],
     research: dict,
     script: dict,
     duration_sec: float,
     full_narration: str,
+    media_ids: Optional[List[str]] = None,
 ) -> dict:
     entry = {
         "id": f"{'long' if IS_LONG_FORM else 'short'}-{len(history) + 1:04d}",
@@ -282,6 +291,8 @@ def save_history_entry(
         "published_date": research.get("published_date") or None,
         "duration_sec": round(duration_sec, 2),
         "script": full_narration[:4000],
+        "pinned_comment": script.get("pinned_comment", ""),
+        "media_ids": list(dict.fromkeys(str(x) for x in (media_ids or [])))[:40],
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "analytics": {
             "video_id": None,
@@ -742,9 +753,10 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) ->
                     "system_instruction": {"parts": [{"text": system_msg}]},
                     "contents": [{"parts": [{"text": user_msg}]}],
                     "generationConfig": {
-                        "temperature": 0.75,
-                        "maxOutputTokens": max_tokens,
+                        "temperature": 0.8,
+                        "maxOutputTokens": max(max_tokens, 8192),
                         "responseMimeType": "application/json",
+                        **({"thinkingConfig": {"thinkingBudget": 0}} if "2.5-flash" in model_id and "lite" not in model_id else {}),
                     },
                 },
                 timeout=90,
@@ -753,7 +765,7 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) ->
                 print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:160]}")
                 continue
             parts = resp.json()["candidates"][0]["content"]["parts"]
-            text = "".join(pt.get("text", "") for pt in parts)
+            text = "".join(pt.get("text", "") for pt in parts if not pt.get("thought"))
             return _extract_json_object(text)
         except Exception as exc:
             print(f"      Gemini {model_id} failed ({exc}); trying next...")
@@ -1722,11 +1734,12 @@ def _is_valid_pixabay_hit(hit: dict) -> bool:
     return not bool(tag_words & _BANNED_PIXABAY_TAGS)
 
 
-def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[List[Path], List[str]]]:
+def fetch_pixabay_broll(scenes: List[dict], work_dir: Path, used_media: Optional[set] = None) -> Optional[Tuple[List[Path], List[str], List[str]]]:
     if not PIXABAY_API_KEY:
         return None
     print(f"[4/6] Fetching {len(scenes)} HD {'landscape' if IS_LONG_FORM else 'vertical'} clips from Pixabay...")
-    used_ids, clips, credits = set(), [], []
+    used_ids = set(used_media or set())
+    new_media_ids, clips, credits = [], [], []
     fallbacks = ["stock market graph", "city skyline night", "gold bars", "dollar bills cash", "digital data network", "wall street"]
 
     for idx, scene in enumerate(scenes):
@@ -1734,18 +1747,24 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
         got = False
         for q in queries:
             try:
+                page_num = random.randint(1, 3)
                 resp = requests.get(
                     "https://pixabay.com/api/videos/",
-                    params={"key": PIXABAY_API_KEY, "q": q, "per_page": 20, "safesearch": "true"},
+                    params={"key": PIXABAY_API_KEY, "q": q, "per_page": 20, "page": page_num, "safesearch": "true"},
                     timeout=25,
                 )
                 if resp.status_code != 200:
                     continue
-                raw_hits = [h for h in resp.json().get("hits", []) if _is_valid_pixabay_hit(h)]
-                hits = raw_hits[:5]
+                raw_hits = [h for h in resp.json().get("hits", []) if _is_valid_pixabay_hit(h) and f"pixvid:{h.get('id')}" not in used_ids]
+                if not raw_hits and page_num != 1:
+                    resp = requests.get("https://pixabay.com/api/videos/", params={"key": PIXABAY_API_KEY, "q": q, "per_page": 20, "page": 1, "safesearch": "true"}, timeout=25)
+                    if resp.status_code == 200:
+                        raw_hits = [h for h in resp.json().get("hits", []) if _is_valid_pixabay_hit(h) and f"pixvid:{h.get('id')}" not in used_ids]
+                hits = raw_hits[:6]
                 random.shuffle(hits)
                 for h in hits:
-                    if h.get("id") in used_ids:
+                    hid = f"pixvid:{h.get('id')}"
+                    if hid in used_ids:
                         continue
                     vids = h.get("videos", {})
                     dl_url = (vids.get("medium") or vids.get("large") or vids.get("small") or {}).get("url")
@@ -1757,7 +1776,8 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
                         with open(cf, "wb") as f:
                             for chunk in r.iter_content(chunk_size=1024 * 256):
                                 f.write(chunk)
-                    used_ids.add(h["id"])
+                    used_ids.add(hid)
+                    new_media_ids.append(hid)
                     clips.append(cf)
                     credits.append(f"- Video by {h.get('user', 'Pixabay Creator')} on Pixabay ({h.get('pageURL', 'https://pixabay.com')})")
                     got = True
@@ -1768,17 +1788,17 @@ def fetch_pixabay_broll(scenes: List[dict], work_dir: Path) -> Optional[Tuple[Li
                 continue
         if not got:
             return None
-    return clips, credits
+    return clips, credits, new_media_ids
 
 
-def fetch_stock_photos_pool(queries: List[str], work_dir: Path, max_photos: int = 6) -> Tuple[List[Path], List[str]]:
+def fetch_stock_photos_pool(queries: List[str], work_dir: Path, max_photos: int = 6, used_media: Optional[set] = None) -> Tuple[List[Path], List[str], List[str]]:
     """
     Expands visual variety beyond Pixabay Videos using:
       1. Pixabay Images API (same PIXABAY_API_KEY, millions of high-res photos)
       2. Wikimedia Commons API (keyless, free public-domain/CC historical & finance photos)
     """
-    photos, credits = [], []
-    seen_urls = set()
+    photos, credits, new_media_ids = [], [], []
+    seen_urls = set(used_media or set())
 
     # 1. Pixabay Photos API
     if PIXABAY_API_KEY:
@@ -1793,8 +1813,9 @@ def fetch_stock_photos_pool(queries: List[str], work_dir: Path, max_photos: int 
                 )
                 if r.status_code != 200:
                     continue
-                for h in r.json().get("hits", [])[:4]:
-                    if not _is_valid_pixabay_hit(h):
+                for h in r.json().get("hits", [])[:8]:
+                    hid = f"piximg:{h.get('id')}"
+                    if not _is_valid_pixabay_hit(h) or hid in seen_urls:
                         continue
                     img_url = h.get("largeImageURL") or h.get("webformatURL")
                     if not img_url or img_url in seen_urls:
@@ -1804,6 +1825,8 @@ def fetch_stock_photos_pool(queries: List[str], work_dir: Path, max_photos: int 
                     if ir.status_code == 200 and len(ir.content) > 15_000:
                         ext_p.write_bytes(ir.content)
                         seen_urls.add(img_url)
+                        seen_urls.add(hid)
+                        new_media_ids.append(hid)
                         photos.append(ext_p)
                         credits.append(f"- Photo by {h.get('user', 'Pixabay Creator')} on Pixabay ({h.get('pageURL', 'https://pixabay.com')})")
                         if len(photos) >= max_photos:
@@ -1848,10 +1871,10 @@ def fetch_stock_photos_pool(queries: List[str], work_dir: Path, max_photos: int 
             except Exception:
                 continue
 
-    return photos, credits
+    return photos, credits, new_media_ids
 
 
-def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Path, channel_name: str = "") -> Tuple[List[Path], List[str], List[float]]:
+def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Path, channel_name: str = "", used_media: Optional[set] = None) -> Tuple[List[Path], List[str], List[float], List[str]]:
     """
     Retention Engine 3.0:
     - Never loops 1 clip for 60 seconds!
@@ -1886,10 +1909,10 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 })
 
         # Fetch a diverse pool of up to 14 unique Pixabay clips (fast, ~15s total download)
-        pix_pool, credits = [], []
+        pix_pool, credits, lf_media_ids = [], [], []
         if PIXABAY_API_KEY:
             print(f"[4/6] Building {len(beats)} fast-paced 16:9 documentary beats (B-roll + infographic cards)...")
-            used_ids = set()
+            used_ids = {x.replace("pixvid:", "") for x in (used_media or set())}
             for q in ("finance", "stock market", "business office", "city skyline", "money cash", "economy"):
                 if len(pix_pool) >= 12:
                     break
@@ -1901,7 +1924,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                     )
                     if resp.status_code != 200:
                         continue
-                    raw_hits = [h for h in resp.json().get("hits", []) if _is_valid_pixabay_hit(h)]
+                    raw_hits = [h for h in resp.json().get("hits", []) if _is_valid_pixabay_hit(h) and str(h.get("id")) not in used_ids]
                     hits = raw_hits[:5]
                     random.shuffle(hits)
                     for h in hits[:3]:
@@ -1917,7 +1940,8 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                             with open(cf, "wb") as f:
                                 for chunk in r.iter_content(chunk_size=1024 * 256):
                                     f.write(chunk)
-                        used_ids.add(h["id"])
+                        used_ids.add(str(h["id"]))
+                        lf_media_ids.append(f"pixvid:{h['id']}")
                         pix_pool.append(cf)
                         credits.append(f"- Video by {h.get('user', 'Pixabay Creator')} on Pixabay ({h.get('pageURL', 'https://pixabay.com')})")
                 except Exception:
@@ -1976,12 +2000,12 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                 )
             norm_clips.append(norm)
-        return norm_clips, credits, beat_durs
+        return norm_clips, credits, beat_durs, lf_media_ids
 
     # Shorts (9:16): already fast-paced 6-8s cuts; keep & mix 1 graphic card on payoff!
-    pix = fetch_pixabay_broll(scenes, work_dir)
+    pix = fetch_pixabay_broll(scenes, work_dir, used_media=used_media)
     if pix:
-        raw_clips, credits = pix
+        raw_clips, credits, sh_media_ids = pix
         norm_clips = []
         for idx, (raw, scene, dur) in enumerate(zip(raw_clips, scenes, scene_durations)):
             clip_len = dur + (XFADE_DURATION if idx < len(scenes) - 1 else 0.0)
@@ -2020,11 +2044,11 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                 )
             norm_clips.append(norm)
-        return norm_clips, credits, scene_durations
+        return norm_clips, credits, scene_durations, sh_media_ids
 
     # Try Pixabay Photos + Wikimedia Commons with Ken Burns zoompan before pure cards
     photo_queries = [s.get("visual_query") or "stock market graph" for s in scenes[:4]]
-    photo_pool, photo_credits = fetch_stock_photos_pool(photo_queries, work_dir, max_photos=len(scenes))
+    photo_pool, photo_credits, ph_media_ids = fetch_stock_photos_pool(photo_queries, work_dir, max_photos=len(scenes), used_media=used_media)
     if photo_pool:
         print(f"[4/6] Rendering {len(scenes)} 9:16 scenes mixing Pixabay/Wikimedia photos + editorial cards...")
         clips = []
@@ -2055,7 +2079,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
             clips.append(clip_mp4)
-        return clips, photo_credits, scene_durations
+        return clips, photo_credits, scene_durations, ph_media_ids
 
     print(f"[4/6] Rendering {len(scenes)} 9:16 vertical editorial scenes...")
     clips = []
@@ -2075,7 +2099,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
         clips.append(clip_mp4)
-    return clips, [], scene_durations
+    return clips, [], scene_durations, []
 
 
 def render_final_video(
@@ -2517,7 +2541,8 @@ def main() -> int:
         audio_path, ass_path, srt_path, duration, scene_durations = generate_voiceover(script["scenes"], work_dir)
 
         # Stage 5: VISUAL VALIDATION
-        norm_clips, credits, beat_durs = build_visual_clips(script, scene_durations, work_dir, CHANNEL_NAME)
+        used_media = get_recent_used_media(history)
+        norm_clips, credits, beat_durs, run_media_ids = build_visual_clips(script, scene_durations, work_dir, CHANNEL_NAME, used_media=used_media)
         stages["VISUAL_VALIDATION"] = {"status": "PASS" if norm_clips else "FAIL", "clips": len(norm_clips), "unique_credits": len(set(credits))}
 
         # Stage 6: VIDEO RENDERING
@@ -2529,7 +2554,7 @@ def main() -> int:
         thumb_path = OUTPUT_DIR / "thumbnail.jpg"
         generate_ai_thumbnail(script, research, thumb_path)
         upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
-        save_history_entry(history, research, script, duration, full_narration)
+        save_history_entry(history, research, script, duration, full_narration, media_ids=run_media_ids)
 
         # Stage 7 & 8: VIDEO QUALITY INSPECTION + THUMBNAIL VALIDATION
         run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
