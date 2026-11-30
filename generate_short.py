@@ -955,8 +955,17 @@ def _fallback_short_script(research: dict, story_format: str) -> dict:
 
 
 def generate_script(research: dict) -> dict:
+    anti_slop = (
+        "BANNED AI CLICHES (NEVER USE): 'In today\'s fast-paced world', 'Let\'s dive in', 'Buckle up', "
+        "'Wait until the end', 'Most people don\'t realize', 'Here\'s the secret', 'Game-changer', "
+        "'Unlock the power', 'At the end of the day', 'Picture this'. "
+        "Write crisp, punchy spoken sentences (under 16 words each on average) with specific numbers, dates, and real mechanisms from the research."
+    )
     if IS_LONG_FORM:
-        sys_msg = "You are a sharp, witty financial storyteller (like Morning Brew meets Johnny Harris). Write entertaining, conversational scripts with dry relatable humor and zero robotic AI clichés. Return ONLY valid JSON."
+        sys_msg = (
+            "You are a sharp investigative finance & economics documentary writer (Morning Brew meets Johnny Harris). "
+            "Write vivid, grounded, entertaining scripts with zero robotic AI filler. Return ONLY valid JSON."
+        )
         user_msg = f"""
 Write ONE deep, engaging, high-retention 8-to-10 minute YouTube Long-Form video script (target 1,250 to 1,500 spoken words total) broken into 6 well-paced chapters.
 
@@ -967,14 +976,17 @@ RESEARCH NOTES:
 {research["raw_notes"]}
 
 STRICT RULES:
-- Total narration across all 6 chapters MUST be roughly 1,250 to 1,500 words (~200-250 words per chapter) so it runs ~8-10 minutes spoken naturally.
-- Chapter 1 opens with a sharp 15-second hook + clear promise (no "Hey guys, welcome back to my channel").
-- Include concrete math examples, clear real-world comparisons, and practical takeaways — zero fluff, zero repetitive AI filler.
-- TONE & HUMOR: Sound like a smart, funny human creator talking to a friend — weave in 2 to 3 dry, relatable jokes or sarcastic observations about everyday money habits (use "..." for comic beat pauses). Never sound like a textbook or robot.
-- TITLE VARIETY: NEVER start every title with the same formula or use generic words like "Complete Breakdown" or "Explained". Rotate naturally between punchy questions, contrarian statements, unexpected math reveals, or story hooks under 68 chars.
-- NEVER invent fake statistics, fake studies, or fake quotes not in the research notes or indisputable math.
+- Total narration across all 6 chapters MUST be roughly 1,250 to 1,500 words (~200-250 words per chapter).
+- Chapter 1 opens immediately with a surprising concrete fact, number, or real event from the notes (never "Hey guys, welcome back").
+- {anti_slop}
+- Include concrete math examples, real-world comparisons, and practical takeaways grounded in the notes or indisputable math.
+- NEVER invent fake statistics, fake studies, or fake quotes not in the research notes.
 - Educational only — never personalized investment advice.
-- Provide 3 to 5 hashtags (do NOT include #Shorts — this is a 16:9 long-form video!) and 8 to 12 SEO YouTube tags.
+- For EACH chapter, also provide a `chart_data` object grounded in that chapter's real numbers or clear concept comparison so we render a custom on-screen data graphic instead of generic stock visuals:
+  * type "bars": {{"type":"bars","title":"Short Chart Title","items":[{{"label":"Label1","value":40,"display":"40%"}},{{"label":"Label2","value":85,"display":"85%"}}]}} (2 to 4 items)
+  * OR type "compare": {{"type":"compare","title":"Comparison Title","left_label":"Option A","left_val":"$1,200","right_label":"Option B","right_val":"$4,800"}}
+  * OR type "stat": {{"type":"stat","title":"Key Metric","big_number":"3.4x","caption":"Short 5-word explanation"}}
+- Provide 3 to 5 hashtags (do NOT include #Shorts) and 8 to 12 SEO YouTube tags.
 
 Return ONLY valid JSON:
 {{
@@ -998,12 +1010,13 @@ Return ONLY valid JSON:
       "chapter_title": "Chapter 1 Title (for YouTube Timestamps)",
       "headline": "3-5 word on-screen chapter card",
       "narration_segment": "Full spoken chapter narration (~200-250 words).",
-      "visual_query": "2 landscape stock video keywords"
+      "visual_query": "2 landscape stock video keywords",
+      "chart_data": {{"type": "stat", "title": "Key Metric", "big_number": "100%", "caption": "Grounded takeaway"}}
     }}
   ]
 }}
 """.strip()
-        data = _call_github_models_json(sys_msg, user_msg, max_tokens=3600)
+        data = _call_github_models_json(sys_msg, user_msg, max_tokens=3800)
         if data and data.get("scenes") and len(data["scenes"]) >= 4:
             wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
             print(f"      Generated Long-Form script: {len(data['scenes'])} chapters | {wc} words | Title: {data['title']}")
@@ -1012,14 +1025,19 @@ Return ONLY valid JSON:
 
     # Short (1-Min) mode
     story_format = random.choice(STORY_FORMATS)
-    sys_msg = "You are a sharp, witty YouTube Shorts creator who makes money and economics genuinely entertaining with relatable everyday humor and zero AI clichés. Return ONLY valid JSON."
+    sys_msg = (
+        "You are a sharp, witty YouTube Shorts creator who makes money and economics genuinely entertaining "
+        "with crisp pacing and zero AI clichés. Return ONLY valid JSON."
+    )
     user_msg = f"""
 Create ONE original 1-minute YouTube Short script (140 to 165 words total, ~55-60s) using format "{story_format}".
 SOURCE: {research["source_label"]} | PILLAR: {research["pillar"]} | GUIDANCE: {research["fact_note"]}
 RESEARCH NOTES:
 {research["raw_notes"]}
 
-Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes. Sound like a witty, entertaining human creator with 1-2 dry relatable jokes and natural "..." pauses. NEVER repeat generic title templates or "Most people scroll right past". No fabricated stats, no financial advice.
+Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes.
+{anti_slop}
+No fabricated stats, no financial advice. Keep each scene's `headline` to 3-5 punchy words.
 Return ONLY valid JSON with keys: pillar, story_format, topic, title, description, tags, hashtags (3-5 incl #Shorts), youtube_category, pinned_comment, thumbnail {{text, visual_concept, main_subject, composition}}, scenes [{{act, headline, narration_segment, visual_query, layout}}].
 """.strip()
     data = _call_github_models_json(sys_msg, user_msg, max_tokens=1600)
@@ -1055,6 +1073,7 @@ def _yt_timestamp(seconds: float) -> str:
 
 
 def build_ass_subtitles(word_timings: List[dict], ass_path: Path, max_words: int = 3) -> None:
+    """Word-by-word active-highlight Shorts captions (neon mint active word + crisp white context)."""
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {VIDEO_WIDTH}
@@ -1064,7 +1083,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Shorts,DejaVu Sans,58,&H00FFFFFF,&H0000FFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,2,2,100,100,340,1
+Style: Shorts,DejaVu Sans,62,&H00FFFFFF,&H009DFF00,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,340,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -1076,18 +1095,33 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         text = item["text"].strip()
         ends_sentence = bool(re.search(r"[.!?;:,]$", text))
         cur_chars = sum(len(w["text"].strip()) for w in current) + len(current)
-        if len(current) >= max_words or cur_chars >= 22 or (ends_sentence and len(current) >= 2):
+        if len(current) >= max_words or cur_chars >= 20 or (ends_sentence and len(current) >= 2):
             chunks.append(current)
             current = []
     if current:
         chunks.append(current)
 
     for chunk in chunks:
-        start_s = chunk[0]["start"]
-        end_s = max(chunk[-1]["end"], start_s + 0.25)
-        raw_phrase = " ".join(w["text"].strip() for w in chunk).replace("{", "").replace("}", "").upper()
-        wrapped = r"\N".join(textwrap.wrap(raw_phrase, width=17)[:2])
-        lines.append(f"Dialogue: 0,{_ass_time(start_s)},{_ass_time(end_s)},Shorts,,0,0,0,,{wrapped}\n")
+        for active_idx, active_word in enumerate(chunk):
+            w_start = active_word["start"]
+            if active_idx + 1 < len(chunk):
+                w_end = max(chunk[active_idx + 1]["start"], w_start + 0.08)
+            else:
+                w_end = max(active_word["end"], w_start + 0.14)
+
+            styled_words = []
+            for j, w in enumerate(chunk):
+                clean_w = w["text"].strip().replace("{", "").replace("}", "").upper()
+                if not clean_w:
+                    continue
+                if j == active_idx:
+                    styled_words.append(r"{\c&H009DFF00&\fscx112\fscy112}" + clean_w + r"{\c&H00FFFFFF&\fscx100\fscy100}")
+                else:
+                    styled_words.append(clean_w)
+            if not styled_words:
+                continue
+            line_text = " ".join(styled_words)
+            lines.append(f"Dialogue: 0,{_ass_time(w_start)},{_ass_time(w_end)},Shorts,,0,0,0,,{line_text}\n")
     ass_path.write_text("".join(lines), encoding="utf-8")
 
 
@@ -1315,8 +1349,9 @@ def create_widescreen_chapter_slide(
     headline: str,
     out_png: Path,
     channel_name: str = "",
+    chart_data: Optional[dict] = None,
 ) -> None:
-    """Clean 1920x1080 dark editorial chapter card (fast to encode for 8-10 min videos)."""
+    """Clean 1920x1080 dark editorial chapter card with dynamic story-grounded data visuals."""
     pal = SCENE_PALETTES[scene_idx % len(SCENE_PALETTES)]
     accent = pal["accent"]
     img = Image.new("RGB", (VIDEO_WIDTH, VIDEO_HEIGHT), pal["bg_top"])
@@ -1332,13 +1367,11 @@ def create_widescreen_chapter_slide(
     g = ImageDraw.Draw(ov)
     g.rectangle([(0, 0), (VIDEO_WIDTH, 12)], fill=(*accent, 255))
 
-    # Subtle grid
     for x in range(120, VIDEO_WIDTH, 160):
         g.line([(x, 0), (x, VIDEO_HEIGHT)], fill=(255, 255, 255, 12), width=2)
     for y in range(120, VIDEO_HEIGHT, 160):
         g.line([(0, y), (VIDEO_WIDTH, y)], fill=(255, 255, 255, 12), width=2)
 
-    # Top-left pill badge
     pf = _load_font(28, bold=True)
     pt = f"CHAPTER {scene_idx + 1} OF {total_scenes}  •  {pillar.upper()[:22]}"
     pb = g.textbbox((0, 0), pt, font=pf)
@@ -1351,43 +1384,67 @@ def create_widescreen_chapter_slide(
         bb = g.textbbox((0, 0), channel_name.upper(), font=bf)
         g.text((VIDEO_WIDTH - 120 - (bb[2] - bb[0]), 133), channel_name.upper(), font=bf, fill=(203, 213, 225, 200))
 
-    # Left editorial headline & chapter title
     cf = _load_font(38, bold=True)
     g.text((120, 270), chapter_title[:56], font=cf, fill=(*accent, 255))
 
-    hf = _load_font(78, bold=True)
+    hf = _load_font(76, bold=True)
     wrapped = textwrap.wrap(headline, width=22)[:3]
     for idx, line in enumerate(wrapped):
-        g.text((120, 350 + idx * 96), line, font=hf, fill=(248, 250, 252, 255))
+        g.text((120, 350 + idx * 94), line, font=hf, fill=(248, 250, 252, 255))
 
-    # Alternate 3 distinct right-side documentary visuals per chapter
-    mode = scene_idx % 3
-    if mode == 0:
-        # Exponential growth / compounding curve
-        pts = [(1230 + i * 70, int(810 - (i ** 1.75) * 14)) for i in range(9)]
-        g.line([(1220, 820), (1800, 820)], fill=(255, 255, 255, 90), width=3)
+    # Right-side data panel container
+    g.rounded_rectangle([(1170, 260), (1820, 860)], radius=28, fill=(8, 15, 28, 215), outline=(*accent, 140), width=2)
+    title_f = _load_font(30, bold=True)
+    val_f = _load_font(34, bold=True)
+    lbl_f = _load_font(24, bold=False)
+
+    cd = chart_data if isinstance(chart_data, dict) else {}
+    ctype = str(cd.get("type", "")).lower()
+    ctitle = str(cd.get("title", chapter_title))[:34].upper()
+    g.text((1215, 295), ctitle, font=title_f, fill=(226, 232, 240, 235))
+
+    if ctype == "bars" and isinstance(cd.get("items"), list) and len(cd["items"]) >= 2:
+        items = cd["items"][:4]
+        vals = [max(1.0, float(it.get("value", 10) or 10)) for it in items]
+        max_v = max(vals) or 1.0
+        base_y = 770
+        max_h = 340
+        slot_w = 560 // len(items)
+        for i, it in enumerate(items):
+            bh = int((vals[i] / max_v) * max_h)
+            bx0 = 1225 + i * slot_w
+            bx1 = bx0 + min(92, slot_w - 28)
+            g.rounded_rectangle([(bx0, base_y - bh), (bx1, base_y)], radius=14, fill=(*accent, min(255, 130 + i * 35)))
+            disp = str(it.get("display", int(vals[i])))[:10]
+            g.text((bx0, base_y - bh - 44), disp, font=val_f, fill=(255, 255, 255, 245))
+            lbl = str(it.get("label", ""))[:10]
+            g.text((bx0, base_y + 16), lbl, font=lbl_f, fill=(148, 163, 184, 230))
+        g.line([(1205, base_y + 4), (1785, base_y + 4)], fill=(255, 255, 255, 90), width=3)
+    elif ctype == "compare" and cd.get("left_val") and cd.get("right_val"):
+        g.rounded_rectangle([(1210, 380), (1480, 810)], radius=22, fill=(255, 255, 255, 18), outline=(255, 255, 255, 70), width=2)
+        g.rounded_rectangle([(1510, 380), (1780, 810)], radius=22, fill=(*accent, 38), outline=(*accent, 220), width=3)
+        g.text((1240, 420), str(cd.get("left_label", "BASELINE"))[:14].upper(), font=lbl_f, fill=(203, 213, 225, 220))
+        g.text((1540, 420), str(cd.get("right_label", "OPTIMIZED"))[:14].upper(), font=lbl_f, fill=(*accent, 255))
+        big_f = _load_font(54, bold=True)
+        g.text((1240, 560), str(cd.get("left_val", ""))[:10], font=big_f, fill=(244, 63, 94, 240))
+        g.text((1540, 560), str(cd.get("right_val", ""))[:10], font=big_f, fill=(*accent, 255))
+    elif ctype == "stat" and cd.get("big_number"):
+        big_f = _load_font(124, bold=True)
+        num_str = str(cd["big_number"])[:10]
+        nb = g.textbbox((0, 0), num_str, font=big_f)
+        nx = 1495 - (nb[2] - nb[0]) // 2
+        g.text((nx, 440), num_str, font=big_f, fill=(*accent, 255))
+        cap = textwrap.wrap(str(cd.get("caption", "")), width=28)[:2]
+        for ci, cline in enumerate(cap):
+            cb = g.textbbox((0, 0), cline, font=title_f)
+            g.text((1495 - (cb[2] - cb[0]) // 2, 650 + ci * 42), cline, font=title_f, fill=(226, 232, 240, 230))
+    else:
+        pts = [(1230 + i * 70, int(780 - (i ** 1.72) * 13)) for i in range(9)]
+        g.line([(1220, 790), (1790, 790)], fill=(255, 255, 255, 90), width=3)
         g.line(pts, fill=(*accent, 235), width=10)
         for px, py in pts[::2]:
             g.ellipse([(px - 11, py - 11), (px + 11, py + 11)], fill=(255, 255, 255, 240), outline=(*accent, 255), width=4)
-    elif mode == 1:
-        # 5-bar comparative chart
-        bars = [160, 240, 210, 320, 410]
-        base_y = 820
-        for i, bh in enumerate(bars):
-            bx0 = 1240 + i * 112
-            g.rounded_rectangle([(bx0, base_y - bh), (bx0 + 74, base_y)], radius=14, fill=(*accent, min(255, 95 + i * 38)))
-        g.line([(1210, base_y + 4), (1800, base_y + 4)], fill=(255, 255, 255, 110), width=3)
-    else:
-        # Two-pillar contrast cards (Risk vs Buffer / Short-Term vs Long-Term)
-        g.rounded_rectangle([(1230, 350), (1500, 820)], radius=24, fill=(255, 255, 255, 16), outline=(255, 255, 255, 55), width=2)
-        g.rounded_rectangle([(1530, 350), (1800, 820)], radius=24, fill=(*accent, 34), outline=(*accent, 210), width=3)
-        lbl_f = _load_font(28, bold=True)
-        g.text((1275, 395), "NO SYSTEM", font=lbl_f, fill=(203, 213, 225, 210))
-        g.text((1575, 395), "WITH SYSTEM", font=lbl_f, fill=(*accent, 255))
-        g.rounded_rectangle([(1275, 620), (1455, 760)], radius=14, fill=(244, 63, 94, 150))
-        g.rounded_rectangle([(1575, 480), (1755, 760)], radius=14, fill=(*accent, 220))
 
-    # Bottom progress bar
     bar_w = VIDEO_WIDTH - 240
     g.rounded_rectangle([(120, 960), (120 + bar_w, 972)], radius=6, fill=(255, 255, 255, 40))
     g.rounded_rectangle([(120, 960), (120 + int(bar_w * (scene_idx + 1) / total_scenes), 972)], radius=6, fill=(*accent, 255))
@@ -1586,7 +1643,8 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
             if bt["is_card"] or not pix_pool:
                 card_png = work_dir / f"card_{idx:03d}.png"
                 create_widescreen_chapter_slide(
-                    bt["ch_idx"], len(scenes), pillar, bt["chapter_title"], bt["headline"], card_png, channel_name
+                    bt["ch_idx"], len(scenes), pillar, bt["chapter_title"], bt["headline"], card_png, channel_name,
+                    chart_data=scenes[bt["ch_idx"]].get("chart_data"),
                 )
                 frames = max(int(math.ceil(clip_len * VIDEO_FPS)), 24)
                 vf_card = (
