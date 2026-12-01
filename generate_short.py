@@ -1233,14 +1233,14 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
     import base64 as _b64
     prompt_txt = (
         f"You are the final Visual QA Director for FBE Brief (Finance, Business & Economics YouTube channel). "
-        f"Video title: '{script.get('title', '')}'. Inspect these 3 frames from the finished MP4. "
+        f"Video title: '{script.get('title', '')}'. Inspect these 5 frames sampled across the finished MP4. "
         'Reply ONLY valid JSON: {"pass": true, "reason": "ok"}. '
         f"Set pass=false ONLY for severe defects: bizarre off-topic imagery (like viruses, medical cells, cartoons, animals), "
         f"solid black/corrupted frames, or completely unreadable garbled text."
     )
 
     frame_b64s: List[str] = []
-    for idx, frac in enumerate((0.18, 0.50, 0.82)):
+    for idx, frac in enumerate((0.12, 0.31, 0.50, 0.69, 0.88)):
         frame_jpg = work_dir / f"qa_frame_{idx}.jpg"
         ts = max(0.5, min(duration - 0.5, duration * frac))
         try:
@@ -1350,7 +1350,7 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
     RUN_TRACE["second_mind_vision"] = {
         "status": f"EXECUTED_PASS ({used_vision_model})",
         "frames_sent": len(frame_b64s),
-        "reason": str(verdict.get("reason", "3 frames verified clean")),
+        "reason": str(verdict.get("reason", "5 frames verified clean")),
     }
     print(f"      [2nd Mind] Visual frame inspection PASSED ({used_vision_model}).")
     return True
@@ -1557,6 +1557,13 @@ def generate_voiceover(scenes: List[dict], work_dir: Path) -> Tuple[Path, Option
     scene_durations = exact_durs if len(exact_durs) == len(scenes) else compute_synced_scene_durations(scenes, word_timings, duration)
     ass_path = None
     srt_path = None
+    # Scale/clamp subtitle timestamps strictly within actual rendered audio duration
+    if word_timings and duration > 0.5:
+        max_wt = max(w["end"] for w in word_timings)
+        scale_f = (duration - 0.10) / max_wt if max_wt > duration - 0.05 else 1.0
+        for w in word_timings:
+            w["start"] = round(min(duration - 0.15, w["start"] * scale_f), 3)
+            w["end"] = round(min(duration - 0.05, max(w["start"] + 0.05, w["end"] * scale_f)), 3)
     if IS_LONG_FORM:
         srt_path = OUTPUT_DIR / "subtitles.srt"
         build_srt_subtitles(word_timings, srt_path)
