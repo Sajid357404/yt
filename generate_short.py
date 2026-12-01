@@ -31,7 +31,7 @@ import wave
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import edge_tts
 import requests
@@ -46,6 +46,13 @@ try:
     HAS_EXCELLENCE_MODULES = True
 except ImportError:
     HAS_EXCELLENCE_MODULES = False
+
+RUN_TRACE: Dict[str, Any] = {
+    "script_attempts": [],
+    "script_winner": "",
+    "second_mind_script": {"status": "NOT_RUN", "provider": "", "changes": []},
+    "second_mind_vision": {"status": "NOT_RUN", "frames_sent": 0, "reason": ""},
+}
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -766,13 +773,17 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) ->
                 )
                 if resp.status_code != 200 or not resp.text.strip():
                     print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:180]}")
+                    RUN_TRACE["script_attempts"].append({"model": model_id, "try": attempt + 1, "result": f"HTTP {resp.status_code}", "detail": resp.text[:120]})
                     continue
                 parts = resp.json()["candidates"][0]["content"]["parts"]
                 text = "".join(pt.get("text", "") for pt in parts if not pt.get("thought"))
                 parsed = _extract_json_object(text)
                 if parsed:
                     parsed["_ai_model"] = model_id
+                    RUN_TRACE["script_attempts"].append({"model": model_id, "try": attempt + 1, "result": "OK"})
+                    RUN_TRACE["script_winner"] = model_id
                     return parsed
+                RUN_TRACE["script_attempts"].append({"model": model_id, "try": attempt + 1, "result": "JSON_PARSE_FAIL"})
             except Exception as exc:
                 print(f"      Gemini {model_id} failed ({exc}); trying next...")
     return None
@@ -809,8 +820,14 @@ def _call_github_models_json(system_msg: str, user_msg: str, max_tokens: int = 3
             )
             if resp.status_code != 200 or not resp.text.strip():
                 print(f"      HTTP {resp.status_code} from {model_id}: {resp.text[:160]}")
+                RUN_TRACE["script_attempts"].append({"model": model_id, "result": f"HTTP {resp.status_code}", "detail": resp.text[:120]})
                 continue
-            return _extract_json_object(resp.json()["choices"][0]["message"]["content"])
+            parsed_gh = _extract_json_object(resp.json()["choices"][0]["message"]["content"])
+            if parsed_gh:
+                parsed_gh["_ai_model"] = model_id
+                RUN_TRACE["script_attempts"].append({"model": model_id, "result": "OK"})
+                RUN_TRACE["script_winner"] = model_id
+                return parsed_gh
         except Exception as exc:
             print(f"      Model {model_id} failed ({exc}); trying next...")
     return None
@@ -1181,11 +1198,14 @@ Return ONLY valid JSON:
 
     audit = _call_critic_ai_json(sys_msg, user_msg, max_tokens=900)
     if not isinstance(audit, dict):
+        RUN_TRACE["second_mind_script"] = {"status": "SKIPPED_API_UNAVAILABLE", "provider": "none", "changes": []}
         return script
+    sm_changes = []
 
     fixed_title = str(audit.get("fixed_title") or "").strip()
     if fixed_title and 12 <= len(fixed_title) <= 72:
         print(f"      [2nd Mind] Polished title -> {fixed_title}")
+        sm_changes.append(f"title -> {fixed_title}")
         script["title"] = fixed_title
 
     fixed_q = audit.get("fixed_queries")
@@ -1194,11 +1214,13 @@ Return ONLY valid JSON:
             try:
                 idx = int(k)
                 if 0 <= idx < len(script["scenes"]) and isinstance(v, str) and v.strip():
+                    sm_changes.append(f"scene[{idx}].query -> {v.strip()}")
                     script["scenes"][idx]["visual_query"] = v.strip()
             except Exception:
                 pass
     if audit.get("notes"):
         print(f"      [2nd Mind] Script audit notes: {'; '.join(str(x) for x in audit['notes'][:3])}")
+    RUN_TRACE["second_mind_script"] = {"status": "EXECUTED", "provider": "github-models/gemini", "changes": sm_changes[:6]}
     return script
 
 
@@ -1208,6 +1230,7 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
     if qa_block_file.exists():
         qa_block_file.unlink()
     if not GEMINI_API_KEY or not output_mp4.exists() or duration <= 2.0:
+        RUN_TRACE["second_mind_vision"] = {"status": "SKIPPED_NO_KEY_OR_MP4", "frames_sent": 0, "reason": "Missing GEMINI_API_KEY or MP4"}
         return True
 
     import base64 as _b64
@@ -1248,6 +1271,7 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
             timeout=45,
         )
         if resp.status_code != 200:
+            RUN_TRACE["second_mind_vision"] = {"status": f"SKIPPED_HTTP_{resp.status_code}", "frames_sent": len(parts) - 1, "reason": resp.text[:120]}
             return True
         txt = "".join(p.get("text", "") for p in resp.json()["candidates"][0]["content"]["parts"])
         verdict = _extract_json_object(txt)
@@ -1259,7 +1283,9 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
             if gh_sum:
                 with open(gh_sum, "a", encoding="utf-8") as f:
                     f.write(f"\n> ⚠️ **2nd Mind Visual QA Blocked Upload:** {reason}\n")
+            RUN_TRACE["second_mind_vision"] = {"status": "EXECUTED_BLOCKED", "frames_sent": len(parts) - 1, "reason": reason}
             return False
+        RUN_TRACE["second_mind_vision"] = {"status": "EXECUTED_PASS", "frames_sent": len(parts) - 1, "reason": "3 frames verified clean"}
         print("      [2nd Mind] Visual frame inspection PASSED.")
     except Exception as exc:
         print(f"      [2nd Mind] Vision check skipped ({exc}); proceeding.")
@@ -2713,8 +2739,30 @@ def main() -> int:
         "title": script["title"],
         "video_format": VIDEO_FORMAT,
         "final_approval": final_approval,
+        "trace": RUN_TRACE,
         "stages": stages,
     }
+    diag_lines = [
+        f"## 🩺 FBE Brief Black-Box Diagnostics — {script['title']}",
+        f"- **Final Publication Gate:** `{'APPROVED' if final_approval else 'BLOCKED'}`",
+        f"- **Script AI Winner:** `{RUN_TRACE.get('script_winner') or 'FALLBACK'}` (Fallback used: `{used_fallback}`)",
+        f"- **AI Attempts Log:** `{json.dumps(RUN_TRACE.get('script_attempts', []))}`",
+        f"- **2nd Mind (Script Critic):** `{RUN_TRACE['second_mind_script'].get('status')}` | Changes: `{RUN_TRACE['second_mind_script'].get('changes')}`",
+        f"- **2nd Mind (Vision QA):** `{RUN_TRACE['second_mind_vision'].get('status')}` (Frames: {RUN_TRACE['second_mind_vision'].get('frames_sent')}) — {RUN_TRACE['second_mind_vision'].get('reason')}",
+        "",
+        "| Stage | Status | Details |",
+        "| :--- | :--- | :--- |",
+    ]
+    for st_name, st_val in stages.items():
+        st_status = st_val.get("status", "UNKNOWN") if isinstance(st_val, dict) else str(st_val)
+        st_brief = json.dumps({k: v for k, v in st_val.items() if k != "status"}, default=str)[:140] if isinstance(st_val, dict) else ""
+        diag_lines.append(f"| `{st_name}` | **{st_status}** | `{st_brief}` |")
+    diag_md = "\n".join(diag_lines) + "\n"
+    (OUTPUT_DIR / "run_diagnostics.md").write_text(diag_md, encoding="utf-8")
+    gh_sum_diag = os.getenv("GITHUB_STEP_SUMMARY")
+    if gh_sum_diag:
+        with open(gh_sum_diag, "a", encoding="utf-8") as f:
+            f.write("\n" + diag_md)
     if HAS_EXCELLENCE_MODULES:
         atomic_write_json(OUTPUT_DIR / "publication_gate.json", gate_payload, keep_backup=False)
         update_system_health_report(
