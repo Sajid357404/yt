@@ -1515,7 +1515,7 @@ async def _synthesize_edge_tts(scenes_or_text, voice: str, audio_path: Path, wor
         lst = work_dir / "tts_concat.txt"
         lst.write_text("\n".join(f"file '{p.resolve()}'" for p in chunk_mp3s) + "\n", encoding="utf-8")
         subprocess.run(
-            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(audio_path)],
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "192k", str(audio_path)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
     return all_timings, exact_durs
@@ -2167,7 +2167,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                     [
                         "ffmpeg", "-y", "-i", str(card_png), "-vf", vf_card,
                         "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast",
-                        "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(norm),
+                        "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(norm),
                     ],
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                 )
@@ -2187,9 +2187,9 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 )
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
+                        "ffmpeg", "-y", "-fflags", "+genpts", "-stream_loop", "-1", "-i", str(raw),
                         "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
-                        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-c:v", "libx264", "-preset", "veryfast", "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p",
                         "-video_track_timescale", "90000", str(norm),
                     ],
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
@@ -2216,7 +2216,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 subprocess.run(
                     [
                         "ffmpeg", "-y", "-i", str(card_png), "-vf", vf_card,
-                        "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p",
                         "-video_track_timescale", "90000", str(norm),
                     ],
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
@@ -2231,9 +2231,9 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 )
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
+                        "ffmpeg", "-y", "-fflags", "+genpts", "-stream_loop", "-1", "-i", str(raw),
                         "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
-                        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-c:v", "libx264", "-preset", "veryfast", "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p",
                         "-video_track_timescale", "90000", str(norm),
                     ],
                     check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
@@ -2269,7 +2269,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 [
                     "ffmpeg", "-y", "-i", str(src_img), "-vf", vf,
                     "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast",
-                    "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
+                    "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
                 ],
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
@@ -2289,7 +2289,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(card_png), "-vf", vf,
-                "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
+                "-t", f"{clip_len:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(clip_mp4),
             ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
@@ -2312,11 +2312,17 @@ def render_final_video(
     if len(normalized_clips) == 1:
         shutil.copy(normalized_clips[0], merged_video)
     elif len(normalized_clips) > 14:
-        # High-beat Long-Form path: clips already have smooth fade-in/out; concat -c copy never OOMs!
+        # High-beat Long-Form path: concat demuxer with strict CFR 30fps re-encode prevents fast/slow timebase drift!
         c_list = work_dir / "long_concat.txt"
         c_list.write_text("\n".join(f"file '{p.resolve()}'" for p in normalized_clips) + "\n", encoding="utf-8")
         subprocess.run(
-            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(c_list), "-c", "copy", str(merged_video)],
+            [
+                "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(c_list),
+                "-vf", f"fps={VIDEO_FPS},setpts=PTS-STARTPTS",
+                "-r", str(VIDEO_FPS), "-vsync", "cfr",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+                str(merged_video),
+            ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
     else:
@@ -2334,7 +2340,7 @@ def render_final_video(
         subprocess.run(
             [
                 "ffmpeg", "-y", *cmd_inputs, "-filter_complex", ";".join(filter_parts),
-                "-map", "[vout]", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(merged_video),
+                "-map", "[vout]", "-r", str(VIDEO_FPS), "-vsync", "cfr", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(merged_video),
             ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
