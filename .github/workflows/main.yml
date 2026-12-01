@@ -116,7 +116,17 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add history.json
+            [ -f analytics_history.json ] && git add analytics_history.json || true
             git diff --staged --quiet || git commit -m "chore: log generated video in history.json"
             git pull --rebase --autostash origin main
             git push
           fi
+
+      - name: Send Black-Box Diagnostics Email
+        if: always()
+        continue-on-error: true
+        env:
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OUTPUT_DIR: output
+        run: python send_diagnostics_email.py
