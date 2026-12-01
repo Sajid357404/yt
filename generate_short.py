@@ -742,33 +742,39 @@ def _extract_json_object(raw_text: str) -> dict:
 def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) -> Optional[dict]:
     if not GEMINI_API_KEY:
         return None
-    for model_id in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
-        try:
-            print(f"[2/6] Calling Gemini API ({model_id})...")
-            resp = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent",
-                params={"key": GEMINI_API_KEY},
-                headers={"Content-Type": "application/json"},
-                json={
-                    "system_instruction": {"parts": [{"text": system_msg}]},
-                    "contents": [{"parts": [{"text": user_msg}]}],
-                    "generationConfig": {
-                        "temperature": 0.8,
-                        "maxOutputTokens": max(max_tokens, 8192),
-                        "responseMimeType": "application/json",
-                        **({"thinkingConfig": {"thinkingBudget": 0}} if "2.5-flash" in model_id and "lite" not in model_id else {}),
+    for model_id in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+        for attempt in range(2):
+            try:
+                print(f"[2/6] Calling Gemini API ({model_id}, try {attempt + 1})...")
+                gen_cfg = {
+                    "temperature": 0.8,
+                    "maxOutputTokens": max(max_tokens, 8192),
+                    "responseMimeType": "application/json",
+                }
+                if model_id == "gemini-2.5-flash" and attempt == 0:
+                    gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+                resp = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent",
+                    params={"key": GEMINI_API_KEY},
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "system_instruction": {"parts": [{"text": system_msg}]},
+                        "contents": [{"parts": [{"text": user_msg}]}],
+                        "generationConfig": gen_cfg,
                     },
-                },
-                timeout=90,
-            )
-            if resp.status_code != 200 or not resp.text.strip():
-                print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:160]}")
-                continue
-            parts = resp.json()["candidates"][0]["content"]["parts"]
-            text = "".join(pt.get("text", "") for pt in parts if not pt.get("thought"))
-            return _extract_json_object(text)
-        except Exception as exc:
-            print(f"      Gemini {model_id} failed ({exc}); trying next...")
+                    timeout=90,
+                )
+                if resp.status_code != 200 or not resp.text.strip():
+                    print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:180]}")
+                    continue
+                parts = resp.json()["candidates"][0]["content"]["parts"]
+                text = "".join(pt.get("text", "") for pt in parts if not pt.get("thought"))
+                parsed = _extract_json_object(text)
+                if parsed:
+                    parsed["_ai_model"] = model_id
+                    return parsed
+            except Exception as exc:
+                print(f"      Gemini {model_id} failed ({exc}); trying next...")
     return None
 
 
@@ -944,6 +950,7 @@ def _fallback_long_script(research: dict) -> dict:
             "composition": "Rule-of-thirds split: bold text left, visual focal graphic right",
         },
         "scenes": chapters,
+        "_is_fallback": True,
     }
 
 
@@ -996,6 +1003,7 @@ def _fallback_short_script(research: dict, story_format: str) -> dict:
         "pinned_comment": f"What stands out most to you about {clean_title}?",
         "thumbnail": {"text": clean_title[:22].upper(), "visual_concept": "Dark editorial finance graphic", "main_subject": "Bold 3-word hook", "composition": "Centered upper-third mobile layout"},
         "scenes": scenes,
+        "_is_fallback": True,
     }
 
 
@@ -1042,10 +1050,12 @@ STRICT RULES:
 - Include concrete math examples, real-world comparisons, and practical takeaways grounded in the notes or indisputable math.
 - NEVER invent fake statistics, fake studies, or fake quotes not in the research notes.
 - Educational only — never personalized investment advice.
-- For EACH chapter, also provide a `chart_data` object grounded in that chapter's real numbers or clear concept comparison so we render a custom on-screen data graphic instead of generic stock visuals:
+- For EACH chapter, provide a creative `chart_data` object — NEVER repeat the same `type` in consecutive chapters! Rotate across all 5 visual styles:
+  * type "artwork": {{"type":"artwork","title":"Visual Scene","prompt":"Vivid editorial 3D illustration of the exact concept in this chapter, moody dark cinematic lighting, text-free"}}
+  * type "flow": {{"type":"flow","title":"How It Works","steps":["1. Trigger Event","2. Chain Reaction","3. Final Impact"]}} (3 concise steps, max 24 chars each)
   * type "bars": {{"type":"bars","title":"Short Chart Title","items":[{{"label":"Label1","value":40,"display":"40%"}},{{"label":"Label2","value":85,"display":"85%"}}]}} (2 to 4 items)
-  * OR type "compare": {{"type":"compare","title":"Comparison Title","left_label":"Option A","left_val":"$1,200","right_label":"Option B","right_val":"$4,800"}}
-  * OR type "stat": {{"type":"stat","title":"Key Metric","big_number":"3.4x","caption":"Short 5-word explanation"}}
+  * type "compare": {{"type":"compare","title":"Comparison Title","left_label":"Option A","left_val":"$1,200","right_label":"Option B","right_val":"$4,800"}}
+  * type "stat": {{"type":"stat","title":"Key Metric","big_number":"3.4x","caption":"Short 5-word explanation"}}
 - Provide 3 to 5 hashtags (do NOT include #Shorts) and 8 to 12 SEO YouTube tags.
 
 Return ONLY valid JSON:
@@ -1550,6 +1560,45 @@ def _load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
+def _generate_chapter_artwork(prompt: str, visual_query: str = "finance") -> Optional[Image.Image]:
+    """Generates a custom editorial illustration via Gemini Image API (or Pixabay photo fallback) for creative chapter cards."""
+    if GEMINI_API_KEY and prompt:
+        try:
+            r = requests.post(
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+                headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
+                json={"contents": [{"parts": [{"text": f"{prompt}. Dark obsidian & emerald editorial magazine style, dramatic lighting, strictly text-free, no letters, no watermarks."}]}]},
+                timeout=35,
+            )
+            if r.status_code == 200:
+                for pt in r.json().get("candidates", [{}])[0].get("content", {}).get("parts", []):
+                    b64 = (pt.get("inlineData") or {}).get("data")
+                    if b64:
+                        from io import BytesIO
+                        return Image.open(BytesIO(base64.b64decode(b64))).convert("RGB")
+        except Exception:
+            pass
+    if PIXABAY_API_KEY:
+        try:
+            rp = requests.get(
+                "https://pixabay.com/api/",
+                params={"key": PIXABAY_API_KEY, "q": visual_query or "stock market", "image_type": "photo", "per_page": 10, "safesearch": "true"},
+                timeout=15,
+            )
+            if rp.status_code == 200:
+                hits = [h for h in rp.json().get("hits", []) if _is_valid_pixabay_hit(h)]
+                if hits:
+                    u = random.choice(hits[:5]).get("largeImageURL")
+                    if u:
+                        from io import BytesIO
+                        ir = requests.get(u, timeout=15)
+                        if ir.status_code == 200:
+                            return Image.open(BytesIO(ir.content)).convert("RGB")
+        except Exception:
+            pass
+    return None
+
+
 def create_widescreen_chapter_slide(
     scene_idx: int,
     total_scenes: int,
@@ -1603,16 +1652,52 @@ def create_widescreen_chapter_slide(
 
     # Right-side data panel container
     g.rounded_rectangle([(1170, 260), (1820, 860)], radius=28, fill=(8, 15, 28, 215), outline=(*accent, 140), width=2)
-    title_f = _load_font(30, bold=True)
-    val_f = _load_font(34, bold=True)
-    lbl_f = _load_font(24, bold=False)
+    title_f = _load_font(24, bold=True)
+    val_f = _load_font(32, bold=True)
+    lbl_f = _load_font(22, bold=False)
 
     cd = chart_data if isinstance(chart_data, dict) else {}
     ctype = str(cd.get("type", "")).lower()
-    ctitle = str(cd.get("title", chapter_title))[:34].upper()
-    g.text((1215, 295), ctitle, font=title_f, fill=(226, 232, 240, 235))
+    ctitle = _trim_words(str(cd.get("title", chapter_title)).upper(), 28)
+    while g.textbbox((0, 0), ctitle, font=title_f)[2] > 565 and len(ctitle) > 10:
+        ctitle = ctitle[:-2].rstrip() + "…"
+    g.text((1210, 298), ctitle, font=title_f, fill=(226, 232, 240, 235))
 
-    if ctype == "bars" and isinstance(cd.get("items"), list) and len(cd["items"]) >= 2:
+    if ctype == "artwork":
+        art_img = _generate_chapter_artwork(str(cd.get("prompt") or headline), visual_query=str(cd.get("visual_query") or headline))
+        if art_img is not None:
+            # Fit & center-crop artwork into right magazine frame (1195, 360) -> (1795, 835)
+            fw, fh = 600, 475
+            aw, ah = art_img.size
+            scale = max(fw / max(1, aw), fh / max(1, ah))
+            resized = art_img.resize((int(aw * scale), int(ah * scale)), Image.Resampling.LANCZOS)
+            left = (resized.width - fw) // 2
+            top = (resized.height - fh) // 2
+            cropped = resized.crop((left, top, left + fw, top + fh)).convert("RGBA")
+            # Rounded mask
+            mask = Image.new("L", (fw, fh), 0)
+            ImageDraw.Draw(mask).rounded_rectangle([(0, 0), (fw, fh)], radius=20, fill=255)
+            ov.paste(cropped, (1195, 360), mask)
+            g.rounded_rectangle([(1195, 360), (1795, 835)], radius=20, outline=(*accent, 200), width=3)
+        else:
+            ctype = "flow"
+
+    if ctype == "flow":
+        steps = cd.get("steps") if isinstance(cd.get("steps"), list) and len(cd["steps"]) >= 2 else [
+            "1. Hidden Incentive", "2. Structural Pressure", "3. Market Impact"
+        ]
+        steps = [str(s)[:28] for s in steps[:3]]
+        step_f = _load_font(28, bold=True)
+        for si, stxt in enumerate(steps):
+            y0 = 385 + si * 150
+            g.rounded_rectangle([(1215, y0), (1775, y0 + 102)], radius=18, fill=(15, 25, 44, 235), outline=(*accent, 190 if si == len(steps) - 1 else 115), width=2)
+            g.ellipse([(1240, y0 + 28), (1286, y0 + 74)], fill=(*accent, 235))
+            g.text((1254, y0 + 35), str(si + 1), font=_load_font(26, True), fill=(8, 15, 28, 255))
+            g.text((1310, y0 + 35), stxt, font=step_f, fill=(248, 250, 252, 255))
+            if si < len(steps) - 1:
+                g.line([(1495, y0 + 104), (1495, y0 + 144)], fill=(*accent, 220), width=4)
+                g.polygon([(1484, y0 + 134), (1506, y0 + 134), (1495, y0 + 148)], fill=(*accent, 220))
+    elif ctype == "bars" and isinstance(cd.get("items"), list) and len(cd["items"]) >= 2:
         items = cd["items"][:4]
         vals = [max(1.0, float(it.get("value", 10) or 10)) for it in items]
         max_v = max(vals) or 1.0
@@ -1648,11 +1733,28 @@ def create_widescreen_chapter_slide(
             cb = g.textbbox((0, 0), cline, font=title_f)
             g.text((1495 - (cb[2] - cb[0]) // 2, 650 + ci * 42), cline, font=title_f, fill=(226, 232, 240, 230))
     else:
-        pts = [(1230 + i * 70, int(780 - (i ** 1.72) * 13)) for i in range(9)]
-        g.line([(1220, 790), (1790, 790)], fill=(255, 255, 255, 90), width=3)
-        g.line(pts, fill=(*accent, 235), width=10)
-        for px, py in pts[::2]:
-            g.ellipse([(px - 11, py - 11), (px + 11, py + 11)], fill=(255, 255, 255, 240), outline=(*accent, 255), width=4)
+        # Rotate 3 distinct clean visuals kept strictly below y=390 so they NEVER overlap the card title
+        vmode = scene_idx % 3
+        if vmode == 0:
+            pts = [(1230 + i * 68, int(790 - (i ** 1.65) * 11)) for i in range(9)]
+            g.line([(1215, 800), (1785, 800)], fill=(255, 255, 255, 90), width=3)
+            g.line(pts, fill=(*accent, 235), width=9)
+            for px, py in pts[::2]:
+                g.ellipse([(px - 10, py - 10), (px + 10, py + 10)], fill=(255, 255, 255, 240), outline=(*accent, 255), width=4)
+        elif vmode == 1:
+            bars = [130, 210, 175, 285, 360]
+            base_y = 800
+            for i, bh in enumerate(bars):
+                bx0 = 1230 + i * 110
+                g.rounded_rectangle([(bx0, base_y - bh), (bx0 + 72, base_y)], radius=14, fill=(*accent, min(255, 110 + i * 36)))
+            g.line([(1210, base_y + 4), (1785, base_y + 4)], fill=(255, 255, 255, 95), width=3)
+        else:
+            g.rounded_rectangle([(1210, 390), (1480, 810)], radius=20, fill=(255, 255, 255, 16), outline=(255, 255, 255, 65), width=2)
+            g.rounded_rectangle([(1510, 390), (1780, 810)], radius=20, fill=(*accent, 34), outline=(*accent, 215), width=3)
+            g.text((1245, 430), "SHORT-TERM", font=lbl_f, fill=(203, 213, 225, 220))
+            g.text((1545, 430), "LONG-TERM", font=lbl_f, fill=(*accent, 255))
+            g.rounded_rectangle([(1250, 620), (1440, 765)], radius=14, fill=(244, 63, 94, 170))
+            g.rounded_rectangle([(1550, 500), (1740, 765)], radius=14, fill=(*accent, 225))
 
     bar_w = VIDEO_WIDTH - 240
     g.rounded_rectangle([(120, 960), (120 + bar_w, 972)], radius=6, fill=(255, 255, 255, 40))
@@ -1913,13 +2015,16 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
         if PIXABAY_API_KEY:
             print(f"[4/6] Building {len(beats)} fast-paced 16:9 documentary beats (B-roll + infographic cards)...")
             used_ids = {x.replace("pixvid:", "") for x in (used_media or set())}
-            for q in ("finance", "stock market", "business office", "city skyline", "money cash", "economy"):
+            lf_queries = ["stock market graph", "city skyline night", "gold bars", "dollar bills cash", "digital data network", "wall street", "economy trade", "banking finance"]
+            random.shuffle(lf_queries)
+            for q in lf_queries:
                 if len(pix_pool) >= 12:
                     break
                 try:
+                    pg = random.randint(1, 4)
                     resp = requests.get(
                         "https://pixabay.com/api/videos/",
-                        params={"key": PIXABAY_API_KEY, "q": q, "per_page": 15, "safesearch": "true"},
+                        params={"key": PIXABAY_API_KEY, "q": q, "per_page": 20, "page": pg, "safesearch": "true"},
                         timeout=20,
                     )
                     if resp.status_code != 200:
@@ -2527,9 +2632,18 @@ def main() -> int:
         stages["FINANCIAL_VERIFICATION"] = {"status": "SKIP"}
 
     # Stage 4: DUAL-AI AUDIT & ORIGINALITY CHECK
+    used_fallback = bool(script.get("_is_fallback", False))
+    ai_model_used = str(script.get("_ai_model") or ("FALLBACK" if used_fallback else "github-models"))
     script = second_mind_script_audit(script, research)
     orig_res = check_script_originality(script, history) if HAS_EXCELLENCE_MODULES else {"passed": True}
-    stages["DUAL_AI_AUDIT"] = {"status": "PASS", "originality_passed": orig_res.get("passed", True)}
+    orig_ok = bool(orig_res.get("passed", True))
+    stages["DUAL_AI_AUDIT"] = {
+        "status": "PASS" if (orig_ok and not used_fallback) else "FAIL",
+        "ai_model_used": ai_model_used,
+        "used_fallback": used_fallback,
+        "originality_passed": orig_ok,
+        "originality_details": orig_res,
+    }
 
     full_narration = " ".join(s["narration_segment"].strip() for s in script["scenes"])
     qa_approved = False
@@ -2588,7 +2702,7 @@ def main() -> int:
             stages["THUMBNAIL_VALIDATION"] = {"status": "PASS" if thumb_ok else "FAIL"}
 
     # Stage 9: FINAL PUBLICATION APPROVAL
-    final_approval = bool(fact_ok and qa_approved and thumb_ok and vision_ok)
+    final_approval = bool((not used_fallback) and orig_ok and fact_ok and qa_approved and thumb_ok and vision_ok)
     stages["FINAL_PUBLICATION_APPROVAL"] = {"status": "PASS" if final_approval else "BLOCKED", "approved": final_approval}
     qa_block_file = OUTPUT_DIR / ".qa_blocked"
     if not final_approval and not qa_block_file.exists():
