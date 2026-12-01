@@ -246,5 +246,50 @@ class TestFinanceEngineExcellence(unittest.TestCase):
                 self.assertIn("[FBE Brief] APPROVED", msg["Subject"])
                 self.assertEqual(sde.main(), 0)
 
+
+    def test_17_mixed_fps_cfr_sync_normalization(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            c24 = td / "c24.mp4"
+            c60 = td / "c60.mp4"
+            n1 = td / "n1.mp4"
+            n2 = td / "n2.mp4"
+            merged = td / "merged.mp4"
+            subprocess.check_call(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc=s=640x360:r=24:d=2", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(c24)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.check_call(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc=s=640x360:r=60:d=2", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(c60)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            for src, dst in ((c24, n1), (c60, n2)):
+                subprocess.check_call(["ffmpeg", "-y", "-fflags", "+genpts", "-stream_loop", "-1", "-i", str(src), "-t", "2.000", "-vf", "fps=30,setpts=PTS-STARTPTS", "-r", "30", "-vsync", "cfr", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", str(dst)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            lst = td / "list.txt"
+            lst.write_text(f"file '{n1.resolve()}'\nfile '{n2.resolve()}'\n", encoding="utf-8")
+            subprocess.check_call(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", "fps=30,setpts=PTS-STARTPTS", "-r", "30", "-vsync", "cfr", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(merged)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(merged)], text=True).strip())
+            self.assertAlmostEqual(dur, 4.0, delta=0.25)
+
+
+    def test_18_unverified_claim_threshold_blocks_publication(self):
+        research = {"source_label": "CNBC", "source_url": "https://www.cnbc.com", "raw_notes": "Short brief about Treasury markets."}
+        script = {
+            "title": "Treasury Yield Shifts",
+            "scenes": [
+                {"narration_segment": f"Claim {i}: In 202{i%5}, bank reserves moved by {10+i}% across ${100+i} billion in bonds."}
+                for i in range(6)
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            rep = fc.verify_script_claims(script, research, Path(td), allow_live_api=False)
+            self.assertFalse(rep["passed"])
+            self.assertTrue(any("unverified" in x.lower() for x in rep["critical_issues"]))
+
+
+    def test_19_gemini_429_switches_model_immediately(self):
+        import generate_short as gs_mod
+        m429 = MagicMock(status_code=429, text='{"error":{"code":429,"message":"quota exceeded"}}')
+        m200 = MagicMock(status_code=200, text='{"ok":true}')
+        m200.json.return_value = {"candidates": [{"content": {"parts": [{"text": "{\"ok\": true}"}]}}]}
+        with patch.object(gs_mod, "GEMINI_API_KEY", "test-key"),              patch("generate_short.requests.post", side_effect=[m429, m200]) as mock_post:
+            res = gs_mod._call_gemini_json("sys", "usr")
+            self.assertEqual(mock_post.call_count, 2)
+            self.assertEqual(res.get("_ai_model"), "gemini-3.5-flash-lite")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

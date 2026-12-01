@@ -26,6 +26,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import textwrap
 import wave
 import xml.etree.ElementTree as ET
@@ -771,6 +772,11 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) ->
                 if resp.status_code != 200 or not resp.text.strip():
                     print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:180]}")
                     RUN_TRACE["script_attempts"].append({"model": model_id, "try": attempt + 1, "result": f"HTTP {resp.status_code}", "detail": resp.text[:120]})
+                    if resp.status_code in (400, 401, 403, 404, 429):
+                        # Quota/rate-limit or model unavailable: switch immediately to next model instead of wasting retries
+                        break
+                    if resp.status_code in (500, 502, 503, 504) and attempt == 0:
+                        time.sleep(2.0)
                     continue
                 parts = resp.json()["candidates"][0]["content"]["parts"]
                 text = "".join(pt.get("text", "") for pt in parts if not pt.get("thought"))
@@ -2804,24 +2810,38 @@ def main() -> int:
             stages["VIDEO_QUALITY_INSPECTION"] = {"status": "PASS" if vision_ok else "FAIL"}
             stages["THUMBNAIL_VALIDATION"] = {"status": "PASS" if thumb_ok else "FAIL"}
 
-    # Stage 9: FINAL PUBLICATION APPROVAL
-    final_approval = bool((not used_fallback) and orig_ok and fact_ok and qa_approved and thumb_ok and vision_ok)
-    stages["FINAL_PUBLICATION_APPROVAL"] = {"status": "PASS" if final_approval else "BLOCKED", "approved": final_approval}
+    # Stage 9: SEPARATE PRODUCTION APPROVAL & FACTUAL APPROVAL -> FINAL PUBLICATION APPROVAL
+    production_approval = bool((not used_fallback) and orig_ok and qa_approved and thumb_ok and vision_ok)
+    factual_approval = bool(fact_ok)
+    final_approval = bool(production_approval and factual_approval)
+    stages["FINAL_PUBLICATION_APPROVAL"] = {
+        "status": "PASS" if final_approval else "BLOCKED",
+        "production_approval": production_approval,
+        "factual_approval": factual_approval,
+        "approved": final_approval,
+    }
     qa_block_file = OUTPUT_DIR / ".qa_blocked"
     if not final_approval and not qa_block_file.exists():
-        qa_block_file.write_text("Blocked by Final Publication Approval gate (see quality_report.json / fact_check_report.json).", encoding="utf-8")
+        reason_parts = []
+        if not production_approval:
+            reason_parts.append("production_approval=False")
+        if not factual_approval:
+            reason_parts.append("factual_approval=False")
+        qa_block_file.write_text(f"Blocked by Final Publication Gate ({', '.join(reason_parts)}).", encoding="utf-8")
 
     gate_payload = {
         "evaluated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "title": script["title"],
         "video_format": VIDEO_FORMAT,
+        "production_approval": production_approval,
+        "factual_approval": factual_approval,
         "final_approval": final_approval,
         "trace": RUN_TRACE,
         "stages": stages,
     }
     diag_lines = [
         f"## 🩺 FBE Brief Black-Box Diagnostics — {script['title']}",
-        f"- **Final Publication Gate:** `{'APPROVED' if final_approval else 'BLOCKED'}`",
+        f"- **Final Publication Gate:** `{'APPROVED' if final_approval else 'BLOCKED'}` (Production: `{production_approval}` | Factual: `{factual_approval}`)",
         f"- **Script AI Winner:** `{RUN_TRACE.get('script_winner') or 'FALLBACK'}` (Fallback used: `{used_fallback}`)",
         f"- **AI Attempts Log:** `{json.dumps(RUN_TRACE.get('script_attempts', []))}`",
         f"- **2nd Mind (Script Critic):** `{RUN_TRACE['second_mind_script'].get('status')}` | Changes: `{RUN_TRACE['second_mind_script'].get('changes')}`",
