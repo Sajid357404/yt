@@ -1222,23 +1222,24 @@ Return ONLY valid JSON:
 
 
 def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, duration: float) -> bool:
-    """Extracts 3 frames from the finished MP4 and verifies them with Gemini Vision before YouTube scheduling."""
+    """Extracts 3 frames from the finished MP4 and verifies them with Gemini 3.x Vision (with GPT-4o-mini Vision fallback)."""
     qa_block_file = OUTPUT_DIR / ".qa_blocked"
     if qa_block_file.exists():
         qa_block_file.unlink()
-    if not GEMINI_API_KEY or not output_mp4.exists() or duration <= 2.0:
-        RUN_TRACE["second_mind_vision"] = {"status": "SKIPPED_NO_KEY_OR_MP4", "frames_sent": 0, "reason": "Missing GEMINI_API_KEY or MP4"}
-        return True
+    if not output_mp4.exists() or duration <= 2.0:
+        RUN_TRACE["second_mind_vision"] = {"status": "SKIPPED_NO_MP4", "frames_sent": 0, "reason": "Missing MP4 or too short"}
+        return False
 
     import base64 as _b64
-    parts = [{"text": (
+    prompt_txt = (
         f"You are the final Visual QA Director for FBE Brief (Finance, Business & Economics YouTube channel). "
         f"Video title: '{script.get('title', '')}'. Inspect these 3 frames from the finished MP4. "
         'Reply ONLY valid JSON: {"pass": true, "reason": "ok"}. '
         f"Set pass=false ONLY for severe defects: bizarre off-topic imagery (like viruses, medical cells, cartoons, animals), "
         f"solid black/corrupted frames, or completely unreadable garbled text."
-    )}]
+    )
 
+    frame_b64s: List[str] = []
     for idx, frac in enumerate((0.18, 0.50, 0.82)):
         frame_jpg = work_dir / f"qa_frame_{idx}.jpg"
         ts = max(0.5, min(duration - 0.5, duration * frac))
@@ -1248,48 +1249,110 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             )
             if frame_jpg.exists() and frame_jpg.stat().st_size > 2000:
-                parts.append({"inline_data": {"mime_type": "image/jpeg", "data": _b64.b64encode(frame_jpg.read_bytes()).decode("ascii")}})
+                frame_b64s.append(_b64.b64encode(frame_jpg.read_bytes()).decode("ascii"))
         except Exception:
             continue
 
-    if len(parts) < 2:
-        return True
+    if not frame_b64s:
+        RUN_TRACE["second_mind_vision"] = {"status": "FAILED_FRAME_EXTRACT", "frames_sent": 0, "reason": "FFmpeg could not extract frames"}
+        return False
 
-    try:
-        print("[6/6] 2nd Conscious Mind inspecting 3 rendered frames via Gemini Vision...")
-        resp = None
-        for v_model in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"):
+    verdict = None
+    used_vision_model = ""
+    last_err = ""
+
+    # 1. Try Gemini 3.x Vision models (generous maxOutputTokens so thinking models never truncate JSON)
+    if GEMINI_API_KEY:
+        parts = [{"text": prompt_txt}] + [
+            {"inline_data": {"mime_type": "image/jpeg", "data": b}} for b in frame_b64s
+        ]
+        for v_model in ("gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"):
+            try:
+                print(f"[6/6] 2nd Conscious Mind inspecting {len(frame_b64s)} frames via {v_model}...")
+                resp = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{v_model}:generateContent",
+                    params={"key": GEMINI_API_KEY},
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "contents": [{"parts": parts}],
+                        "generationConfig": {"maxOutputTokens": 2048, "responseMimeType": "application/json"},
+                    },
+                    timeout=45,
+                )
+                if resp.status_code != 200:
+                    last_err = f"{v_model}: HTTP {resp.status_code}"
+                    continue
+                cands = resp.json().get("candidates") or []
+                rparts = (cands[0].get("content") or {}).get("parts") or [] if cands else []
+                txt = "".join(p.get("text", "") for p in rparts if not p.get("thought"))
+                parsed = _extract_json_object(txt)
+                if isinstance(parsed, dict) and "pass" in parsed:
+                    verdict = parsed
+                    used_vision_model = v_model
+                    break
+                last_err = f"{v_model}: unparseable JSON"
+            except Exception as exc:
+                last_err = f"{v_model}: {exc}"
+
+    # 2. Fallback to GitHub Models GPT-4o-mini Vision if Gemini had a 503 spike
+    if verdict is None and GITHUB_TOKEN:
+        try:
+            print(f"[6/6] 2nd Conscious Mind Vision fallback via openai/gpt-4o-mini...")
+            content_list = [{"type": "text", "text": prompt_txt}] + [
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}"}} for b in frame_b64s
+            ]
             resp = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{v_model}:generateContent",
-                params={"key": GEMINI_API_KEY},
-                headers={"Content-Type": "application/json"},
+                "https://models.github.ai/inference/chat/completions",
+                headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Content-Type": "application/json"},
                 json={
-                    "contents": [{"parts": parts}],
-                    "generationConfig": {"maxOutputTokens": 250, "responseMimeType": "application/json"},
+                    "model": "openai/gpt-4o-mini",
+                    "messages": [{"role": "user", "content": content_list}],
+                    "response_format": {"type": "json_object"},
+                    "max_tokens": 300,
                 },
                 timeout=45,
             )
             if resp.status_code == 200:
-                break
-        if resp.status_code != 200:
-            RUN_TRACE["second_mind_vision"] = {"status": f"SKIPPED_HTTP_{resp.status_code}", "frames_sent": len(parts) - 1, "reason": resp.text[:120]}
-            return True
-        txt = "".join(p.get("text", "") for p in resp.json()["candidates"][0]["content"]["parts"])
-        verdict = _extract_json_object(txt)
-        if isinstance(verdict, dict) and verdict.get("pass") is False:
-            reason = str(verdict.get("reason", "Visual QA failed"))
-            print(f"      [2nd Mind BLOCKED] {reason}")
-            qa_block_file.write_text(reason, encoding="utf-8")
-            gh_sum = os.getenv("GITHUB_STEP_SUMMARY")
-            if gh_sum:
-                with open(gh_sum, "a", encoding="utf-8") as f:
-                    f.write(f"\n> ⚠️ **2nd Mind Visual QA Blocked Upload:** {reason}\n")
-            RUN_TRACE["second_mind_vision"] = {"status": "EXECUTED_BLOCKED", "frames_sent": len(parts) - 1, "reason": reason}
-            return False
-        RUN_TRACE["second_mind_vision"] = {"status": "EXECUTED_PASS", "frames_sent": len(parts) - 1, "reason": "3 frames verified clean"}
-        print("      [2nd Mind] Visual frame inspection PASSED.")
-    except Exception as exc:
-        print(f"      [2nd Mind] Vision check skipped ({exc}); proceeding.")
+                txt = resp.json()["choices"][0]["message"]["content"]
+                parsed = _extract_json_object(txt)
+                if isinstance(parsed, dict) and "pass" in parsed:
+                    verdict = parsed
+                    used_vision_model = "openai/gpt-4o-mini"
+            else:
+                last_err += f" | gpt-4o-mini: HTTP {resp.status_code}"
+        except Exception as exc:
+            last_err += f" | gpt-4o-mini: {exc}"
+
+    if verdict is None:
+        RUN_TRACE["second_mind_vision"] = {
+            "status": "SKIPPED_ALL_VISION_APIS_BUSY",
+            "frames_sent": len(frame_b64s),
+            "reason": last_err[:160] or "All vision models busy",
+        }
+        print(f"      [2nd Mind] Vision QA unavailable ({last_err[:120]}); relying on FFmpeg + Script QA.")
+        return True
+
+    if verdict.get("pass") is False:
+        reason = str(verdict.get("reason", "Visual QA failed"))
+        print(f"      [2nd Mind BLOCKED by {used_vision_model}] {reason}")
+        qa_block_file.write_text(reason, encoding="utf-8")
+        gh_sum = os.getenv("GITHUB_STEP_SUMMARY")
+        if gh_sum:
+            with open(gh_sum, "a", encoding="utf-8") as f:
+                f.write(f"\n> ⚠️ **2nd Mind Visual QA Blocked Upload ({used_vision_model}):** {reason}\n")
+        RUN_TRACE["second_mind_vision"] = {
+            "status": f"EXECUTED_BLOCKED ({used_vision_model})",
+            "frames_sent": len(frame_b64s),
+            "reason": reason,
+        }
+        return False
+
+    RUN_TRACE["second_mind_vision"] = {
+        "status": f"EXECUTED_PASS ({used_vision_model})",
+        "frames_sent": len(frame_b64s),
+        "reason": str(verdict.get("reason", "3 frames verified clean")),
+    }
+    print(f"      [2nd Mind] Visual frame inspection PASSED ({used_vision_model}).")
     return True
 
 
