@@ -700,5 +700,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0031",
+    "video_format": "long",
+    "key": "news:real interest rates explained: inflation, bonds & gold a 5% treasury yield may n",
+    "topic": "Real Interest Rates Explained",
+    "title": "Why a 5% Treasury Yield Lies To You",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "Google News Macroeconomics \u2014 Real Interest Rates Explained: Inflation, Bonds & Gold A 5% Treasury yield may not mean a 5% real return. Mike Maharrey of Money Metals explains how CPI inflation changes real interest rates\u2014and why negative real yields matter when comparing bonds wit - LinkedIn",
+    "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNeV94UEJOUG1aemowa29ScV9sUE5QbzFvX19QcXkwVy1BUjhSLUVmbXdKZ3pTUWRJY0ZLdV9fZGk1MkUwLUYxUTFNY0taNHlxOThhZm5Gcm94NVQzaDkwNlFJR2otclFnRmdPZTBuZW93RFVfVnRpVmxidk1kQlpENk1CY0dwdXNBWS1uMkZzQzlZelc0eGZ4ekZRT2RDWW9KTGRNZ2RmNW5jSEhmU0E?oc=5",
+    "published_date": "Tue, 01 Dec 2026 12:30:04 GMT",
+    "duration_sec": 431.45,
+    "script": "You buy a bond paying five percent interest. It sounds like a guaranteed win. You lock in your cash and wait for the payout. But when the maturity date arrives, your purchasing power has actually dropped. This is the core illusion of nominal returns. People see a big headline yield and assume they are growing wealthier. The financial system loves nominal numbers because they sound impressive on a bank statement. Money Metals analyst Mike Maharrey highlights a massive blind spot in standard financial planning. A five percent Treasury yield does not mean a five percent real return. The dashboard in your brokerage account shows raw numbers, not adjusted purchasing power. You might collect your cash coupon at the end of the year, but groceries cost significantly more. Your nominal balance went up, yet your actual basket of goods shrank. This everyday paradox catches millions of savers off guard. They confuse the nominal face value of money with its actual economic utility. Understanding this gap is the first step to decoding modern macroeconomic signals. Without adjusting for price spikes, nominal returns are just an optical illusion designed to keep you calm while inflation does the heavy lifting. Every investor must look past the headline percentage printed on the certificate. To find your actual return, you have to subtract consumer price inflation from the nominal yield. This brings us to the Consumer Price Index, or CPI. The government tracks a basket of goods and services to measure how fast prices rise. If nominal yields sit at five percent, but CPI inflation runs at four percent, your real return is only one percent. If inflation jumps to six percent, your real return turns negative. You are effectively paying the government for the privilege of holding their debt. Mike Maharrey explains that this negative real yield dynamic completely alters the math of saving. Savers lose purchasing power silently every single month. There is no loud alarm when your real yield drops below zero. Your account balance stays intact or ticks upward slowly, but the things you want to buy drift further out of reach. This hidden tax hits fixed-income investors hardest. Retirees relying on bond interest find their standard of living quietly eroding. Traditional financial advisors often ignore this metric when pitching safe fixed-income assets. They emphasize the safety of the principal without warning about the steady destruction of purchasing power. The math is merciless. If inflation outpaces your yield, your wealth is shrinking in real-world terms. Negative real yields turn traditional investing upside down. Normally, you expect to earn a positive return for taking on risk or deferring consumption. But during periods of high inflation and suppressed interest rates, savers get punished. You lend money to the government via Treasuries, and you get back less purchasing power than you started with. This is the negative yield trap. Money Metals notes that market participants often miss this shift because they focus on absolute returns. They celebrate a four or five percent yield without checking the prevailing inflation rate. Meanwhile, the cost of housing, energy, and healthcare climbs faster than the yield pays out. This dynamic forces a structural change in how capital moves across markets. When safe bonds guarantee a loss of purchasing power, capital has to look elsewhere. Investors cannot afford to sit in cash instruments that bleed value year after year. The entire fixed-income complex becomes a wealth preservation hazard rather than a growth engine. Recognizing this trap forces a complete rethink of portfolio construction. Safety is no longer defined by the absence of volatility. True safety requires protecting your purchasing power against the silent theft of currency devaluation. When real yields turn negative, the relative value between paper bonds and hard assets shifts dramatically. Paper bonds rely entirely on the issuing government's ",
+    "pinned_comment": "How do you protect your long-term savings when official inflation rates outpace nominal bond yields?",
+    "media_ids": [
+      "pixvid:3138",
+      "pixvid:30154",
+      "pixvid:337459",
+      "pixvid:369478",
+      "pixvid:124284",
+      "pixvid:294914",
+      "pixvid:136277",
+      "pixvid:298814",
+      "pixvid:333647",
+      "pixvid:138317",
+      "pixvid:164394",
+      "pixvid:165407"
+    ],
+    "generated_at_utc": "2026-12-01 16:38 UTC",
+    "analytics": {
+      "video_id": "lSz6qDJpgO8",
+      "published_at_utc": "2026-12-01T18:40:08Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
