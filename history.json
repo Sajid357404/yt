@@ -662,5 +662,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0030",
+    "video_format": "long",
+    "key": "wiki:billionaire space race",
+    "topic": "Billionaire space race",
+    "title": "Why Tech Billionaires Are Burning Billions on Rockets",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Entrepreneurship) \u2014 Billionaire space race",
+    "source_url": "https://en.wikipedia.org/wiki/Billionaire_space_race",
+    "published_date": null,
+    "duration_sec": 634.8,
+    "script": "When you buy an everyday household item online or stream a movie, you generate cash flow for the people funding the modern space frontier. The billionaire space race represents a massive shift. Entrepreneurs who built their immense fortunes in entirely different sectors\u2014specifically computing and software\u2014are now steering private capital into rockets. Historically, going to space meant massive state budgets, Cold War rivalries, and lumbering government contractors. Today, it looks very different. Since 2018, this private spaceflight race has been primarily driven by three ultra-wealthy figures and their respective firms. Jeff Bezos, with an estimated 2026 net worth around $260 billion, channels capital into Blue Origin. Richard Branson, with a net worth around $3 billion, backs the Virgin Group through ventures like Virgin Galactic. And Elon Musk, holding an estimated net worth around $900 billion, pours massive resources into SpaceX. These individuals did not start out building aerospace hardware. They made their fortunes in retail, digital infrastructure, and online payments. Now, they are deploying that accumulated capital to build privately developed rockets and vehicles. They are launching payloads to various destinations in low Earth orbit and beyond. Some of this intense competitiveness forms a core part of the broader New Space Race. But what makes this dynamic fascinating is the underlying economic mechanism. These entrepreneurs are not merely collecting trophies. They are applying software-era development cycles to heavy industrial hardware. They iterate fast, test aggressively, and treat massive rocket failures as data points rather than catastrophic project-enders. By shifting from cost-plus government contracting to fixed-cost private iteration, they changed how aerospace economics operate. The paradox is clear: everyday consumer spending on digital platforms quietly fuels the largest private space fleets in human history. Jeff Bezos approaches the cosmos through the lens of long-term infrastructure. His firm, Blue Origin, pursues a distinct economic vision: establishing a heavy industrial base directly in space. While headlines often focus on sub-orbital tourism hops, the underlying business plan targets heavy lifting and foundational resources. Bezos has openly stated that humanity must eventually move heavy energy-intensive industry off Earth to preserve the planet. To achieve this, Blue Origin relies on internally funded development alongside commercial contracts. Alongside rocketry, Bezos backs Amazon Leo, a subsidiary of Amazon designed to provide global satellite-based internet. This creates a powerful dual-engine strategy. One engine builds the heavy-lift rockets, while the other builds the high-margin recurring revenue network in orbit. Consider the economics of satellite internet compared to traditional terrestrial fiber optics. Laying physical fiber across oceans and rugged mountains requires massive upfront capital expenditure with slow maintenance returns. By launching thousands of low Earth orbit satellites, a company can theoretically bypass local infrastructure monopolies and sell direct-to-device connectivity globally. However, the capital required to build, test, and launch these constellations is staggering. It requires billions of dollars in upfront sunk costs before a single dollar of profit materializes. This is where the cushion of retail and cloud computing profits becomes essential. Blue Origin and Amazon Leo use established cash cows to subsidize high-risk R&D. The economic mechanism relies on cross-subsidization: using stable cash flows from terrestrial businesses to absorb the immense financial volatility of early-stage aerospace engineering. If successful, the payoff is control over the digital pipes of the next century. No discussion of the billionaire space race is complete without examining Elon Musk's SpaceX, the undisputed heavyweight of commercial launch providers. SpaceX pursues",
+    "pinned_comment": "Which priority matters more for private space firms: orbital tourism, satellite internet, or colonizing Mars?",
+    "media_ids": [
+      "pixvid:24916",
+      "pixvid:116009",
+      "pixvid:69279",
+      "pixvid:24333",
+      "pixvid:124287",
+      "pixvid:307615",
+      "pixvid:349091",
+      "pixvid:349089",
+      "pixvid:166285",
+      "pixvid:322144",
+      "pixvid:100218",
+      "pixvid:365154"
+    ],
+    "generated_at_utc": "2026-12-01 15:12 UTC",
+    "analytics": {
+      "video_id": "7xvN1zqG6Fo",
+      "published_at_utc": "2026-12-01T17:14:36Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
