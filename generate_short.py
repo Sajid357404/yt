@@ -749,17 +749,14 @@ def _extract_json_object(raw_text: str) -> dict:
 def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) -> Optional[dict]:
     if not GEMINI_API_KEY:
         return None
-    for model_id in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+    for model_id in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3-flash-preview"):
         for attempt in range(2):
             try:
                 print(f"[2/6] Calling Gemini API ({model_id}, try {attempt + 1})...")
                 gen_cfg = {
-                    "temperature": 0.8,
                     "maxOutputTokens": max(max_tokens, 8192),
                     "responseMimeType": "application/json",
                 }
-                if model_id == "gemini-2.5-flash" and attempt == 0:
-                    gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
                 resp = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent",
                     params={"key": GEMINI_API_KEY},
@@ -1260,16 +1257,20 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
 
     try:
         print("[6/6] 2nd Conscious Mind inspecting 3 rendered frames via Gemini Vision...")
-        resp = requests.post(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-            params={"key": GEMINI_API_KEY},
-            headers={"Content-Type": "application/json"},
-            json={
-                "contents": [{"parts": parts}],
-                "generationConfig": {"temperature": 0.1, "maxOutputTokens": 250, "responseMimeType": "application/json"},
-            },
-            timeout=45,
-        )
+        resp = None
+        for v_model in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"):
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{v_model}:generateContent",
+                params={"key": GEMINI_API_KEY},
+                headers={"Content-Type": "application/json"},
+                json={
+                    "contents": [{"parts": parts}],
+                    "generationConfig": {"maxOutputTokens": 250, "responseMimeType": "application/json"},
+                },
+                timeout=45,
+            )
+            if resp.status_code == 200:
+                break
         if resp.status_code != 200:
             RUN_TRACE["second_mind_vision"] = {"status": f"SKIPPED_HTTP_{resp.status_code}", "frames_sent": len(parts) - 1, "reason": resp.text[:120]}
             return True
@@ -1591,7 +1592,7 @@ def _generate_chapter_artwork(prompt: str, visual_query: str = "finance") -> Opt
     if GEMINI_API_KEY and prompt:
         try:
             r = requests.post(
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent",
                 headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
                 json={"contents": [{"parts": [{"text": f"{prompt}. Dark obsidian & emerald editorial magazine style, dramatic lighting, strictly text-free, no letters, no watermarks."}]}]},
                 timeout=35,
@@ -2332,7 +2333,7 @@ def render_final_video(
 def generate_ai_thumbnail(script: dict, research: dict, out_jpg: Path) -> Path:
     """
     Generate a high-contrast Capital Ledger thumbnail (1280x720 Long-Form or 1080x1920 Short):
-      1. Try Gemini 2.5 Flash Image (`gemini-2.5-flash-image`) for a custom visual backdrop
+      1. Try Gemini 2.5 Flash Image (`gemini-3-pro-image`) for a custom visual backdrop
       2. Fallback to Pixabay high-res photo if available
       3. Fallback to Capital Ledger obsidian-gold-emerald editorial graphic
       4. Overlay crisp bold 2-4 word hook text via Pillow so text is always razor-sharp.
@@ -2354,7 +2355,7 @@ def generate_ai_thumbnail(script: dict, research: dict, out_jpg: Path) -> Path:
                 "Strictly text-free, no letters, no numbers, no watermarks."
             )
             r = requests.post(
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent",
                 headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
                 json={"contents": [{"parts": [{"text": img_prompt}]}]},
                 timeout=45,
