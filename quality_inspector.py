@@ -94,6 +94,9 @@ def run_ffmpeg_media_checks(mp4_path: Path) -> Dict[str, Any]:
             result["width"] = int(vs[0].get("width", 0))
             result["height"] = int(vs[0].get("height", 0))
         result["duration"] = float(probe.get("format", {}).get("duration", 0.0) or 0.0)
+        v_dur = float(vs[0].get("duration", result["duration"]) or result["duration"]) if vs else 0.0
+        a_dur = float(as_[0].get("duration", result["duration"]) or result["duration"]) if as_ else 0.0
+        result["av_sync_delta_sec"] = round(abs(v_dur - a_dur), 3)
     except Exception as exc:
         log_event("QA_VIDEO", "ERROR", f"ffprobe failed: {exc}")
         return result
@@ -165,6 +168,8 @@ def inspect_video_package(
             critical.append(f"Audio is near-silent (mean_volume={media['mean_volume_db']} dB).")
         if media["max_silence_sec"] > 4.5:
             warnings.append(f"Long silence gap detected ({media['max_silence_sec']:.1f}s).")
+        if media.get("av_sync_delta_sec", 0.0) > 2.5:
+            critical.append(f"Audio/Video duration desync detected ({media['av_sync_delta_sec']:.2f}s drift).")
         if media["max_black_sec"] > 1.8:
             critical.append(f"Extended black-screen segment detected ({media['max_black_sec']:.1f}s).")
         min_dur = 120.0 if is_long_form else 15.0
