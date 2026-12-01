@@ -738,5 +738,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0032",
+    "video_format": "short",
+    "key": "wiki:behavioral strategy",
+    "topic": "Behavioral Strategy",
+    "title": "Why Smart CEOs Make Stupid Choices",
+    "category": "Economics & Business",
+    "story_format": "Practical Playbook",
+    "source": "Wikipedia (Behavioral economics) \u2014 Behavioral strategy",
+    "source_url": "https://en.wikipedia.org/wiki/Behavioral_strategy",
+    "published_date": null,
+    "duration_sec": 42.62,
+    "script": "Standard business models assume executives act like cold, perfectly rational supercomputers. Behavioral strategy destroys that myth. Real leaders are messy humans trapped in cognitive biases. For decades, corporate strategy ignored psychology. It assumed every market entry decision was pure math. Enter bounded rationality. We face too much noise and too little time to compute optimal paths. The field uses microfoundations. Big firm failures start inside an individual manager's messy head. It pulls from social psychology and sociology. Boardroom peer pressure ruins objective market analysis. To fix your strategy, stop planning for robots. Design systems that account for human panic.",
+    "pinned_comment": "Which cognitive bias do you see most often at work? Let us know below.",
+    "media_ids": [
+      "pixvid:340276",
+      "pixvid:136259",
+      "pixvid:27539",
+      "pixvid:82671",
+      "pixvid:1196",
+      "pixvid:18713",
+      "pixvid:1046"
+    ],
+    "generated_at_utc": "2026-12-01 17:07 UTC",
+    "analytics": {
+      "video_id": "puilFgqMkdo",
+      "published_at_utc": "2026-12-01T19:08:14Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
