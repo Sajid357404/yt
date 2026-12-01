@@ -629,5 +629,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0029",
+    "video_format": "short",
+    "key": "wiki:1928 liechtenstein embezzlement scandal",
+    "topic": "1928 Liechtenstein embezzlement scandal",
+    "title": "How a 1928 Lottery Scam Nearly Wrecked Liechtenstein\u2019s Bank",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Financial scandals) \u2014 1928 Liechtenstein embezzlement scandal",
+    "source_url": "https://en.wikipedia.org/wiki/1928_Liechtenstein_embezzlement_scandal",
+    "published_date": null,
+    "duration_sec": 58.9,
+    "script": "In 1928, a high-stakes offshore lottery scam almost bankrupt an entire European country\u2019s national bank. Back then, Liechtenstein was modernizing its finances. But key politicians in the ruling government treated state deposits like private gambling tokens. Starting in 1926, high-ranking figures inside the Christian-Social People's Party quietly siphoned cash directly from bank vaults. Masterminds like Anton Walser funneled the stolen fortunes into crazy, speculative class lotteries operating across Liechtenstein and Romania. When those bad bets tanked, the enormous financial deficit exploded publicly, forcing Prime Minister Gustav Sch\u00e4dler and his entire cabinet to resign. Bank chairman Wilhelm Beck was financially disgraced, while local monarchs Prince Johann II and Prince Franz I cut political ties permanently. The massive fallout handed power straight to the opposition Progressive Citizens' Party, showing that unchecked insider corruption burns down even premier financial sanctuaries.",
+    "pinned_comment": "Which modern banking scandal does this historic lottery bust remind you of?",
+    "media_ids": [
+      "pixvid:9772",
+      "pixvid:1191",
+      "pixvid:12922",
+      "pixvid:38370",
+      "pixvid:183271",
+      "pixvid:245",
+      "pixvid:54326"
+    ],
+    "generated_at_utc": "2026-12-01 13:04 UTC",
+    "analytics": {
+      "video_id": "BzQnN8hVZ0w",
+      "published_at_utc": "2026-12-01T15:05:49Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
