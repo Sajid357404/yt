@@ -185,5 +185,66 @@ class TestFinanceEngineExcellence(unittest.TestCase):
                 self.assertEqual(rc, 0)  # Safely skipped upload without calling YouTube API
 
 
+
+    def test_11_no_repeated_lines_across_scripts(self):
+        import generate_short as gs_mod
+        r1 = {"pillar": "Economics", "source_label": "Wiki", "raw_title": "Tulip Mania",
+              "raw_notes": "Summary: In 1637 Dutch tulip bulb contracts collapsed abruptly after speculative bidding. Buyers defaulted across Haarlem."}
+        r2 = {"pillar": "Business", "source_label": "Wiki", "raw_title": "Enron Scandal",
+              "raw_notes": "Summary: In 2001 Enron concealed billions in debt using off-balance-sheet entities. Auditors later collapsed."}
+        s1 = gs_mod._fallback_short_script(r1, "Story")
+        s2 = gs_mod._fallback_short_script(r2, "Story")
+        txt1 = " ".join(sc["narration_segment"] for sc in s1["scenes"])
+        res = se.check_script_originality(s2, [{"story_format": "Other", "hook": "Other", "script": txt1}])
+        self.assertTrue(res["passed"], f"Repeated lines detected: {res}")
+
+
+    def test_12_cross_run_media_deduplication(self):
+        import generate_short as gs_mod
+        hist = [{"media_ids": ["pixvid:111", "piximg:222"]}]
+        used = gs_mod.get_recent_used_media(hist)
+        self.assertIn("pixvid:111", used)
+        self.assertIn("piximg:222", used)
+
+
+    def test_13_fallback_scripts_flagged_for_gate_block(self):
+        import generate_short as gs_mod
+        r = {"pillar": "Economics", "source_label": "Wiki", "raw_title": "Test Topic", "raw_notes": "Summary: Basic test notes."}
+        fl = gs_mod._fallback_long_script(r)
+        fs = gs_mod._fallback_short_script(r, "Story")
+        self.assertTrue(fl.get("_is_fallback"))
+        self.assertTrue(fs.get("_is_fallback"))
+
+
+    def test_14_creative_flow_and_artwork_slides(self):
+        import generate_short as gs_mod
+        gs_mod.VIDEO_WIDTH, gs_mod.VIDEO_HEIGHT = 1920, 1080
+        with tempfile.TemporaryDirectory() as td:
+            p1 = Path(td) / "flow.png"
+            gs_mod.create_widescreen_chapter_slide(
+                0, 6, "Economics", "How Central Banks React", "Rates vs Inflation", p1, "FBE Brief",
+                chart_data={"type": "flow", "title": "Transmission Chain", "steps": ["1. CPI Spikes", "2. Policy Tightens", "3. Bond Yields Jump"]}
+            )
+            self.assertTrue(p1.exists() and p1.stat().st_size > 20000)
+
+
+    def test_15_run_diagnostics_black_box(self):
+        import generate_short as gs_mod
+        self.assertIn("script_attempts", gs_mod.RUN_TRACE)
+        self.assertIn("second_mind_script", gs_mod.RUN_TRACE)
+        self.assertIn("second_mind_vision", gs_mod.RUN_TRACE)
+
+
+    def test_16_diagnostics_email_builder_and_skip(self):
+        import send_diagnostics_email as sde
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            rg.atomic_write_json(td / "publication_gate.json", {"title": "Test Video", "video_format": "Short", "final_approval": True})
+            (td / "run_diagnostics.md").write_text("## Diagnostics\nAll OK", encoding="utf-8")
+            with patch.object(sde, "OUTPUT_DIR", td), patch.object(sde, "NOTIFY_EMAIL", "test@example.com"), patch.object(sde, "GMAIL_APP_PASSWORD", ""):
+                msg = sde.build_diagnostics_email()
+                self.assertIn("[FBE Brief] APPROVED", msg["Subject"])
+                self.assertEqual(sde.main(), 0)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
