@@ -32,6 +32,11 @@ FRED_SERIES_HINTS = {
     "interest rate": ("FEDFUNDS", "https://fred.stlouisfed.org/series/FEDFUNDS"),
     "unemployment": ("UNRATE", "https://fred.stlouisfed.org/series/UNRATE"),
     "gdp": ("GDP", "https://fred.stlouisfed.org/series/GDP"),
+    "treasury": ("DGS10", "https://fred.stlouisfed.org/series/DGS10"),
+    "10-year": ("DGS10", "https://fred.stlouisfed.org/series/DGS10"),
+    "bond yield": ("DGS10", "https://fred.stlouisfed.org/series/DGS10"),
+    "yield curve": ("T10Y2Y", "https://fred.stlouisfed.org/series/T10Y2Y"),
+    "mortgage": ("MORTGAGE30US", "https://fred.stlouisfed.org/series/MORTGAGE30US"),
 }
 
 SPECULATIVE_MARKERS = (
@@ -209,6 +214,12 @@ def verify_script_claims(
         })
 
     counts = {st: sum(1 for v in verified_items if v["status"] == st) for st in VALID_STATUSES}
+    total_claims = len(verified_items)
+    unverified_cnt = counts.get("UNVERIFIED", 0)
+    if total_claims >= 4 and (unverified_cnt >= 5 or (unverified_cnt / total_claims) > 0.50):
+        critical_issues.append(
+            f"Too many unverified claims ({unverified_cnt}/{total_claims} UNVERIFIED — exceeds 50% / 5-claim safety threshold)."
+        )
     passed = len(critical_issues) == 0
 
     report = {
