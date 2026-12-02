@@ -2136,23 +2136,37 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
         # Expand each chapter into 8-second visual beats (1 chapter card + B-roll cuts)
         beats = []
         for ch_idx, (scene, ch_dur) in enumerate(zip(scenes, scene_durations)):
-            num_beats = max(2, int(round(ch_dur / 8.5)))
-            beat_dur = round(ch_dur / num_beats, 3)
             ch_title = scene.get("chapter_title") or f"Chapter {ch_idx + 1}"
             hl = scene.get("headline") or ch_title
             q_base = scene.get("visual_query") or "finance"
-            # Split narration into short punchy callout phrases for each beat
             sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", scene["narration_segment"]) if s.strip()]
-            for b in range(num_beats):
-                phrase = _trim_words(sents[b % len(sents)] if sents else hl, 44)
+            num_beats = max(2, min(len(sents) if sents else 2, int(round(ch_dur / 8.5))))
+            # Partition sentences sequentially across beats so on-screen text matches the exact spoken pace
+            groups = []
+            if sents:
+                per_g = max(1, len(sents) / num_beats)
+                for b in range(num_beats):
+                    s0 = int(round(b * per_g))
+                    s1 = int(round((b + 1) * per_g)) if b < num_beats - 1 else len(sents)
+                    grp = sents[s0:s1] or [sents[min(s0, len(sents) - 1)]]
+                    groups.append(" ".join(grp))
+            else:
+                groups = [hl] * num_beats
+            word_weights = [max(1, len(g.split())) for g in groups]
+            tot_w = sum(word_weights) or 1
+            alloc_durs = [round(ch_dur * (w / tot_w), 3) for w in word_weights]
+            # Absorb rounding remainder into final beat so sum(beat_durs) == ch_dur exactly
+            alloc_durs[-1] = round(max(1.5, ch_dur - sum(alloc_durs[:-1])), 3)
+            for b, (grp_txt, b_dur) in enumerate(zip(groups, alloc_durs)):
+                phrase = _trim_words(grp_txt, 44)
                 beats.append({
                     "ch_idx": ch_idx,
                     "beat_in_ch": b,
-                    "is_card": (b == 0 or b == num_beats - 1 and num_beats >= 4),
+                    "is_card": (b == 0 or (b == num_beats - 1 and num_beats >= 4)),
                     "chapter_title": ch_title,
                     "headline": hl if b == 0 else phrase,
-                    "visual_query": q_base if b % 2 == 0 else random.choice(["stock market", "business meeting", "city skyline", "money cash", "office laptop", "economy"]),
-                    "dur": beat_dur,
+                    "visual_query": q_base if b % 2 == 0 else random.choice(["stock market graph", "city skyline night", "dollar bills cash", "wall street", "digital data network"]),
+                    "dur": b_dur,
                 })
 
         # Fetch a diverse pool of up to 14 unique Pixabay clips (fast, ~15s total download)
@@ -2242,7 +2256,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 )
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-fflags", "+genpts", "-stream_loop", "-1", "-i", str(raw),
+                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
                         "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
                         "-c:v", "libx264", "-preset", "veryfast", "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p",
                         "-video_track_timescale", "90000", str(norm),
@@ -2286,7 +2300,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 )
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-fflags", "+genpts", "-stream_loop", "-1", "-i", str(raw),
+                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw),
                         "-t", f"{clip_len:.3f}", "-vf", vf, "-an",
                         "-c:v", "libx264", "-preset", "veryfast", "-r", str(VIDEO_FPS), "-vsync", "cfr", "-pix_fmt", "yuv420p",
                         "-video_track_timescale", "90000", str(norm),
@@ -2415,8 +2429,8 @@ def render_final_video(
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(audio_path), "-i", str(bg_wav), "-i", str(sfx_wav),
-                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[1:a]volume=0.18[m];[2:a]volume=0.35[s];[v][m][s]amix=inputs=3:duration=first:dropout_transition=2[aout]",
-                "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
+                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[v];[1:a]aresample=48000,volume=0.18[m];[2:a]aresample=48000,volume=0.35[s];[v][m][s]amix=inputs=3:duration=first:dropout_transition=2,aresample=48000[aout]",
+                "-map", "[aout]", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
             ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
@@ -2424,8 +2438,8 @@ def render_final_video(
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(audio_path), "-i", str(sfx_wav),
-                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[1:a]volume=0.35[s];[v][s]amix=inputs=2:duration=first:dropout_transition=2[aout]",
-                "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
+                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[v];[1:a]aresample=48000,volume=0.35[s];[v][s]amix=inputs=2:duration=first:dropout_transition=2,aresample=48000[aout]",
+                "-map", "[aout]", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(mastered_audio),
             ],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
         )
