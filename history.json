@@ -802,5 +802,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0034",
+    "video_format": "long",
+    "key": "news:this charitable tax break could be a 'lost deduction' for 2026, advisor says \u2014 h",
+    "topic": "2026 Charitable Tax Deduction for Nonitemizers",
+    "title": "The $1,000 Tax Write-Off 90% Will Miss in 2026",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Personal Finance \u2014 This charitable tax break could be a 'lost deduction' for 2026, advisor says \u2014 how to claim it",
+    "source_url": "https://www.cnbc.com/2026/12/01/charitable-deduction-nonitemizers-2026.html",
+    "published_date": "Tue, 01 Dec 2026 13:15:01 GMT",
+    "duration_sec": 521.95,
+    "script": "Every November, millions of people open their digital wallets on Giving Tuesday. Cash moves straight from personal checking accounts to nonprofit organizations. For years, that financial transaction came with a catch. If you took the standard deduction on your tax return, your charitable contribution yielded zero direct tax relief. Around 90 percent of American taxpayers use the standard deduction, meaning the vast majority of everyday donors received no financial incentive from the federal government for giving. But that structural reality shifted in July 2025. President Donald Trump signed a multitrillion-dollar spending package\u2014dubbed his big beautiful bill\u2014that permanently altered the tax code. Hidden inside the legislation is a brand new provision specifically designed for people who do not itemize deductions. Certified Financial Planner Karen Van Voorhis calls it a potential lost deduction for many people who are simply not paying attention. To understand why this matters, we have to trace the exact plumbing of how tax returns process charitable gifts. When filing season rolls around in 2027 for the 2026 tax year, millions of taxpayers will automatically default to the standard deduction. For single filers, that baseline sits at $16,100. For married couples filing jointly, it reaches $32,200. Unless your total itemized deductions beat those numbers, writing off donations is impossible under normal rules. This new provision changes the math entirely for cash contributions. It creates a bypass valve around the standard deduction wall, allowing everyday donors to pull cash straight off their taxable income without sorting through piles of itemized receipts. Let us examine the exact boundaries of how this deduction functions in practice. Under the legislation enacted in July 2025, individual taxpayers can deduct up to $1,000 in qualifying cash gifts for the 2026 tax year without itemizing. If you are a married couple filing a joint return, that ceiling doubles to $2,000. To put that in perspective, if a single filer gives $1,000 in cash to an eligible nonprofit organization during 2026, that entire amount is eligible to reduce their adjusted gross income when they file their taxes in early 2027. Certified Financial Planner Juan Ros emphasizes that understanding the specific IRS guidelines is non-negotiable if you want to avoid administrative headaches. The rules draw a sharp line between types of donations. This specific nonitemizer deduction applies strictly to cash contributions. If you donate appreciated stock, used clothing, a vehicle, or any other form of noncash property, those gifts do not qualify for this particular write-off. The money must leave your bank account as cash or check and land directly in the hands of a qualified 501(c)(3) public charity. The policy is designed to stimulate immediate, liquid capital flows to charitable organizations while keeping paperwork streamlined for the ninety percent of filers who bypass itemizing. If you gave $500 in cash to your local food bank in March 2026, that transaction officially qualifies for the write-off on your 2026 tax return, provided you follow the documentation rules and keep your receipts secure. To grasp why this tax break matters so much, we have to look at how the standard deduction crushes charitable incentives for most households. For 2026, the federal standard deduction stands at $16,100 for single filers and $32,200 for married couples filing jointly. Historically, taxpayers add up all their itemized expenses\u2014mortgage interest, state and local taxes, medical bills, and charitable donations. If that total sum falls below the standard deduction threshold, itemizing makes zero financial sense. According to the latest IRS data, approximately 90 percent of all American taxpayers used the standard deduction. This created a structural imbalance where charitable giving by middle-class households offered no marginal tax benefit. Before this new rule, if a middle-c",
+    "pinned_comment": "Do you typically take the standard deduction or itemize your taxes? Let us know in the comments.",
+    "media_ids": [
+      "pixvid:2181",
+      "pixvid:145133",
+      "pixvid:145418",
+      "pixvid:336755",
+      "pixvid:86350",
+      "pixvid:204326",
+      "pixvid:171978",
+      "pixvid:5434",
+      "pixvid:204291",
+      "pixvid:358409",
+      "pixvid:13679",
+      "pixvid:149984"
+    ],
+    "generated_at_utc": "2026-12-02 07:10 UTC",
+    "analytics": {
+      "video_id": "QDJrm7X244Y",
+      "published_at_utc": "2026-12-02T09:10:51Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
