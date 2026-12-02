@@ -344,5 +344,23 @@ class TestFinanceEngineExcellence(unittest.TestCase):
         self.assertIn("SERVICE_OVERLOAD", err_types)
         self.assertIn("QUOTA_EXHAUSTED", err_types)
 
+
+    def test_23_script_scene_key_normalization(self):
+        import generate_short as gs_mod
+        raw = {
+            "title": "Bond Market Mechanics",
+            "scenes": [
+                {"narration": "Scene 1 text here."},
+                {"voiceover": "Scene 2 text here."},
+                {"text": "Scene 3 text here."},
+                {"narration_segment": "Scene 4 text here."},
+            ],
+        }
+        norm = gs_mod._normalize_script_scenes(raw)
+        self.assertIsNotNone(norm)
+        self.assertEqual(len(norm["scenes"]), 4)
+        for sc in norm["scenes"]:
+            self.assertIn("narration_segment", sc)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

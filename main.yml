@@ -61,10 +61,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -92,7 +92,7 @@ jobs:
         run: python generate_short.py
 
       - name: Upload Complete YouTube Production Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.gen.outputs.artifact_slug || 'finance-video' }}-${{ github.run_number }}
           path: output/
@@ -121,3 +121,12 @@ jobs:
             git pull --rebase --autostash origin main
             git push
           fi
+
+      - name: Send Black-Box Diagnostics Email
+        if: always()
+        continue-on-error: true
+        env:
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OUTPUT_DIR: output
+        run: python send_diagnostics_email.py
