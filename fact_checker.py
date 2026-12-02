@@ -58,6 +58,11 @@ def extract_financial_claims(script: dict) -> List[Dict[str, str]]:
         r"(\$\s?\d[\d,\.]*|\d+(?:\.\d+)?%|\b(?:19|20)\d{2}\b|\b(?:billion|million|trillion|gdp|cpi|inflation|fed|sec|recession|default|bankrupt)\b)",
         re.IGNORECASE,
     )
+    title_str = str(script.get("title") or "").strip()
+    if title_str and num_or_fact_re.search(title_str):
+        seen.add(title_str)
+        claims.append({"scene_idx": "-1", "claim": title_str, "is_title": True})
+
     for idx, scene in enumerate(script.get("scenes", [])):
         text = str(scene.get("narration_segment", ""))
         sentences = re.split(r"(?<=[.!?])\s+", text)
@@ -205,8 +210,11 @@ def verify_script_claims(
                             note += f" (World Bank US CPI: {wb_cpi['value']} in {wb_cpi['date']})"
                         break
 
+        if item.get("is_title") and status in ("UNVERIFIED", "CONTRADICTED"):
+            critical_issues.append(f"Unsupported numeric/factual claim in title: '{c_text}' ({status}).")
         verified_items.append({
             "scene_idx": int(item["scene_idx"]),
+            "is_title": bool(item.get("is_title", False)),
             "claim": c_text,
             "status": status,
             "source_url": matched_url,

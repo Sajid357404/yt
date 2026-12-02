@@ -747,7 +747,7 @@ def _extract_json_object(raw_text: str) -> dict:
         return json.loads(match.group(0))
 
 
-def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) -> Optional[dict]:
+def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, stage: str = "SCRIPT_GENERATION") -> Optional[dict]:
     if not GEMINI_API_KEY:
         return None
     for model_id in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3-flash-preview"):
@@ -771,7 +771,8 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) ->
                 )
                 if resp.status_code != 200 or not resp.text.strip():
                     print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:180]}")
-                    RUN_TRACE["script_attempts"].append({"model": model_id, "try": attempt + 1, "result": f"HTTP {resp.status_code}", "detail": resp.text[:120]})
+                    err_type = "QUOTA_EXHAUSTED" if resp.status_code == 429 else ("SERVICE_OVERLOAD" if resp.status_code == 503 else ("MODEL_UNAVAILABLE" if resp.status_code == 404 else f"HTTP_{resp.status_code}"))
+                    RUN_TRACE["script_attempts"].append({"stage": stage, "model": model_id, "attempt": attempt + 1, "status": resp.status_code, "error_type": err_type, "outcome": "RETRY_OR_FALLBACK", "detail": resp.text[:110]})
                     if resp.status_code in (400, 401, 403, 404, 429):
                         # Quota/rate-limit or model unavailable: switch immediately to next model instead of wasting retries
                         break
@@ -783,10 +784,10 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200) ->
                 parsed = _extract_json_object(text)
                 if parsed:
                     parsed["_ai_model"] = model_id
-                    RUN_TRACE["script_attempts"].append({"model": model_id, "try": attempt + 1, "result": "OK"})
+                    RUN_TRACE["script_attempts"].append({"stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "NONE", "outcome": "SUCCESS"})
                     RUN_TRACE["script_winner"] = model_id
                     return parsed
-                RUN_TRACE["script_attempts"].append({"model": model_id, "try": attempt + 1, "result": "JSON_PARSE_FAIL"})
+                RUN_TRACE["script_attempts"].append({"stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "JSON_PARSE_FAIL", "outcome": "RETRY_OR_FALLBACK"})
             except Exception as exc:
                 print(f"      Gemini {model_id} failed ({exc}); trying next...")
     return None
@@ -1170,7 +1171,7 @@ def _call_critic_ai_json(system_msg: str, user_msg: str, max_tokens: int = 2400)
                     return _extract_json_object(resp.json()["choices"][0]["message"]["content"])
             except Exception as exc:
                 print(f"      Critic {model_id} failed ({exc}); trying fallback...")
-    return _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens)
+    return _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens, stage="SCRIPT_CRITIC")
 
 
 def second_mind_script_audit(script: dict, research: dict) -> dict:
@@ -1227,7 +1228,7 @@ Return ONLY valid JSON:
     return script
 
 
-def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, duration: float) -> bool:
+def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, duration: float, total_clips: int = 0) -> bool:
     """Extracts 3 frames from the finished MP4 and verifies them with Gemini 3.x Vision (with GPT-4o-mini Vision fallback)."""
     qa_block_file = OUTPUT_DIR / ".qa_blocked"
     if qa_block_file.exists():
@@ -1246,7 +1247,8 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
     )
 
     frame_b64s: List[str] = []
-    for idx, frac in enumerate((0.12, 0.31, 0.50, 0.69, 0.88)):
+    sample_fracs = (0.03, 0.16, 0.30, 0.44, 0.58, 0.72, 0.85, 0.96) if duration > 120.0 else (0.08, 0.30, 0.52, 0.74, 0.92)
+    for idx, frac in enumerate(sample_fracs):
         frame_jpg = work_dir / f"qa_frame_{idx}.jpg"
         ts = max(0.5, min(duration - 0.5, duration * frac))
         try:
@@ -1356,7 +1358,8 @@ def second_mind_visual_audit(output_mp4: Path, script: dict, work_dir: Path, dur
     RUN_TRACE["second_mind_vision"] = {
         "status": f"EXECUTED_PASS ({used_vision_model})",
         "frames_sent": len(frame_b64s),
-        "reason": str(verdict.get("reason", "5 frames verified clean")),
+        "reason": str(verdict.get("reason", "sampled frames verified clean")),
+        "coverage_note": f"Sampled {len(frame_b64s)} frames across {total_clips or 'unknown'} clips (sample QA, not full frame-by-frame scan)",
     }
     print(f"      [2nd Mind] Visual frame inspection PASSED ({used_vision_model}).")
     return True
@@ -1460,6 +1463,45 @@ def build_srt_subtitles(word_timings: List[dict], srt_path: Path, max_words: int
         phrase = " ".join(w["text"].strip() for w in chunk)
         out.append(f"{i}\n{_srt_time(s_t)} --> {_srt_time(e_t)}\n{phrase}\n\n")
     srt_path.write_text("".join(out), encoding="utf-8")
+
+
+def clamp_and_sanitize_srt(srt_path: Path, actual_duration: float) -> None:
+    """Post-render SRT sanitizer: guarantees 0 <= start < end <= actual_duration with zero overlaps."""
+    if not srt_path or not srt_path.exists() or actual_duration <= 0.2:
+        return
+    raw = srt_path.read_text(encoding="utf-8")
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", raw) if b.strip()]
+    cue_re = re.compile(r"(\d+):(\d+):(\d+),(\d+)\s*-->\s*(\d+):(\d+):(\d+),(\d+)")
+    parsed = []
+    for blk in blocks:
+        lines = blk.splitlines()
+        if len(lines) < 2:
+            continue
+        m = cue_re.search(lines[1])
+        if not m:
+            continue
+        sh, sm, ss, sms = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
+        eh, em, es, ems = int(m.group(5)), int(m.group(6)), int(m.group(7)), int(m.group(8))
+        st = sh * 3600 + sm * 60 + ss + sms / 1000.0
+        et = eh * 3600 + em * 60 + es + ems / 1000.0
+        text = "\n".join(lines[2:]).strip()
+        if text:
+            parsed.append([st, et, text])
+    if not parsed:
+        return
+    max_end = max(p[1] for p in parsed)
+    target_max = max(0.2, actual_duration - 0.08)
+    scale = (target_max / max_end) if max_end > target_max else 1.0
+    out_lines = []
+    prev_end = 0.0
+    for idx, (st, et, text) in enumerate(parsed, start=1):
+        st = max(prev_end, min(target_max - 0.06, st * scale))
+        et = min(target_max, max(st + 0.05, et * scale))
+        if et <= st:
+            continue
+        prev_end = et
+        out_lines.append(f"{idx}\n{_srt_time(st)} --> {_srt_time(et)}\n{text}\n\n")
+    srt_path.write_text("".join(out_lines), encoding="utf-8")
 
 
 def _sanitize_tts_text(text: str) -> str:
@@ -2743,7 +2785,15 @@ def main() -> int:
     # Stage 4: DUAL-AI AUDIT & ORIGINALITY CHECK
     used_fallback = bool(script.get("_is_fallback", False))
     ai_model_used = str(script.get("_ai_model") or ("FALLBACK" if used_fallback else "github-models"))
+    initial_title = script.get("title", "")
     script = second_mind_script_audit(script, research)
+    if HAS_EXCELLENCE_MODULES and script.get("title", "") != initial_title:
+        fc_after = verify_script_claims(script, research, OUTPUT_DIR, allow_live_api=False)
+        fact_ok = bool(fact_ok and fc_after.get("passed", True))
+        stages["FINANCIAL_VERIFICATION"]["title_rechecked"] = True
+        if not fc_after.get("passed", True):
+            stages["FINANCIAL_VERIFICATION"]["status"] = "FAIL"
+            stages["FINANCIAL_VERIFICATION"]["critical_issues"] = fc_after.get("critical_issues", [])
     orig_res = check_script_originality(script, history) if HAS_EXCELLENCE_MODULES else {"passed": True}
     orig_ok = bool(orig_res.get("passed", True))
     stages["DUAL_AI_AUDIT"] = {
@@ -2771,17 +2821,29 @@ def main() -> int:
         # Stage 6: VIDEO RENDERING
         output_mp4 = OUTPUT_DIR / ("finance_video.mp4" if IS_LONG_FORM else "finance_short.mp4")
         render_final_video(norm_clips, beat_durs, audio_path, ass_path, duration, work_dir, output_mp4)
-        stages["VIDEO_RENDERING"] = {"status": "PASS" if output_mp4.exists() else "FAIL", "duration_sec": round(duration, 2)}
+        actual_mp4_dur = get_media_duration(output_mp4) if output_mp4.exists() else duration
+        if IS_LONG_FORM and srt_path and srt_path.exists():
+            clamp_and_sanitize_srt(srt_path, actual_mp4_dur)
+        stages["VIDEO_RENDERING"] = {"status": "PASS" if output_mp4.exists() else "FAIL", "duration_sec": round(actual_mp4_dur, 2)}
 
         # Stage 8 (generate thumbnail before QA checks)
         thumb_path = OUTPUT_DIR / "thumbnail.jpg"
         generate_ai_thumbnail(script, research, thumb_path)
         upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
-        save_history_entry(history, research, script, duration, full_narration, media_ids=run_media_ids)
+        save_history_entry(history, research, script, actual_mp4_dur, full_narration, media_ids=run_media_ids)
+        pkg_ok_title = script["title"] in upload_pkg.read_text(encoding="utf-8")
+        meta_ok_title = script["title"] in meta_path.read_text(encoding="utf-8")
+        stages["TITLE_CONSISTENCY"] = {
+            "status": "PASS" if (pkg_ok_title and meta_ok_title) else "FAIL",
+            "initial_title": initial_title,
+            "final_title": script["title"],
+            "matches_upload_pkg": pkg_ok_title,
+            "matches_metadata": meta_ok_title,
+        }
 
         # Stage 7 & 8: VIDEO QUALITY INSPECTION + THUMBNAIL VALIDATION
         run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
-        vision_ok = second_mind_visual_audit(output_mp4, script, work_dir, duration)
+        vision_ok = second_mind_visual_audit(output_mp4, script, work_dir, actual_mp4_dur, total_clips=len(norm_clips))
 
         if HAS_EXCELLENCE_MODULES:
             q_rep = inspect_video_package(

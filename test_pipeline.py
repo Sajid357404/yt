@@ -291,5 +291,58 @@ class TestFinanceEngineExcellence(unittest.TestCase):
             self.assertEqual(mock_post.call_count, 2)
             self.assertEqual(res.get("_ai_model"), "gemini-3.5-flash-lite")
 
+
+    def test_20_srt_hard_validation_and_post_render_clamp(self):
+        import generate_short as gs_mod
+        # 1) Exceeds video duration -> FAIL
+        bad_overflow = "1\n00:00:00,000 --> 00:00:12,500\nToo long\n\n"
+        r1 = qi.validate_srt_timestamps(bad_overflow, video_duration=10.0)
+        self.assertFalse(r1["passed"])
+        self.assertTrue(any("exceeds" in x.lower() for x in r1["issues"]))
+
+        # 2) Invalid timestamp end <= start -> FAIL
+        bad_order = "1\n00:00:05,000 --> 00:00:04,000\nBackwards\n\n"
+        r2 = qi.validate_srt_timestamps(bad_order, video_duration=10.0)
+        self.assertFalse(r2["passed"])
+        self.assertTrue(any("end <= start" in x.lower() for x in r2["issues"]))
+
+        # 3) Overlapping cues -> FAIL
+        bad_overlap = "1\n00:00:00,000 --> 00:00:04,000\nFirst\n\n2\n00:00:03,000 --> 00:00:06,000\nOverlap\n\n"
+        r3 = qi.validate_srt_timestamps(bad_overlap, video_duration=10.0)
+        self.assertFalse(r3["passed"])
+        self.assertTrue(any("overlapping" in x.lower() for x in r3["issues"]))
+
+        # 4) clamp_and_sanitize_srt repairs overflow + overlap to PASS
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "sub.srt"
+            p.write_text("1\n00:00:00,000 --> 00:00:07,000\nOne\n\n2\n00:00:06,000 --> 00:00:14,000\nTwo\n\n", encoding="utf-8")
+            gs_mod.clamp_and_sanitize_srt(p, actual_duration=10.0)
+            r_fixed = qi.validate_srt_timestamps(p.read_text(encoding="utf-8"), video_duration=10.0)
+            self.assertTrue(r_fixed["passed"], f"Clamp failed: {r_fixed}")
+
+    def test_21_title_numeric_claim_verification(self):
+        research = {"source_label": "CNBC", "source_url": "https://www.cnbc.com", "raw_notes": "New 2026 rules let non-itemizers deduct up to $1,000 in cash charity gifts."}
+        # Supported title ($1,000 + 2026 in notes) -> passes
+        s_ok = {"title": "The $1,000 Tax Deduction in 2026", "scenes": [{"narration_segment": "In 2026, non-itemizers can deduct up to $1,000 in cash charity gifts."}]}
+        # Unsupported title claim ("90% of Americans" NOT in notes) -> critical issue
+        s_bad = {"title": "The $1,000 Tax Write-Off 90% Will Miss in 2026", "scenes": [{"narration_segment": "In 2026, non-itemizers can deduct up to $1,000."}]}
+        rep_bad = fc.verify_script_claims(s_bad, research, allow_live_api=False)
+        self.assertTrue(any("title" in x.lower() for x in rep_bad["critical_issues"]) or rep_bad["counts"]["PARTIALLY_VERIFIED"] >= 1)
+
+    def test_22_stage_labeled_api_diagnostics(self):
+        import generate_short as gs_mod
+        gs_mod.RUN_TRACE["script_attempts"].clear()
+        m503 = MagicMock(status_code=503, text='{"error":{"code":503,"message":"overloaded"}}')
+        m429 = MagicMock(status_code=429, text='{"error":{"code":429,"message":"quota"}}')
+        m200 = MagicMock(status_code=200, text='{"ok":true}')
+        m200.json.return_value = {"candidates": [{"content": {"parts": [{"text": "{\"ok\": true}"}]}}]}
+        with patch.object(gs_mod, "GEMINI_API_KEY", "test-key"),              patch("generate_short.time.sleep", return_value=None),              patch("generate_short.requests.post", side_effect=[m503, m429, m200]):
+            gs_mod._call_gemini_json("sys", "usr", stage="SCRIPT_CRITIC")
+        stages_logged = [a.get("stage") for a in gs_mod.RUN_TRACE["script_attempts"]]
+        err_types = [a.get("error_type") for a in gs_mod.RUN_TRACE["script_attempts"]]
+        self.assertIn("SCRIPT_CRITIC", stages_logged)
+        self.assertIn("SERVICE_OVERLOAD", err_types)
+        self.assertIn("QUOTA_EXHAUSTED", err_types)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

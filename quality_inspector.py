@@ -29,12 +29,44 @@ def _parse_ass_last_end_seconds(ass_text: str) -> float:
     return max_s
 
 
+def validate_srt_timestamps(srt_text: str, video_duration: float, tolerance_sec: float = 0.5) -> Dict[str, Any]:
+    """Hard SRT validator checking cue presence, start < end, non-overlapping order, and end <= video_duration."""
+    issues: List[str] = []
+    cue_re = re.compile(r"(\d+):(\d+):(\d+),(\d+)\s*-->\s*(\d+):(\d+):(\d+),(\d+)")
+    cues = []
+    for m in cue_re.finditer(srt_text):
+        sh, sm, ss, sms = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
+        eh, em, es, ems = int(m.group(5)), int(m.group(6)), int(m.group(7)), int(m.group(8))
+        st = sh * 3600 + sm * 60 + ss + sms / 1000.0
+        et = eh * 3600 + em * 60 + es + ems / 1000.0
+        cues.append((st, et))
+
+    if not cues:
+        return {"passed": False, "cue_count": 0, "max_end_sec": 0.0, "issues": ["Long-form subtitles.srt has no valid timestamp cues."]}
+
+    prev_end = -1.0
+    invalid_order = 0
+    overlaps = 0
+    for st, et in cues:
+        if st < 0 or et <= st:
+            invalid_order += 1
+        if prev_end >= 0 and st < prev_end - 0.02:
+            overlaps += 1
+        prev_end = max(prev_end, et)
+
+    max_end = max(et for _, et in cues)
+    if invalid_order:
+        issues.append(f"SRT contains {invalid_order} invalid timestamp cue(s) where end <= start.")
+    if overlaps:
+        issues.append(f"SRT contains {overlaps} overlapping subtitle cue(s).")
+    if video_duration > 0 and max_end > video_duration + tolerance_sec:
+        issues.append(f"SRT final timestamp ({max_end:.2f}s) exceeds rendered video duration ({video_duration:.2f}s).")
+
+    return {"passed": len(issues) == 0, "cue_count": len(cues), "max_end_sec": round(max_end, 3), "issues": issues}
+
+
 def _parse_srt_last_end_seconds(srt_text: str) -> float:
-    max_s = 0.0
-    for m in re.finditer(r"-->\s*(\d+):(\d+):(\d+),(\d+)", srt_text):
-        h, mn, s, ms = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
-        max_s = max(max_s, h * 3600 + mn * 60 + s + ms / 1000.0)
-    return max_s
+    return validate_srt_timestamps(srt_text, 0.0)["max_end_sec"]
 
 
 def inspect_thumbnail(thumb_path: Path, is_long_form: bool) -> Dict[str, Any]:
@@ -185,11 +217,10 @@ def inspect_video_package(
             sub_ok = False
         else:
             srt_txt = srt_path.read_text(encoding="utf-8")
-            if "-->" not in srt_txt:
-                critical.append("Long-form subtitles.srt has no cues.")
+            srt_val = validate_srt_timestamps(srt_txt, media["duration"])
+            if not srt_val["passed"]:
+                critical.extend(srt_val["issues"])
                 sub_ok = False
-            elif media["duration"] > 0 and _parse_srt_last_end_seconds(srt_txt) > media["duration"] + 2.5:
-                warnings.append("SRT subtitle timestamps exceed video duration.")
     else:
         if not ass_path or not ass_path.exists():
             critical.append("Shorts captions.ass missing.")
