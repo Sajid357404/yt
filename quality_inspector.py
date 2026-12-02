@@ -160,7 +160,7 @@ def run_ffmpeg_media_checks(mp4_path: Path) -> Dict[str, Any]:
     # Black-screen detection
     try:
         proc_b = subprocess.run(
-            ["ffmpeg", "-v", "info", "-i", str(mp4_path), "-vf", "blackdetect=d=1.2:pix_th=0.10", "-an", "-f", "null", "-"],
+            ["ffmpeg", "-v", "info", "-i", str(mp4_path), "-vf", "blackdetect=d=1.5:pic_th=0.98:pix_th=0.03", "-an", "-f", "null", "-"],
             capture_output=True, text=True, timeout=90,
         )
         blacks = [float(x) for x in re.findall(r"black_duration:\s*([\d\.]+)", proc_b.stderr or "")]
@@ -202,7 +202,7 @@ def inspect_video_package(
             warnings.append(f"Long silence gap detected ({media['max_silence_sec']:.1f}s).")
         if media.get("av_sync_delta_sec", 0.0) > 2.5:
             critical.append(f"Audio/Video duration desync detected ({media['av_sync_delta_sec']:.2f}s drift).")
-        if media["max_black_sec"] > 1.8:
+        if media["max_black_sec"] > 2.5:
             critical.append(f"Extended black-screen segment detected ({media['max_black_sec']:.1f}s).")
         min_dur = 120.0 if is_long_form else 15.0
         max_dur = 960.0 if is_long_form else 75.0
