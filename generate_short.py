@@ -1028,6 +1028,37 @@ def _fallback_short_script(research: dict, story_format: str) -> dict:
     }
 
 
+def _normalize_script_scenes(data: dict) -> Optional[dict]:
+    """Normalizes AI-returned scene keys (e.g. narration/voiceover/text -> narration_segment) so KeyError never crashes a run."""
+    if not isinstance(data, dict):
+        return None
+    raw_scenes = data.get("scenes") or data.get("chapters")
+    if not isinstance(raw_scenes, list):
+        return None
+    clean_scenes = []
+    for idx, s in enumerate(raw_scenes):
+        if not isinstance(s, dict):
+            continue
+        nar = ""
+        for k in ("narration_segment", "narration", "voiceover", "script", "text", "content", "spoken_text"):
+            val = s.get(k)
+            if isinstance(val, str) and val.strip():
+                nar = val.strip()
+                break
+        if not nar:
+            continue
+        s["narration_segment"] = nar
+        s.setdefault("headline", s.get("chapter_title") or f"Section {idx + 1}")
+        s.setdefault("chapter_title", s.get("headline") or f"Chapter {idx + 1}")
+        s.setdefault("visual_query", "stock market graph")
+        clean_scenes.append(s)
+    if len(clean_scenes) < 4:
+        return None
+    data["scenes"] = clean_scenes
+    data.setdefault("title", clean_scenes[0]["headline"])
+    return data
+
+
 def generate_script(research: dict, history: Optional[List[dict]] = None) -> dict:
     archetype_note = ""
     analytics_note = ""
@@ -1107,8 +1138,8 @@ Return ONLY valid JSON:
   ]
 }}
 """.strip()
-        data = _call_github_models_json(sys_msg, user_msg, max_tokens=6000)
-        if data and data.get("scenes") and len(data["scenes"]) >= 4:
+        data = _normalize_script_scenes(_call_github_models_json(sys_msg, user_msg, max_tokens=6000))
+        if data:
             wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
             print(f"      Generated Long-Form script: {len(data['scenes'])} chapters | {wc} words | Title: {data['title']}")
             return data
@@ -1131,8 +1162,8 @@ Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes.
 No fabricated stats, no financial advice. Keep each scene's `headline` to 3-5 punchy words.
 Return ONLY valid JSON with keys: pillar, story_format, topic, title, description, tags, hashtags (3-5 incl #Shorts), youtube_category, pinned_comment, thumbnail {{text, visual_concept, main_subject, composition}}, scenes [{{act, headline, narration_segment, visual_query, layout}}].
 """.strip()
-    data = _call_github_models_json(sys_msg, user_msg, max_tokens=2600)
-    if data and data.get("scenes") and len(data["scenes"]) >= 4:
+    data = _normalize_script_scenes(_call_github_models_json(sys_msg, user_msg, max_tokens=2600))
+    if data:
         data.setdefault("story_format", story_format)
         return data
     return _fallback_short_script(research, story_format)
