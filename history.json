@@ -874,5 +874,36 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0036",
+    "video_format": "short",
+    "key": "wiki:crisis theory",
+    "topic": "Crisis Theory",
+    "title": "Why Capitalism Keeps Crashing",
+    "category": "Economics & Business",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Economic crises) \u2014 Crisis theory",
+    "source_url": "https://en.wikipedia.org/wiki/Crisis_theory",
+    "published_date": null,
+    "duration_sec": 28.53,
+    "script": "Economic crashes aren't random bad luck. They are built directly into the system. Crisis theory argues that over time, the rate of profit naturally tends to fall. Economist Jean Charles L\u00e9onard de Sismondi first mapped these systemic roots back in the 1800s. Karl Marx praised Sismondi and expanded the model, showing how market contradictions spark constant recessions. So next time a market tanks, remember: it is not a glitch. According to theory, it is a feature.",
+    "pinned_comment": "Which economic theory should we break down next? Drop a comment below!",
+    "media_ids": [
+      "pixvid:5428",
+      "pixvid:262471",
+      "pixvid:198980",
+      "pixvid:15629",
+      "pixvid:85278"
+    ],
+    "generated_at_utc": "2026-12-02 13:03 UTC",
+    "analytics": {
+      "video_id": "IxFmYVY-Bss",
+      "published_at_utc": "2026-12-02T15:03:58Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
