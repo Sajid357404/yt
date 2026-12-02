@@ -840,5 +840,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0035",
+    "video_format": "short",
+    "key": "news:warren buffett, the billionaire sage of investing, dies at age 96",
+    "topic": "Warren Buffett Dies at 96",
+    "title": "Warren Buffett's Real Legacy",
+    "category": "FINANCE NEWS",
+    "story_format": "Myth vs. Reality",
+    "source": "CNBC Investing \u2014 Warren Buffett, the billionaire sage of investing, dies at age 96",
+    "source_url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+    "published_date": "Wed, 02 Dec 2026 01:10:27 GMT",
+    "duration_sec": 39.5,
+    "script": "The myth is that legendary investors possess some secret trading algorithm. The reality? Warren Buffett built a hundred-billion-dollar fortune through long-term holding. On Tuesday, Berkshire Hathaway announced the billionaire sage died at age 96. Buffett amassed a personal fortune worth about one hundred sixty billion dollars. He generated a nearly twenty percent compounded annual return across six decades leading Berkshire. In August 2024, Berkshire became the first nontech company to top a one trillion valuation. Greg Abel succeeded him as CEO, while his son Howard became chairman. As Abel stated, history will record Warren as the greatest investor of all time.",
+    "pinned_comment": "An extraordinary legacy in investing and philanthropy. What is your favorite Buffett quote? Let us know below.",
+    "media_ids": [
+      "pixvid:156473",
+      "pixvid:137527",
+      "pixvid:154649",
+      "pixvid:141481",
+      "pixvid:91998",
+      "pixvid:6456",
+      "pixvid:112468",
+      "pixvid:29982"
+    ],
+    "generated_at_utc": "2026-12-02 11:05 UTC",
+    "analytics": {
+      "video_id": "LNqvrQkO3Rc",
+      "published_at_utc": "2026-12-02T13:06:01Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
