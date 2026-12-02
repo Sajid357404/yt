@@ -771,5 +771,36 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0033",
+    "video_format": "short",
+    "key": "news:how a 2016 accounting rule fueled big tech\u2019s investments in ai startups - promar",
+    "topic": "How a 2016 Accounting Rule Fueled Big Tech AI Investments",
+    "title": "The Accounting Rule Behind Big Tech's AI Spree",
+    "category": "FINANCE NEWS",
+    "story_format": "Myth vs. Reality",
+    "source": "Google News Startups & Tech Business \u2014 How a 2016 Accounting Rule Fueled Big Tech\u2019s Investments in AI Startups - ProMarket",
+    "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdjZiNEJtcDhaS2JhcGlNakEyR1dVdFJRekdCYklNUXY3RGlkWTZDdEc4b0pnOW8xUHJ5d2o5WDBHNE5PbjJKOWJYYWJBb0VpNzdiUHg0UDZMT0JvQ3V2VHVDQm0wTmxtQmYtMjZzRGxBS1EtYWUyOXpuWmxiTGtzM1VSR2VYb3JPTHlNaUdramVnaWFaYkJxS01tcU54c0xkejdiYUtybmRacWs?oc=5",
+    "published_date": "Tue, 19 May 2026 07:00:00 GMT",
+    "duration_sec": 29.33,
+    "script": "People think Big Tech funds AI startups purely out of visionary genius. That is a myth. The actual driver is a specific accounting rule change introduced back in May 2016. That 2016 shift altered how corporations had to report equity investments on their balance sheets. By smoothing out earnings volatility, the rule removed a major penalty for backing young firms. Suddenly, pouring billions into artificial intelligence startups became mathematically much easier to swallow.",
+    "pinned_comment": "Which tech giant is making the smartest AI bets? Drop your thoughts below.",
+    "media_ids": [
+      "pixvid:133319",
+      "pixvid:12842",
+      "pixvid:736",
+      "pixvid:11285",
+      "pixvid:1175"
+    ],
+    "generated_at_utc": "2026-12-02 01:03 UTC",
+    "analytics": {
+      "video_id": "z31KIH0F9UQ",
+      "published_at_utc": "2026-12-02T03:03:14Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
