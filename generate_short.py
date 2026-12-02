@@ -2785,6 +2785,7 @@ def main() -> int:
     # Stage 4: DUAL-AI AUDIT & ORIGINALITY CHECK
     used_fallback = bool(script.get("_is_fallback", False))
     ai_model_used = str(script.get("_ai_model") or ("FALLBACK" if used_fallback else "github-models"))
+    model_fallback_used = bool((not used_fallback) and ai_model_used != "gemini-3.8-flash")
     initial_title = script.get("title", "")
     script = second_mind_script_audit(script, research)
     if HAS_EXCELLENCE_MODULES and script.get("title", "") != initial_title:
@@ -2799,7 +2800,8 @@ def main() -> int:
     stages["DUAL_AI_AUDIT"] = {
         "status": "PASS" if (orig_ok and not used_fallback) else "FAIL",
         "ai_model_used": ai_model_used,
-        "used_fallback": used_fallback,
+        "model_fallback_used": model_fallback_used,
+        "template_fallback_used": used_fallback,
         "originality_passed": orig_ok,
         "originality_details": orig_res,
     }
@@ -2904,7 +2906,7 @@ def main() -> int:
     diag_lines = [
         f"## 🩺 FBE Brief Black-Box Diagnostics — {script['title']}",
         f"- **Final Publication Gate:** `{'APPROVED' if final_approval else 'BLOCKED'}` (Production: `{production_approval}` | Factual: `{factual_approval}`)",
-        f"- **Script AI Winner:** `{RUN_TRACE.get('script_winner') or 'FALLBACK'}` (Fallback used: `{used_fallback}`)",
+        f"- **Script AI Winner:** `{ai_model_used}` (Model fallback: `{model_fallback_used}` | Template fallback: `{used_fallback}`)",
         f"- **AI Attempts Log:** `{json.dumps(RUN_TRACE.get('script_attempts', []))}`",
         f"- **2nd Mind (Script Critic):** `{RUN_TRACE['second_mind_script'].get('status')}` | Changes: `{RUN_TRACE['second_mind_script'].get('changes')}`",
         f"- **2nd Mind (Vision QA):** `{RUN_TRACE['second_mind_vision'].get('status')}` (Frames: {RUN_TRACE['second_mind_vision'].get('frames_sent')}) — {RUN_TRACE['second_mind_vision'].get('reason')}",
