@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 import textwrap
 import wave
 import xml.etree.ElementTree as ET
@@ -49,6 +50,8 @@ except ImportError:
     HAS_EXCELLENCE_MODULES = False
 
 RUN_TRACE: Dict[str, Any] = {
+    "correlation_id": uuid.uuid4().hex[:10],
+    "request_seq": 0,
     "script_attempts": [],
     "script_winner": "",
     "second_mind_script": {"status": "NOT_RUN", "provider": "", "changes": []},
@@ -412,7 +415,7 @@ def _ai_pick_most_interesting(candidates: List[Tuple[str, str, float]]) -> Optio
         "Pick the SINGLE most fascinating, relatable, curiosity-driven topic for everyday YouTube viewers "
         "from this list. Avoid dry academic math/theory unless nothing better exists:\n" + titles_str
     )
-    res = _call_gemini_json(sys_m, usr_m, max_tokens=150)
+    res = _call_gemini_json(sys_m, usr_m, max_tokens=150, stage="TOPIC_RANKER")
     if res and res.get("best_title"):
         return str(res["best_title"]).strip()
     return None
@@ -752,6 +755,9 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, st
         return None
     for model_id in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3-flash-preview"):
         for attempt in range(2):
+            RUN_TRACE["request_seq"] = int(RUN_TRACE.get("request_seq", 0)) + 1
+            req_id = f"req-{RUN_TRACE['request_seq']:03d}"
+            corr_id = RUN_TRACE.get("correlation_id", "")
             try:
                 print(f"[2/6] Calling Gemini API ({model_id}, try {attempt + 1})...")
                 gen_cfg = {
@@ -772,7 +778,7 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, st
                 if resp.status_code != 200 or not resp.text.strip():
                     print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:180]}")
                     err_type = "QUOTA_EXHAUSTED" if resp.status_code == 429 else ("SERVICE_OVERLOAD" if resp.status_code == 503 else ("MODEL_UNAVAILABLE" if resp.status_code == 404 else f"HTTP_{resp.status_code}"))
-                    RUN_TRACE["script_attempts"].append({"stage": stage, "model": model_id, "attempt": attempt + 1, "status": resp.status_code, "error_type": err_type, "outcome": "RETRY_OR_FALLBACK", "detail": resp.text[:110]})
+                    RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": resp.status_code, "error_type": err_type, "outcome": "RETRY_OR_FALLBACK", "detail": resp.text[:110]})
                     if resp.status_code in (400, 401, 403, 404, 429):
                         # Quota/rate-limit or model unavailable: switch immediately to next model instead of wasting retries
                         break
@@ -784,10 +790,10 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, st
                 parsed = _extract_json_object(text)
                 if parsed:
                     parsed["_ai_model"] = model_id
-                    RUN_TRACE["script_attempts"].append({"stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "NONE", "outcome": "SUCCESS"})
+                    RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "NONE", "outcome": "SUCCESS"})
                     RUN_TRACE["script_winner"] = model_id
                     return parsed
-                RUN_TRACE["script_attempts"].append({"stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "JSON_PARSE_FAIL", "outcome": "RETRY_OR_FALLBACK"})
+                RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "JSON_PARSE_FAIL", "outcome": "RETRY_OR_FALLBACK"})
             except Exception as exc:
                 print(f"      Gemini {model_id} failed ({exc}); trying next...")
     return None
@@ -1164,6 +1170,13 @@ Return ONLY valid JSON with keys: pillar, story_format, topic, title, descriptio
 """.strip()
     data = _normalize_script_scenes(_call_github_models_json(sys_msg, user_msg, max_tokens=2600))
     if data:
+        wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
+        if wc < 115:
+            print(f"      [WARN] Short script too brief ({wc} words < 115); regenerating with deeper real-world substance...")
+            deeper_msg = user_msg + f"\nIMPORTANT: Your previous draft was only {wc} words (~{wc/2.6:.0f}s). Expand to 135-165 words (~50-58s) using concrete historical/financial examples and clear mechanics — ZERO filler."
+            retry_data = _normalize_script_scenes(_call_github_models_json(sys_msg, deeper_msg, max_tokens=2600))
+            if retry_data and sum(len(s["narration_segment"].split()) for s in retry_data["scenes"]) > wc:
+                data = retry_data
         data.setdefault("story_format", story_format)
         return data
     return _fallback_short_script(research, story_format)
@@ -1223,12 +1236,12 @@ SOURCE: {research.get("source_label", "")}
 SCENES: {json.dumps(scenes_brief, ensure_ascii=False)}
 
 Check:
-1. Is the title punchy, honest, and under 68 chars? If not, provide `fixed_title`.
-2. For each scene, is `visual_query` concrete and strictly safe for Finance/Business/Economics stock video (e.g., 'stock market chart', 'corporate office meeting', 'dollar bills cash', 'city skyline', 'bankruptcy legal papers')? Replace any ambiguous or off-topic query in `fixed_queries` (map of string index -> 2-3 safe keywords).
+1. Is the title punchy, honest, and under 68 chars? If it needs improvement, provide `fixed_title` AND an explicit `title_change_reason`. If it is already strong, leave `fixed_title` empty.
+2. For each scene, is `visual_query` concrete and strictly safe for Finance/Business/Economics stock video? Replace any ambiguous or off-topic query in `fixed_queries` (map of string index -> 2-3 safe keywords).
 3. List any minor issues in `notes`.
 
 Return ONLY valid JSON:
-{{"approved": true, "fixed_title": "", "fixed_queries": {{"0": "stock market chart"}}, "notes": ["..."]}}
+{{"approved": true, "fixed_title": "", "title_change_reason": "", "fixed_queries": {{"0": "stock market chart"}}, "notes": ["..."]}}
 """.strip()
 
     audit = _call_critic_ai_json(sys_msg, user_msg, max_tokens=900)
@@ -1237,11 +1250,25 @@ Return ONLY valid JSON:
         return script
     sm_changes = []
 
+    orig_title = str(script.get("title") or "").strip()
     fixed_title = str(audit.get("fixed_title") or "").strip()
-    if fixed_title and 12 <= len(fixed_title) <= 72:
-        print(f"      [2nd Mind] Polished title -> {fixed_title}")
-        sm_changes.append(f"title -> {fixed_title}")
+    change_reason = str(audit.get("title_change_reason") or "").strip()
+    title_changed = bool(fixed_title and fixed_title != orig_title and 12 <= len(fixed_title) <= 72)
+    title_approved = True
+    if title_changed:
+        if not change_reason:
+            change_reason = "Script Critic editorial polish for clarity/accuracy"
+        print(f"      [2nd Mind] Polished title -> {fixed_title} (Reason: {change_reason})")
+        sm_changes.append(f"title -> {fixed_title} ({change_reason})")
         script["title"] = fixed_title
+    script["_title_lineage"] = {
+        "initial_generated_title": orig_title,
+        "critic_proposed_title": fixed_title or orig_title,
+        "title_changed": title_changed,
+        "title_change_reason": change_reason if title_changed else "No change requested",
+        "title_change_approved": title_approved,
+        "final_approved_title": script["title"],
+    }
 
     fixed_q = audit.get("fixed_queries")
     if isinstance(fixed_q, dict):
@@ -2878,15 +2905,34 @@ def main() -> int:
         generate_ai_thumbnail(script, research, thumb_path)
         upload_pkg, meta_path = write_upload_package_and_metadata(script, research, credits, duration, scene_durations, output_mp4)
         save_history_entry(history, research, script, actual_mp4_dur, full_narration, media_ids=run_media_ids)
-        pkg_ok_title = script["title"] in upload_pkg.read_text(encoding="utf-8")
-        meta_ok_title = script["title"] in meta_path.read_text(encoding="utf-8")
-        stages["TITLE_CONSISTENCY"] = {
-            "status": "PASS" if (pkg_ok_title and meta_ok_title) else "FAIL",
-            "initial_title": initial_title,
-            "final_title": script["title"],
-            "matches_upload_pkg": pkg_ok_title,
-            "matches_metadata": meta_ok_title,
+        pkg_txt = upload_pkg.read_text(encoding="utf-8")
+        meta_txt = meta_path.read_text(encoding="utf-8")
+        pkg_ok_title = script["title"] in pkg_txt
+        meta_ok_title = script["title"] in meta_txt
+        lineage = script.get("_title_lineage") or {
+            "initial_generated_title": initial_title,
+            "critic_proposed_title": script["title"],
+            "title_changed": script["title"] != initial_title,
+            "title_change_reason": "No change requested" if script["title"] == initial_title else "",
+            "title_change_approved": script["title"] == initial_title,
+            "final_approved_title": script["title"],
         }
+        lineage_ok = bool(
+            pkg_ok_title and meta_ok_title
+            and lineage.get("final_approved_title") == script["title"]
+            and (not lineage.get("title_changed") or bool(lineage.get("title_change_reason") and lineage.get("title_change_approved")))
+        )
+        stages["TITLE_CONSISTENCY"] = {
+            "status": "PASS" if lineage_ok else "FAIL",
+            **lineage,
+            "metadata_title": script["title"] if meta_ok_title else "MISMATCH",
+            "upload_package_title": script["title"] if pkg_ok_title else "MISMATCH",
+        }
+        narration_wc = len(full_narration.split())
+        stages["VIDEO_RENDERING"]["narration_word_count"] = narration_wc
+        stages["VIDEO_RENDERING"]["estimated_speech_sec"] = round(narration_wc / 2.6, 2)
+        stages["VIDEO_RENDERING"]["audio_duration_sec"] = round(duration, 2)
+        stages["VIDEO_RENDERING"]["rendered_video_duration_sec"] = round(actual_mp4_dur, 2)
 
         # Stage 7 & 8: VIDEO QUALITY INSPECTION + THUMBNAIL VALIDATION
         run_qa_checks(output_mp4, ass_path, srt_path, upload_pkg, meta_path, OUTPUT_DIR / "history.json", research, script)
@@ -2920,7 +2966,8 @@ def main() -> int:
             stages["THUMBNAIL_VALIDATION"] = {"status": "PASS" if thumb_ok else "FAIL"}
 
     # Stage 9: SEPARATE PRODUCTION APPROVAL & FACTUAL APPROVAL -> FINAL PUBLICATION APPROVAL
-    production_approval = bool((not used_fallback) and orig_ok and qa_approved and thumb_ok and vision_ok)
+    title_ok = stages.get("TITLE_CONSISTENCY", {}).get("status") == "PASS"
+    production_approval = bool((not used_fallback) and orig_ok and title_ok and qa_approved and thumb_ok and vision_ok)
     factual_approval = bool(fact_ok)
     final_approval = bool(production_approval and factual_approval)
     stages["FINAL_PUBLICATION_APPROVAL"] = {

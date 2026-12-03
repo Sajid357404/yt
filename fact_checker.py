@@ -50,30 +50,39 @@ BAD_TERMINOLOGY_PATTERNS = (
 )
 
 
-def extract_financial_claims(script: dict) -> List[Dict[str, str]]:
-    """Extracts sentences containing numbers, percentages, dates, dollar figures, or economic indicators."""
-    claims: List[Dict[str, str]] = []
+def extract_financial_claims(script: dict) -> List[Dict[str, Any]]:
+    """Extracts both numeric/financial claims AND general historical/founder/strategic factual claims."""
+    claims: List[Dict[str, Any]] = []
     seen = set()
     num_or_fact_re = re.compile(
         r"(\$\s?\d[\d,\.]*|\d+(?:\.\d+)?%|\b(?:19|20)\d{2}\b|\b(?:billion|million|trillion|gdp|cpi|inflation|fed|sec|recession|default|bankrupt)\b)",
         re.IGNORECASE,
     )
+    general_fact_re = re.compile(
+        r"\b(?:founded|launched|acquired|collapsed|retreated|defeated|invented|built|sold|shutdown|shut down|pivoted|pivoting|generals?|emperors?|founders?|startups?|ceos?|compan(?:y|ies)|corporations?|empires?|arm(?:y|ies)|wars?|stud(?:y|ies)|research|economists?|historians?|laws?|treat(?:y|ies))\b",
+        re.IGNORECASE,
+    )
+    proper_noun_re = re.compile(r"(?<!^)\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})*\b")
+
     title_str = str(script.get("title") or "").strip()
     if title_str and num_or_fact_re.search(title_str):
         seen.add(title_str)
-        claims.append({"scene_idx": "-1", "claim": title_str, "is_title": True})
+        claims.append({"scene_idx": "-1", "claim": title_str, "is_title": True, "claim_type": "FINANCIAL_NUMERIC"})
 
     for idx, scene in enumerate(script.get("scenes", [])):
         text = str(scene.get("narration_segment", ""))
         sentences = re.split(r"(?<=[.!?])\s+", text)
         for sent in sentences:
             s = sent.strip()
-            if len(s) < 18 or s in seen:
+            if len(s) < 20 or s in seen:
                 continue
             if num_or_fact_re.search(s):
                 seen.add(s)
-                claims.append({"scene_idx": str(idx), "claim": s})
-    return claims[:18]
+                claims.append({"scene_idx": str(idx), "claim": s, "is_title": False, "claim_type": "FINANCIAL_NUMERIC"})
+            elif general_fact_re.search(s) or len(proper_noun_re.findall(s)) >= 1:
+                seen.add(s)
+                claims.append({"scene_idx": str(idx), "claim": s, "is_title": False, "claim_type": "HISTORICAL_STRATEGIC"})
+    return claims[:22]
 
 
 def _fetch_fred_latest(series_id: str) -> Optional[Dict[str, str]]:
@@ -215,6 +224,7 @@ def verify_script_claims(
         verified_items.append({
             "scene_idx": int(item["scene_idx"]),
             "is_title": bool(item.get("is_title", False)),
+            "claim_type": item.get("claim_type", "FINANCIAL_NUMERIC"),
             "claim": c_text,
             "status": status,
             "source_url": matched_url,

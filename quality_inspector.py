@@ -6,6 +6,7 @@ Outputs output/quality_report.json and blocks defective renders from YouTube upl
 """
 
 import json
+import os
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -204,10 +205,10 @@ def inspect_video_package(
             critical.append(f"Audio/Video duration desync detected ({media['av_sync_delta_sec']:.2f}s drift).")
         if media["max_black_sec"] > 2.5:
             critical.append(f"Extended black-screen segment detected ({media['max_black_sec']:.1f}s).")
-        min_dur = 120.0 if is_long_form else 15.0
-        max_dur = 960.0 if is_long_form else 75.0
+        min_dur = float(os.getenv("LONG_MIN_DURATION_SEC", "300")) if is_long_form else float(os.getenv("SHORT_MIN_DURATION_SEC", "38"))
+        max_dur = float(os.getenv("LONG_MAX_DURATION_SEC", "720")) if is_long_form else float(os.getenv("SHORT_MAX_DURATION_SEC", "65"))
         if media["duration"] < min_dur or media["duration"] > max_dur:
-            warnings.append(f"Duration {media['duration']:.1f}s outside typical range ({min_dur}-{max_dur}s).")
+            critical.append(f"Duration {media['duration']:.1f}s outside required tolerance ({min_dur:.0f}-{max_dur:.0f}s).")
 
     # Subtitle positioning & sync
     sub_ok = True

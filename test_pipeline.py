@@ -362,5 +362,69 @@ class TestFinanceEngineExcellence(unittest.TestCase):
         for sc in norm["scenes"]:
             self.assertIn("narration_segment", sc)
 
+
+    def test_24_short_duration_shortfall_blocks_qa(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            mp4 = td / "too_short.mp4"
+            thumb = td / "thumb.jpg"
+            ass = td / "captions.ass"
+            ass.write_text("[V4+ Styles]\nStyle: Shorts,DejaVu Sans,60,&H00FFFFFF,&H009DFF00,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,140,600,1\n[Events]\nDialogue: 0,0:00:00.10,0:00:02.00,Shorts,,0,0,0,,TEST\n", encoding="utf-8")
+            from PIL import Image
+            Image.new("RGB", (1080, 1920), (15, 25, 45)).save(thumb, "JPEG", quality=95)
+            # 20s Short (below 38s tolerance) -> must be CRITICAL failure!
+            subprocess.check_call(
+                ["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=navy:s=1080x1920:d=20", "-f", "lavfi", "-i", "sine=f=440:d=20", "-t", "20", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(mp4)],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            rep = qi.inspect_video_package(
+                output_mp4=mp4, thumb_path=thumb, ass_path=ass, srt_path=None,
+                expected_width=1080, expected_height=1920, is_long_form=False,
+                credits=["Pixabay 1", "Pixabay 2"], output_dir=td,
+            )
+            self.assertFalse(rep["approved"])
+            self.assertTrue(any("outside required tolerance" in x.lower() for x in rep["critical_failures"]))
+
+    def test_25_general_historical_strategic_claim_extraction(self):
+        script = {
+            "title": "Why Generals & Founders Need an Exit Strategy",
+            "scenes": [
+                {"narration_segment": "Napoleon retreated from Moscow when supply lines collapsed under winter pressure."},
+                {"narration_segment": "Startup founders who ignore exit timing often burn capital before pivoting."},
+            ],
+        }
+        claims = fc.extract_financial_claims(script)
+        self.assertGreaterEqual(len(claims), 2)
+        types = {c["claim_type"] for c in claims}
+        self.assertIn("HISTORICAL_STRATEGIC", types)
+
+    def test_26_title_lineage_records_reason_and_approval(self):
+        import generate_short as gs_mod
+        script = {"title": "Why Quitting Is Actually a Billion-Dollar Business Strategy", "scenes": [{"headline": "H", "visual_query": "finance", "narration_segment": "Text."}]}
+        research = {"source_label": "Wiki"}
+        fake_audit = {"approved": True, "fixed_title": "Why Generals & Founders Need an Exit Strategy", "title_change_reason": "Matches historical strategy focus", "fixed_queries": {}, "notes": []}
+        with patch.object(gs_mod, "_call_critic_ai_json", return_value=fake_audit):
+            out = gs_mod.second_mind_script_audit(script, research)
+        lin = out.get("_title_lineage", {})
+        self.assertEqual(lin["initial_generated_title"], "Why Quitting Is Actually a Billion-Dollar Business Strategy")
+        self.assertEqual(lin["final_approved_title"], "Why Generals & Founders Need an Exit Strategy")
+        self.assertEqual(lin["title_change_reason"], "Matches historical strategy focus")
+        self.assertTrue(lin["title_change_approved"])
+
+    def test_27_unique_request_and_correlation_ids_no_stage_collision(self):
+        import generate_short as gs_mod
+        gs_mod.RUN_TRACE["script_attempts"].clear()
+        m200 = MagicMock(status_code=200, text='{"pick":"Tulip"}')
+        m200.json.return_value = {"candidates": [{"content": {"parts": [{"text": "{\"pick\": \"Tulip\"}"}]}}]}
+        with patch.object(gs_mod, "GEMINI_API_KEY", "test-key"),              patch("generate_short.requests.post", return_value=m200):
+            gs_mod._call_gemini_json("sys", "usr", stage="TOPIC_RANKER")
+            gs_mod._call_gemini_json("sys", "usr", stage="SCRIPT_GENERATION")
+        attempts = gs_mod.RUN_TRACE["script_attempts"]
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0]["stage"], "TOPIC_RANKER")
+        self.assertEqual(attempts[1]["stage"], "SCRIPT_GENERATION")
+        self.assertNotEqual(attempts[0]["request_id"], attempts[1]["request_id"])
+        self.assertEqual(attempts[0]["correlation_id"], attempts[1]["correlation_id"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
