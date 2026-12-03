@@ -415,7 +415,7 @@ def _ai_pick_most_interesting(candidates: List[Tuple[str, str, float]]) -> Optio
         "Pick the SINGLE most fascinating, relatable, curiosity-driven topic for everyday YouTube viewers "
         "from this list. Avoid dry academic math/theory unless nothing better exists:\n" + titles_str
     )
-    res = _call_gemini_json(sys_m, usr_m, max_tokens=150, stage="TOPIC_RANKER")
+    res = _call_gemini_json(sys_m, usr_m, max_tokens=150, stage="TOPIC_RANKER", invocation_id="topic-rank-1", reason="curiosity_ranking")
     if res and res.get("best_title"):
         return str(res["best_title"]).strip()
     return None
@@ -750,7 +750,7 @@ def _extract_json_object(raw_text: str) -> dict:
         return json.loads(match.group(0))
 
 
-def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, stage: str = "SCRIPT_GENERATION") -> Optional[dict]:
+def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, stage: str = "SCRIPT_GENERATION", invocation_id: str = "", reason: str = "initial") -> Optional[dict]:
     if not GEMINI_API_KEY:
         return None
     for model_id in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3-flash-preview"):
@@ -778,7 +778,7 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, st
                 if resp.status_code != 200 or not resp.text.strip():
                     print(f"      Gemini HTTP {resp.status_code} ({model_id}): {resp.text[:180]}")
                     err_type = "QUOTA_EXHAUSTED" if resp.status_code == 429 else ("SERVICE_OVERLOAD" if resp.status_code == 503 else ("MODEL_UNAVAILABLE" if resp.status_code == 404 else f"HTTP_{resp.status_code}"))
-                    RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": resp.status_code, "error_type": err_type, "outcome": "RETRY_OR_FALLBACK", "detail": resp.text[:110]})
+                    RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage_invocation_id": invocation_id or f"{stage.lower()}-1", "reason": reason, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": resp.status_code, "error_type": err_type, "outcome": "RETRY_OR_FALLBACK", "detail": resp.text[:110]})
                     if resp.status_code in (400, 401, 403, 404, 429):
                         # Quota/rate-limit or model unavailable: switch immediately to next model instead of wasting retries
                         break
@@ -790,17 +790,17 @@ def _call_gemini_json(system_msg: str, user_msg: str, max_tokens: int = 3200, st
                 parsed = _extract_json_object(text)
                 if parsed:
                     parsed["_ai_model"] = model_id
-                    RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "NONE", "outcome": "SUCCESS"})
+                    RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage_invocation_id": invocation_id or f"{stage.lower()}-1", "reason": reason, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "NONE", "outcome": "SUCCESS"})
                     RUN_TRACE["script_winner"] = model_id
                     return parsed
-                RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "JSON_PARSE_FAIL", "outcome": "RETRY_OR_FALLBACK"})
+                RUN_TRACE["script_attempts"].append({"request_id": req_id, "correlation_id": corr_id, "stage_invocation_id": invocation_id or f"{stage.lower()}-1", "reason": reason, "stage": stage, "model": model_id, "attempt": attempt + 1, "status": 200, "error_type": "JSON_PARSE_FAIL", "outcome": "RETRY_OR_FALLBACK"})
             except Exception as exc:
                 print(f"      Gemini {model_id} failed ({exc}); trying next...")
     return None
 
 
-def _call_github_models_json(system_msg: str, user_msg: str, max_tokens: int = 3200) -> Optional[dict]:
-    gem = _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens)
+def _call_github_models_json(system_msg: str, user_msg: str, max_tokens: int = 3200, stage: str = "SCRIPT_GENERATION", invocation_id: str = "", reason: str = "initial") -> Optional[dict]:
+    gem = _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens, stage=stage, invocation_id=invocation_id, reason=reason)
     if gem:
         return gem
     if not GITHUB_TOKEN:
@@ -1144,7 +1144,7 @@ Return ONLY valid JSON:
   ]
 }}
 """.strip()
-        data = _normalize_script_scenes(_call_github_models_json(sys_msg, user_msg, max_tokens=6000))
+        data = _normalize_script_scenes(_call_github_models_json(sys_msg, user_msg, max_tokens=6000, stage="SCRIPT_GENERATION", invocation_id="script-gen-1", reason="initial_generation"))
         if data:
             wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
             print(f"      Generated Long-Form script: {len(data['scenes'])} chapters | {wc} words | Title: {data['title']}")
@@ -1168,13 +1168,28 @@ Use 4 acts (HOOK -> CONTEXT -> STORY -> PAYOFF) across 6-8 scenes.
 No fabricated stats, no financial advice. Keep each scene's `headline` to 3-5 punchy words.
 Return ONLY valid JSON with keys: pillar, story_format, topic, title, description, tags, hashtags (3-5 incl #Shorts), youtube_category, pinned_comment, thumbnail {{text, visual_concept, main_subject, composition}}, scenes [{{act, headline, narration_segment, visual_query, layout}}].
 """.strip()
-    data = _normalize_script_scenes(_call_github_models_json(sys_msg, user_msg, max_tokens=2600))
+    min_short_sec = float(os.getenv("SHORT_MIN_DURATION_SEC", "38"))
+    safety_margin_sec = float(os.getenv("SHORT_DURATION_SAFETY_MARGIN_SEC", "6"))
+    min_target_words = int(math.ceil((min_short_sec + safety_margin_sec) * 2.65))  # default (38+6)*2.65 = 117 words (~45s)
+
+    data = _normalize_script_scenes(
+        _call_github_models_json(sys_msg, user_msg, max_tokens=2600, stage="SCRIPT_GENERATION", invocation_id="script-gen-1", reason="initial_generation")
+    )
     if data:
-        wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
-        if wc < 115:
-            print(f"      [WARN] Short script too brief ({wc} words < 115); regenerating with deeper real-world substance...")
-            deeper_msg = user_msg + f"\nIMPORTANT: Your previous draft was only {wc} words (~{wc/2.6:.0f}s). Expand to 135-165 words (~50-58s) using concrete historical/financial examples and clear mechanics — ZERO filler."
-            retry_data = _normalize_script_scenes(_call_github_models_json(sys_msg, deeper_msg, max_tokens=2600))
+        for regen_idx in range(1, 3):
+            wc = sum(len(s["narration_segment"].split()) for s in data["scenes"])
+            if wc >= min_target_words:
+                break
+            reason_str = f"underlength_regeneration_{regen_idx} (wc={wc} < target={min_target_words})"
+            print(f"      [WARN] Short script too brief ({wc} words < {min_target_words} target for {min_short_sec + safety_margin_sec:.0f}s); regenerating ({regen_idx}/2)...")
+            deeper_msg = (
+                user_msg
+                + f"\nCRITICAL LENGTH REQUIREMENT: Your previous draft was only {wc} words (~{wc/2.6:.1f}s), which fails our {min_short_sec:.0f}s minimum."
+                + f" Write 6 scenes of 22-26 words each (total {min_target_words + 15} to 160 words) with concrete historical/economic mechanisms and examples — ZERO fluff or filler."
+            )
+            retry_data = _normalize_script_scenes(
+                _call_github_models_json(sys_msg, deeper_msg, max_tokens=2600, stage="SCRIPT_GENERATION", invocation_id=f"script-gen-{regen_idx + 1}", reason=reason_str)
+            )
             if retry_data and sum(len(s["narration_segment"].split()) for s in retry_data["scenes"]) > wc:
                 data = retry_data
         data.setdefault("story_format", story_format)
@@ -1215,7 +1230,7 @@ def _call_critic_ai_json(system_msg: str, user_msg: str, max_tokens: int = 2400)
                     return _extract_json_object(resp.json()["choices"][0]["message"]["content"])
             except Exception as exc:
                 print(f"      Critic {model_id} failed ({exc}); trying fallback...")
-    return _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens, stage="SCRIPT_CRITIC")
+    return _call_gemini_json(system_msg, user_msg, max_tokens=max_tokens, stage="SCRIPT_CRITIC", invocation_id="script-critic-1", reason="second_mind_audit")
 
 
 def second_mind_script_audit(script: dict, research: dict) -> dict:

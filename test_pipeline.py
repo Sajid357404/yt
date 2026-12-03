@@ -426,5 +426,51 @@ class TestFinanceEngineExcellence(unittest.TestCase):
         self.assertNotEqual(attempts[0]["request_id"], attempts[1]["request_id"])
         self.assertEqual(attempts[0]["correlation_id"], attempts[1]["correlation_id"])
 
+
+    def test_28_central_unverified_claim_with_zero_verified_fails(self):
+        research = {"source_label": "Wiki", "source_url": "https://en.wikipedia.org/wiki/Example", "raw_notes": "Prices rise when supply shrinks relative to demand."}
+        # 1 CENTRAL claim (scene 0 + numeric) that is UNVERIFIED, with 0 VERIFIED -> must FAIL!
+        script = {
+            "title": "Why Everything Becomes Overpriced",
+            "scenes": [
+                {"narration_segment": "In 1974, 83% of global retailers doubled prices overnight due to a secret cartel."},
+                {"narration_segment": "Markets react to scarcity and consumer expectations over time."},
+            ],
+        }
+        rep = fc.verify_script_claims(script, research, allow_live_api=False)
+        self.assertFalse(rep["passed"])
+        self.assertTrue(any("central" in x.lower() for x in rep["critical_issues"]))
+
+    def test_29_underlength_short_triggers_tracked_regeneration(self):
+        import generate_short as gs_mod
+        gs_mod.RUN_TRACE["script_attempts"].clear()
+        short_draft = {"title": "Short Draft", "scenes": [{"narration_segment": "Too short sentence one."}, {"narration_segment": "Too short two."}, {"narration_segment": "Too short three."}, {"narration_segment": "Too short four."}]}
+        full_draft = {"title": "Full Draft", "scenes": [{"narration_segment": " ".join(["word"] * 24)} for _ in range(6)]}
+        calls = []
+        def fake_call(sys_m, usr_m, max_tokens=2600, stage="SCRIPT_GENERATION", invocation_id="", reason="initial"):
+            calls.append((invocation_id, reason))
+            return short_draft if len(calls) == 1 else full_draft
+        research = {"pillar": "Economics", "source_label": "Wiki", "fact_note": "Fact", "raw_notes": "Notes"}
+        with patch.object(gs_mod, "IS_LONG_FORM", False),              patch.object(gs_mod, "_call_github_models_json", side_effect=fake_call):
+            out = gs_mod.generate_script(research, history=[])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0][0], "script-gen-1")
+        self.assertEqual(calls[1][0], "script-gen-2")
+        self.assertIn("underlength_regeneration", calls[1][1])
+        self.assertGreaterEqual(sum(len(s["narration_segment"].split()) for s in out["scenes"]), 117)
+
+    def test_30_stage_invocation_id_logged_in_api_attempts(self):
+        import generate_short as gs_mod
+        gs_mod.RUN_TRACE["script_attempts"].clear()
+        m200 = MagicMock(status_code=200, text='{"ok":true}')
+        m200.json.return_value = {"candidates": [{"content": {"parts": [{"text": "{\"ok\": true}"}]}}]}
+        with patch.object(gs_mod, "GEMINI_API_KEY", "test-key"),              patch("generate_short.requests.post", return_value=m200):
+            gs_mod._call_gemini_json("sys", "usr", stage="SCRIPT_GENERATION", invocation_id="script-gen-1", reason="initial_generation")
+            gs_mod._call_gemini_json("sys", "usr", stage="SCRIPT_GENERATION", invocation_id="script-gen-2", reason="underlength_regeneration_1")
+        att = gs_mod.RUN_TRACE["script_attempts"]
+        self.assertEqual(att[0]["stage_invocation_id"], "script-gen-1")
+        self.assertEqual(att[1]["stage_invocation_id"], "script-gen-2")
+        self.assertEqual(att[1]["reason"], "underlength_regeneration_1")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -219,12 +219,20 @@ def verify_script_claims(
                             note += f" (World Bank US CPI: {wb_cpi['value']} in {wb_cpi['date']})"
                         break
 
+        scene_i = int(item["scene_idx"])
+        is_central = bool(
+            item.get("is_title")
+            or scene_i == 0
+            or item.get("claim_type") == "FINANCIAL_NUMERIC"
+        )
+        criticality = "CENTRAL" if is_central else "PERIPHERAL"
         if item.get("is_title") and status in ("UNVERIFIED", "CONTRADICTED"):
             critical_issues.append(f"Unsupported numeric/factual claim in title: '{c_text}' ({status}).")
         verified_items.append({
-            "scene_idx": int(item["scene_idx"]),
+            "scene_idx": scene_i,
             "is_title": bool(item.get("is_title", False)),
             "claim_type": item.get("claim_type", "FINANCIAL_NUMERIC"),
+            "criticality": criticality,
             "claim": c_text,
             "status": status,
             "source_url": matched_url,
@@ -234,6 +242,12 @@ def verify_script_claims(
     counts = {st: sum(1 for v in verified_items if v["status"] == st) for st in VALID_STATUSES}
     total_claims = len(verified_items)
     unverified_cnt = counts.get("UNVERIFIED", 0)
+    supported_cnt = counts.get("VERIFIED", 0) + counts.get("PARTIALLY_VERIFIED", 0)
+    central_unverified = [v for v in verified_items if v["status"] == "UNVERIFIED" and v.get("criticality") == "CENTRAL"]
+    if total_claims >= 1 and supported_cnt == 0 and central_unverified:
+        critical_issues.append(
+            f"Zero verified evidence while {len(central_unverified)} CENTRAL claim(s) remain UNVERIFIED (e.g. '{central_unverified[0]['claim'][:80]}')."
+        )
     if total_claims >= 4 and (unverified_cnt >= 5 or (unverified_cnt / total_claims) > 0.50):
         critical_issues.append(
             f"Too many unverified claims ({unverified_cnt}/{total_claims} UNVERIFIED — exceeds 50% / 5-claim safety threshold)."
