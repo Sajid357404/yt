@@ -1047,5 +1047,36 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0041",
+    "video_format": "short",
+    "key": "wiki:exit strategy",
+    "topic": "Exit strategy",
+    "title": "Why Generals & Founders Need an Exit Strategy",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Entrepreneurship) \u2014 Exit strategy",
+    "source_url": "https://en.wikipedia.org/wiki/Exit_strategy",
+    "published_date": null,
+    "duration_sec": 22.9,
+    "script": "Every smart founder builds an exit strategy before launching their business. Without a planned exit, you risk getting trapped in a costly quagmire. The term actually comes from military strategy to minimize blood and treasure. It entered public awareness during 1993 after the Battle of Mogadishu in Somalia. At worst, it saves face. At best, it secures a massive win.",
+    "pinned_comment": "An exit strategy isn't quitting. It's math.",
+    "media_ids": [
+      "pixvid:88219",
+      "pixvid:39892",
+      "pixvid:18943",
+      "pixvid:124281",
+      "pixvid:233770"
+    ],
+    "generated_at_utc": "2026-12-03 11:06 UTC",
+    "analytics": {
+      "video_id": "zaFgY3f-lxM",
+      "published_at_utc": "2026-12-03T13:07:12Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
