@@ -976,5 +976,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0039",
+    "video_format": "short",
+    "key": "news:highest mortgage rates in 3 years chills the housing market - the new york times",
+    "topic": "Highest Mortgage Rates in 3 Years Chills the Housing Market",
+    "title": "Housing Market Freezes Fast",
+    "category": "FINANCE NEWS",
+    "story_format": "Case Study Breakdown",
+    "source": "Google News Global Economics \u2014 Highest Mortgage Rates in 3 Years Chills the Housing Market - The New York Times",
+    "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdWdGdXZlUEhMOW9raDR2Y0p4TExiUlpqdmRQQm5mbFJXS3VwaUgzMFNzcUZ4ZTVfS1gybmJUenZOQW9DWlJySU9RZ1BCcFJQbUlOa2FaWWtlTFF5VEg0SmtxZnlMekhEakxUdVA0RF9hQWhKOTRGQXRCQXlEa3dLVURRMXo?oc=5",
+    "published_date": "Thu, 08 Oct 2026 07:00:00 GMT",
+    "duration_sec": 31.27,
+    "script": "Mortgage rates just hit their highest level in three years. According to the New York Times, this sudden surge is seriously chilling the housing market. Borrowing costs jumped sharply, pushing monthly payments out of reach for everyday buyers. At the same time, existing owners refuse to sell and lose their current low rates. This standoff creates a frozen market where transactions slow to a crawl. Fewer buyers can qualify, forcing sellers to reconsider their high asking prices. High rates are reshaping real estate. Watch this space for the next shift.",
+    "pinned_comment": "Are you pausing your home search or pushing through? Let us know below.",
+    "media_ids": [
+      "pixvid:22840",
+      "pixvid:64759",
+      "pixvid:397",
+      "pixvid:13006",
+      "pixvid:63973",
+      "pixvid:198888",
+      "pixvid:80724"
+    ],
+    "generated_at_utc": "2026-12-03 01:04 UTC",
+    "analytics": {
+      "video_id": "65Dqvk79SvU",
+      "published_at_utc": "2026-12-03T03:04:54Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
