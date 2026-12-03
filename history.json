@@ -1009,5 +1009,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0040",
+    "video_format": "long",
+    "key": "news:australia's growth slows to more than 1-year low at 1.9% in third quarter, missi",
+    "topic": "Australia GDP Slowdown",
+    "title": "Why Australia's Economy Just Hit a 1-Year Wall",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Economy \u2014 Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+    "source_url": "https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html",
+    "published_date": "Wed, 02 Dec 2026 08:28:24 GMT",
+    "duration_sec": 439.25,
+    "script": "On December 2, 2026, the Australian Bureau of Statistics released a set of numbers that caught economists completely off guard. Gross domestic product expanded by just 1.9% in the July to September period compared to a year ago. Reuters polled economists ahead of the release, and they expected 2.1% growth. It missed the mark. Not only that, but it slowed down from the prior quarter's 2.1% rise. On a quarter-on-quarter basis, the economy grew by a meager 0.3%, missing the estimated 0.5% growth. This is the slowest growth rate Australia has seen in more than a year. When economic growth throttles down like this while consumer prices are running hot, central bankers face a brutal math problem. They have to decide whether to keep squeezing an already slowing economy to fight stubborn inflation, or back off and risk letting prices spiral out of control. To understand how we reached this exact friction point, we have to look inside the gross domestic product data itself. The headline number hides a massive tug-of-war between private sector capital expenditure and everyday consumer behavior. On one side, businesses are spending heavily on infrastructure. On the other side, families are pulling back. This split reveals deep vulnerabilities in how modern developed economies handle aggressive monetary policy tightening. Grace Kim, head of national accounts at the statistics bureau, described the quarter as a result of multiple offsetting influences. While household spending stayed subdued, investment in new housing, state government infrastructure, and data centers rose sharply. Private business investment jumped 6.6% from the previous quarter. Compared to a year earlier, it was a massive 14.2% higher. Companies are pouring billions into physical assets, specifically data centers and energy infrastructure. The artificial intelligence boom and digital transformation require immense physical footprints. Firms are buying servers, wiring power grids, and building massive server farms across Australia. But this capital expenditure boom carries a hidden structural catch that alters the macroeconomic math. A huge share of that spending went toward imported equipment. When a company buys foreign-made high-tech servers, that transaction counts as private investment in the GDP formula, but it also counts as an import. Because imports are subtracted when calculating total domestic production, the influx of foreign tech created a staggering 0.9 percentage-point drag on quarterly growth. The very investments driving future productivity are actively dragging down current GDP figures. While tech infrastructure investments surged, everyday consumers experienced a very different reality. Household consumption rose by a modest 0.5% in the third quarter. That growth was almost entirely driven by essential goods and services. When you look closer at discretionary spending, the numbers tell a stark story of household belt-tightening. Spending on discretionary items actually fell by 0.1%. Australians actively cut back on recreation and culture. Families are prioritizing groceries, utilities, and essential bills while trimming the fat off their budgets. This pullback is a direct consequence of high interest rates engineered by the Reserve Bank of Australia. The RBA raised the cash rate to 4.85%, marking its highest level since November 2008. When mortgage rates and borrowing costs sit at 17-year highs, household cash flows take a direct hit. Abhijit Surya, a senior APAC economist at Capital Economics, points out that real household spending is now on track to fall outright in the fourth quarter. If that prediction holds true, it will mark the first quarterly decline in household spending in three full years. The monetary brakes are finally locking up the consumer engine, exactly as central bankers intended when they started hiking rates to cool down aggregate demand. The central bank's dilemma is that growth is slowing down, but inflation refuses to cooperate",
+    "pinned_comment": "Do you think central banks are finished raising rates, or is sticky inflation going to force another move?",
+    "media_ids": [
+      "pixvid:42932",
+      "pixvid:106087",
+      "pixvid:107",
+      "pixvid:31577",
+      "pixvid:46922",
+      "pixvid:46924",
+      "pixvid:21118",
+      "pixvid:5278",
+      "pixvid:23258",
+      "pixvid:284518",
+      "pixvid:26367",
+      "pixvid:5372"
+    ],
+    "generated_at_utc": "2026-12-03 07:10 UTC",
+    "analytics": {
+      "video_id": "sNhCwtVmPgQ",
+      "published_at_utc": "2026-12-03T09:11:04Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
