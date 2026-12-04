@@ -1249,5 +1249,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0047",
+    "video_format": "short",
+    "key": "news:youtube to pay $415 million to air the oscars in a multiyear deal",
+    "topic": "YouTube to pay $415 million to air the Oscars in a multiyear deal",
+    "title": "Why YouTube Just Bought The Oscars",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Business — YouTube to pay $415 million to air the Oscars in a multiyear deal",
+    "source_url": "https://www.cnbc.com/2026/12/03/youtube-oscars-rights-deal.html",
+    "published_date": "Thu, 03 Dec 2026 23:08:47 GMT",
+    "duration_sec": 45.37,
+    "script": "Google's YouTube just secured the streaming rights to the Oscars in a massive four hundred fifteen million dollar deal. Disclosed financial statements reveal YouTube will serve as the exclusive home for the awards show from twenty twenty-nine through twenty thirty-three. YouTube pays an average of eighty-three million per year. That is significantly less than the roughly one hundred forty-nine million Disney pays in twenty twenty-eight. This shift happens as Oscars viewership dropped nine percent to seventeen point nine million viewers on traditional television networks this year. The ceremony also moves to a larger venue at L.A. Live, giving the nonprofit Academy full control over lucrative sponsorships. The disclosure coincides with YouTube TV raising its standard monthly subscription price to eighty-nine ninety-nine for users.",
+    "pinned_comment": "Streaming is officially rewriting Hollywood. What do you think of this move?",
+    "media_ids": [
+      "pixvid:48569",
+      "pixvid:144654",
+      "pixvid:20833",
+      "pixvid:27519",
+      "pixvid:282086",
+      "pixvid:130720"
+    ],
+    "generated_at_utc": "2026-12-04 11:05 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
