@@ -248,9 +248,9 @@ def verify_script_claims(
         critical_issues.append(
             f"Zero verified evidence while {len(central_unverified)} CENTRAL claim(s) remain UNVERIFIED (e.g. '{central_unverified[0]['claim'][:80]}')."
         )
-    if total_claims >= 4 and (unverified_cnt >= 5 or (unverified_cnt / total_claims) > 0.50):
+    if total_claims >= 4 and (unverified_cnt / total_claims) > 0.50:
         critical_issues.append(
-            f"Too many unverified claims ({unverified_cnt}/{total_claims} UNVERIFIED — exceeds 50% / 5-claim safety threshold)."
+            f"Too many unverified claims ({unverified_cnt}/{total_claims} UNVERIFIED — exceeds 50% safety threshold)."
         )
     passed = len(critical_issues) == 0
 

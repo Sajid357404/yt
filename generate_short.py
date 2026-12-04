@@ -1927,10 +1927,17 @@ def create_widescreen_chapter_slide(
             bx0 = 1225 + i * slot_w
             bx1 = bx0 + min(92, slot_w - 28)
             g.rounded_rectangle([(bx0, base_y - bh), (bx1, base_y)], radius=14, fill=(*accent, min(255, 130 + i * 35)))
+            max_lbl_w = max(72, slot_w - 18)
+            disp_f = _load_font(22, bold=True)
             disp = str(it.get("display", int(vals[i])))[:10]
-            g.text((bx0, base_y - bh - 44), disp, font=val_f, fill=(255, 255, 255, 245))
+            while g.textbbox((0, 0), disp, font=disp_f)[2] > max_lbl_w and len(disp) > 3:
+                disp = disp[:-2].rstrip() + "…"
+            g.text((bx0, base_y - bh - 36), disp, font=disp_f, fill=(255, 255, 255, 245))
+            lbl_s_f = _load_font(19, bold=False)
             lbl = str(it.get("label", ""))[:10]
-            g.text((bx0, base_y + 16), lbl, font=lbl_f, fill=(148, 163, 184, 230))
+            while g.textbbox((0, 0), lbl, font=lbl_s_f)[2] > max_lbl_w and len(lbl) > 3:
+                lbl = lbl[:-2].rstrip() + "…"
+            g.text((bx0, base_y + 16), lbl, font=lbl_s_f, fill=(148, 163, 184, 230))
         g.line([(1205, base_y + 4), (1785, base_y + 4)], fill=(255, 255, 255, 90), width=3)
     elif ctype == "compare" and cd.get("left_val") and cd.get("right_val"):
         g.rounded_rectangle([(1210, 380), (1480, 810)], radius=22, fill=(255, 255, 255, 18), outline=(255, 255, 255, 70), width=2)
@@ -2367,7 +2374,7 @@ def build_visual_clips(script: dict, scene_durations: List[float], work_dir: Pat
                 vf = (
                     f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
                     f"crop={VIDEO_WIDTH}:{VIDEO_HEIGHT},setsar=1,fps={VIDEO_FPS},setpts=PTS-STARTPTS,"
-                    f"eq=brightness=-0.18:contrast=1.15:saturation=0.72,"
+                    f"eq=brightness=-0.08:contrast=1.10:saturation=0.82,"
                     f"drawbox=x=0:y=0:w=iw:h=240:color=black@0.58:t=fill,"
                     f"drawtext=text='{hl}':fontcolor=white:fontsize=46:x=(w-text_w)/2:y=120"
                 )
