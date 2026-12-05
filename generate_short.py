@@ -1915,9 +1915,14 @@ def create_widescreen_chapter_slide(
             if si < len(steps) - 1:
                 g.line([(1495, y0 + 104), (1495, y0 + 144)], fill=(*accent, 220), width=4)
                 g.polygon([(1484, y0 + 134), (1506, y0 + 134), (1495, y0 + 148)], fill=(*accent, 220))
-    elif ctype == "bars" and isinstance(cd.get("items"), list) and len(cd["items"]) >= 2:
-        items = cd["items"][:4]
-        vals = [max(1.0, float(it.get("value", 10) or 10)) for it in items]
+    elif ctype == "bars" and isinstance(cd.get("items"), list) and len([x for x in cd["items"] if isinstance(x, dict)]) >= 2:
+        items = [x for x in cd["items"] if isinstance(x, dict)][:4]
+        def _safe_num(v) -> float:
+            try:
+                return max(1.0, float(re.sub(r"[^0-9.\-]", "", str(v)) or 10.0))
+            except Exception:
+                return 10.0
+        vals = [_safe_num(it.get("value", 10)) for it in items]
         max_v = max(vals) or 1.0
         base_y = 770
         max_h = 340
@@ -3055,4 +3060,14 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as _fatal_exc:
+        import traceback
+        tb = traceback.format_exc()
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        (OUTPUT_DIR / "run_diagnostics.md").write_text(
+            f"## ❌ Fatal Crash Before Publication Gate\n\n```text\n{tb[-2500:]}\n```\n",
+            encoding="utf-8",
+        )
+        raise
