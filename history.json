@@ -1492,5 +1492,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0054",
+    "video_format": "short",
+    "key": "book:The Intelligent Investor:Mr. Market explained \u2014 treating daily stock price swings as offers, not instructions",
+    "topic": "Mr. Market and The Intelligent Investor by Benjamin Graham",
+    "title": "Why You Should Ignore Stock Prices (The Mr. Market Rule)",
+    "category": "FINANCE BOOKS",
+    "story_format": "Case Study Breakdown",
+    "source": "The Intelligent Investor by Benjamin Graham",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 54.53,
+    "script": "Imagine a business partner who bangs on your front door every single morning, shouting completely unhinged buyout prices. In 1949, Columbia professor Benjamin Graham introduced this legendary allegory in The Intelligent Investor. He called him Mr. Market. Mr. Market has severe emotional swings. One day he feels invincible euphoria, and the very next, absolute black depression. When he feels euphoric, he names absurdly high prices and demands to buy out your half of the business. When fear takes over, he panics about phantom disasters and desperately begs you to buy his shares for pennies. The amateur's fatal mistake is assuming Mr. Market knows what the business is actually worth and panicking alongside him. Benjamin Graham offered a stark alternative: Mr. Market is there to serve you, never to direct or instruct you. Stock tickers do not issue commands. They are merely optional daily quotes you are completely free to ignore.",
+    "pinned_comment": "Do you check your stock portfolio daily, or do you treat Mr. Market like an annoying neighbor?",
+    "media_ids": [
+      "pixvid:20459",
+      "pixvid:385954",
+      "pixvid:338956",
+      "pixvid:187690",
+      "pixvid:83874",
+      "pixvid:142641",
+      "pixvid:51326",
+      "pixvid:2509"
+    ],
+    "generated_at_utc": "2026-12-05 13:04 UTC",
+    "analytics": {
+      "video_id": "Pkm_5GR7TEc",
+      "published_at_utc": "2026-12-05T15:04:28Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
