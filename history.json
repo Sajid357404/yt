@@ -1459,5 +1459,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0053",
+    "video_format": "short",
+    "key": "wiki:accredited investor",
+    "topic": "Accredited investor",
+    "title": "The Accredited Investor Myth Explained",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Investment) \u2014 Accredited investor",
+    "source_url": "https://en.wikipedia.org/wiki/Accredited_investor",
+    "published_date": null,
+    "duration_sec": 58.07,
+    "script": "Myth: Becoming an accredited investor means passing a test. People think it proves you are a financial genius. Reality: Regulators do not test your market knowledge. They only check how much money you have. High-risk deals are legally off-limits to everyday retail investors. Think early-stage venture capital, private equity, and speculative hedge funds. Public companies must publish audited financial disclosures. Private deals do not. The law restricts access to protect everyday savers from losing their shirts. Criteria change around the world. In Australia, under the Corporations Act 2001, a licensed accountant must verify your eligibility with a formal certificate. The threshold requires net assets of two point five million dollars. Alternatively, you must show gross income of two hundred fifty thousand dollars two years running. Accreditation is never an endorsement of skill. It just proves to regulators that you can afford to lose money without relying on state consumer protections.",
+    "pinned_comment": "Would you prefer open access to private startups, or do wealth restrictions protect everyday savers? Share your take below!",
+    "media_ids": [
+      "pixvid:133366",
+      "pixvid:42470",
+      "pixvid:1035",
+      "pixvid:390432",
+      "pixvid:16160",
+      "pixvid:3122",
+      "pixvid:10847"
+    ],
+    "generated_at_utc": "2026-12-05 11:03 UTC",
+    "analytics": {
+      "video_id": "NqNF76HJ5_8",
+      "published_at_utc": "2026-12-05T13:04:47Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
