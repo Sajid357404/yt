@@ -1732,5 +1732,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0061",
+    "video_format": "short",
+    "key": "news:junk bond yields top 18% as ccc stress grows. what it means for fund investors",
+    "topic": "Junk Bond Yields Top 18%",
+    "title": "Junk Bond Yields Explode Past 18%",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "CNBC Investing — Junk bond yields top 18% as CCC stress grows. What it means for fund investors",
+    "source_url": "https://www.cnbc.com/2026/12/04/junk-bond-ccc-yields-bond-funds.html",
+    "published_date": "Fri, 04 Dec 2026 21:42:58 GMT",
+    "duration_sec": 47.7,
+    "script": "The junkiest corporate debt is flashing serious distress. Yields on CCC-rated junk bonds have surged past eighteen percent. Option-adjusted spreads for the lowest cohort recently topped fourteen hundred basis points. Investors clearly view these riskier issues with alarm. Bank of America reports CCC debt produced a negative seven point seven percent total return this year, dragging down broader indexes. Meanwhile, top tier BB-rated debt holds up much better. Yields sit near seven percent, proving the market is completely bifurcated. Vanguard notes these drops subtract half a percent from high yield returns. Fund investors need to watch their underlying credit quality closely. Check your ETF exposure today. Know exactly how much low-rated debt sits inside your fixed income portfolio right now.",
+    "pinned_comment": "Are you watching the spread between BB and CCC debt? Let us know below.",
+    "media_ids": [
+      "pixvid:147",
+      "pixvid:7047",
+      "pixvid:5088",
+      "pixvid:22512",
+      "pixvid:154835",
+      "pixvid:184814"
+    ],
+    "generated_at_utc": "2026-12-06 17:07 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
