@@ -1630,5 +1630,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0058",
+    "video_format": "short",
+    "key": "wiki:finnish startup scene",
+    "topic": "Finnish startup scene",
+    "title": "How Finland Built a Tech Powerhouse",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Entrepreneurship) \u2014 Finnish startup scene",
+    "source_url": "https://en.wikipedia.org/wiki/Finnish_startup_scene",
+    "published_date": null,
+    "duration_sec": 53.43,
+    "script": "Think Finland only exports snow and heavy metal? Think again. This Nordic nation birthed Angry Birds, Wolt, and Supercell. But how did it start? The myth says Finnish startups popped up overnight. The reality? Entrepreneurship there goes way back, driven originally by the grassroots tech demo scene before nineteen-ninety-five. When the US dot-com bubble burst between nineteen-ninety-five and two-thousand, many firms crashed. Yet Finnish pioneers built lasting foundations right through the economic chaos. Consider Iobox. Formed in nineteen-ninety-nine as a mobile web portal, it sold to Telefonica in two-thousand for a staggering two hundred fifty million dollars. That massive deal stood as Finland's largest venture capital exit until MySQL sold for one billion dollars in two thousand eight. So modern tech hubs do not happen by accident. They grow from decades of coding communities weathering global market bubbles.",
+    "pinned_comment": "Which Finnish tech giant is your favorite? Let us know below!",
+    "media_ids": [
+      "pixvid:83865",
+      "pixvid:136256",
+      "pixvid:248691",
+      "pixvid:129426",
+      "pixvid:2367",
+      "pixvid:4723"
+    ],
+    "generated_at_utc": "2026-12-06 11:09 UTC",
+    "analytics": {
+      "video_id": "2-Uzn_QIvm8",
+      "published_at_utc": "2026-12-06T13:10:25Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
