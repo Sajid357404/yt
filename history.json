@@ -1662,5 +1662,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0059",
+    "video_format": "short",
+    "key": "wiki:intrapreneurial bricolage",
+    "topic": "Intrapreneurial bricolage",
+    "title": "Intrapreneurial Bricolage: Build Without Money",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Entrepreneurship) \u2014 Intrapreneurial bricolage",
+    "source_url": "https://en.wikipedia.org/wiki/Intrapreneurial_bricolage",
+    "published_date": null,
+    "duration_sec": 45.3,
+    "script": "Big companies waste billions on new products. But the best corporate innovators use a clever trick called intrapreneurial bricolage. Coming from a French term for makeshift work, it means building groundbreaking things using only the random materials immediately at hand. Anthropologist Claude L\u00e9vi-Strauss described the bricoleur as a flexible worker who achieves the impossible without specialized tools or large budgets. Instead of demanding massive funding from executives, these smart employees find hidden utility in resources everyone else completely overlooks daily. Limited resources force you to stop waiting for permission and start hacking together functional prototypes using what is already sitting nearby. Next time your project lacks funding, remember that strict constraints spark better products than infinite money ever could.",
+    "pinned_comment": "Resource scarcity isn't a bug in business; it's the ultimate catalyst for creative problem solving.",
+    "media_ids": [
+      "pixvid:137249",
+      "pixvid:137253",
+      "pixvid:1112",
+      "pixvid:47802",
+      "pixvid:47216",
+      "pixvid:198753"
+    ],
+    "generated_at_utc": "2026-12-06 13:11 UTC",
+    "analytics": {
+      "video_id": "vZnqNVN4RZ8",
+      "published_at_utc": "2026-12-06T15:12:15Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
