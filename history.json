@@ -1560,5 +1560,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0056",
+    "video_format": "short",
+    "key": "news:uk inflation to hit 4.5% in 2027 as oecd predicts another interest rate hike - m",
+    "topic": "UK Inflation and OECD Interest Rate Hike Forecast",
+    "title": "UK Inflation Shock: Rates to Stay High",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "Google News Macroeconomics — UK Inflation to Hit 4.5% in 2027 as OECD Predicts Another Interest Rate Hike - Morningstar",
+    "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQ0YxMXNGcDZvX1N2d1drRTBzTkUyZXdiWVYxMzJvNi1XWHJIT3lJZnFRRlNXaUpEWkF1dHB3NFRRTTRJaFJUSjhDVXpoX3dydEtfZVVGZ3NvR2liekEzTzJEOWJ3V2s4UWp4QWppZ2I0aDZpMFBrenlZcldoYmN6T2UxLXRWb0d5Nmx1bjM0ZzZNTzB6OXlKMC0zMFA0cXpFWVV2TVhTZHpkZzBSZkxr?oc=5",
+    "published_date": "Fri, 04 Dec 2026 11:27:20 GMT",
+    "duration_sec": 47.33,
+    "script": "Your grocery bills might stay painful much longer. The OECD just dropped a heavy forecast for the British economy. According to official reports, UK inflation is projected to climb back up to four point five percent by the year twenty twenty-seven. That is well above the central bank target. Because of this sticky price pressure, the OECD specifically forecasts another interest rate hike ahead. Remember, the four point five percent figure is a reported economic forecast. Commentators argue this proves monetary policy must stay tight. Higher rates mean expensive mortgages and costlier business loans. Savers win briefly, but borrowers absorb the real economic friction. Practical playbook move? Lock in fixed costs where possible and ignore the daily noise. Plan your cash flow for sticky inflation.",
+    "pinned_comment": "Are central banks losing control of sticky inflation? Drop your thoughts below.",
+    "media_ids": [
+      "pixvid:138499",
+      "pixvid:148596",
+      "pixvid:127943",
+      "pixvid:108459",
+      "pixvid:210783",
+      "pixvid:3757"
+    ],
+    "generated_at_utc": "2026-12-06 01:03 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
