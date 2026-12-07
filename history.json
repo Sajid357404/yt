@@ -1836,5 +1836,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0064",
+    "video_format": "short",
+    "key": "news:how rising mortgage rates are hitting the housing market hard - the hill",
+    "topic": "How Rising Mortgage Rates Hit Housing",
+    "title": "Why Rising Mortgage Rates Just Froze Housing",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "Google News Global Economics — How rising mortgage rates are hitting the housing market hard - The Hill",
+    "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTTQ4UTd6dEdhTUJrcWF2SXVleE5XSXlwUmJYQ1RhalF2My01SC1TRFZWSGwxRndQR1VpbFU3am1td1NFZi02b3dmVXFyc3RJQ1VHaTJJbXhJdWVLcjNjYlJJcEJ4b3hEQ0E5dDh3Vm0wbk10ZW1HWFlvVFdCbGt5VWd6RW1QdS1wRkhSOU9ETjNKYVQ3YnBJczl6VC1JX1pqWnY5d2tOdF9BVy1LSHhNSE5tYUNrbWtkRXNZ0gHAAUFVX3lxTE9MRXZKZ3FWQlowc0lWYkRHTkNLcV9nSFBCbVFGZmFUZVBaS0RmZTBsbjBESEdJanBxZ3FaZ1FmYzV5ZzBJdjNHZjA2eHlWa256WWFIVE1mNnE5ZmRlUzF1bHRWaDh6Y0swangtVWUtZEFMNkhyTFpEWk5XdlBKQzRiMWVIRUZ2cnFQT1AxWV9wRmxqeWxfM2FBVjd3czJzUTY5WmtoZXI3UWZ5MEZNdEd2a3NZdFBSZW50LTZzWnNSQw?oc=5",
+    "published_date": "Tue, 06 Oct 2026 07:00:00 GMT",
+    "duration_sec": 57.6,
+    "script": "Mortgage rates are spiking, and the housing market just hit a massive wall. Buyers are freezing, sellers are stuck, and monthly payments are surging. When interest rates climb, home borrowing power collapses instantly. A home buyer qualifying for five hundred thousand dollars last year now affords far less today. That rate shock cuts total purchasing power by nearly thirty percent. Meanwhile, existing homeowners refuse to sell because they hold locked-in three percent mortgages. This lock-in effect freezes available inventory across the nation. Homebuilders slow new construction, inventory shrinks, and total sales plunge to multi-year historic lows. Data shows transaction volume dropping while median monthly payments reach records. Sellers who must move are forced to drop asking prices or offer rate concessions. The practical playbook? Calculate payments at current real rates, not temporary discounts. Negotiate aggressive seller concessions, and never overextend on short-term variable debt.",
+    "pinned_comment": "Are high mortgage rates keeping you on the sidelines right now?",
+    "media_ids": [
+      "pixvid:185341",
+      "pixvid:176098",
+      "pixvid:74914",
+      "pixvid:161178",
+      "pixvid:31772",
+      "pixvid:7954"
+    ],
+    "generated_at_utc": "2026-12-07 11:06 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
