@@ -1939,5 +1939,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0067",
+    "video_format": "short",
+    "key": "wiki:economy of the inca empire",
+    "topic": "Economy of the Inca Empire",
+    "title": "How the Inca Empire Thrived Without Money",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Economic history) \u2014 Economy of the Inca Empire",
+    "source_url": "https://en.wikipedia.org/wiki/Economy_of_the_Inca_Empire",
+    "published_date": null,
+    "duration_sec": 62.73,
+    "script": "Myth: You need gold coins, paper cash, and open stock markets to build a massive global superpower. Reality: The legendary Inca Empire used zero money. Between 1438 and 1532, the Incas ruled millions across South America without a single shop, bank, or currency. Yet, extreme famine was virtually nonexistent. Instead of paying taxes in coins, citizens paid through organized physical work. Basic social units, called ayllus, pooled labor under strict systems of mutual reciprocity. The central government directed this labor by region to construct thousands of agricultural terraces, massive food storage vaults, and high-altitude mountain highways. When Spanish invaders arrived in 1532, they expected primitive barter. Instead, they were stunned by an incredibly rich civilization powered entirely by state-regulated labor. Austrian economist Karl Polanyi highlighted this non-market model. The Incas proved that raw human organization and social trust can move mountains without paper currency.",
+    "pinned_comment": "Could a modern society function without money by relying purely on labor reciprocity?",
+    "media_ids": [
+      "pixvid:277097",
+      "pixvid:18390",
+      "pixvid:10822",
+      "pixvid:66547",
+      "pixvid:63962",
+      "pixvid:126946"
+    ],
+    "generated_at_utc": "2026-12-07 17:04 UTC",
+    "analytics": {
+      "video_id": "nNTLxxeGIOs",
+      "published_at_utc": "2026-12-07T19:04:24Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
