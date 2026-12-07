@@ -1868,5 +1868,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0065",
+    "video_format": "short",
+    "key": "book:The Richest Man in Babylon:Putting saved cash to work so your money earns money while you sleep",
+    "topic": "Putting saved cash to work (The Richest Man in Babylon)",
+    "title": "Why Your Savings Account Is Bleeding You Dry 🩸 #Shorts",
+    "category": "FINANCE BOOKS",
+    "story_format": "Practical Playbook",
+    "source": "The Richest Man in Babylon by George S. Clason",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 57.77,
+    "script": "Leaving ten thousand dollars sitting completely dead inside a standard checking account is silent financial self-sabotage. You bleed purchasing power every single day. In 1926, author George Clason wrote a classic masterclass uncovering how ancient Babylonians generated vast fortunes without modern financial markets. Arkad, the legendary richest man in Babylon, proved that simply hoarding gold coins in a clay pot keeps you broke forever. He put his saved gold to work by funding reputable shield-makers, collecting a steady stream of profitable interest payments each month. Crucially, Arkad reinvested those earnings immediately. He forced his gold’s children—and its grandchildren—to generate even more income for his estate. If your cash sits idle in 2024, inflation quietly devours your buying power by three to four percent every year. Stop hoarding raw cash. Deploy your savings into broad index funds or high-yield accounts. Make every dollar a worker that never sleeps.",
+    "pinned_comment": "Is your cash working for you or sitting idle? Drop your favorite low-cost index fund or high-yield strategy below!",
+    "media_ids": [
+      "pixvid:4817",
+      "pixvid:1823",
+      "pixvid:5360",
+      "pixvid:136297",
+      "pixvid:2265",
+      "pixvid:50622",
+      "pixvid:202987"
+    ],
+    "generated_at_utc": "2026-12-07 13:05 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
