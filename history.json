@@ -1971,5 +1971,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0068",
+    "video_format": "short",
+    "key": "news:mortgage rates are rising, and nobody is moving: 10 stats illustrate the state o",
+    "topic": "US housing market freeze due to rising mortgage rates",
+    "title": "Why Nobody Is Moving In The US Housing Market",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "Google News Global Economics \u2014 Mortgage rates are rising, and nobody is moving: 10 stats illustrate the state of the US housing market - Business Insider",
+    "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPSC1mdkhiZmgwZzJ3N2lUdG12d05XUW5pYkFkanZfTXdQZDBQcUlmQWFPRmtXalFoVGJJUTlnck9laHlzcEdKem43NUxYZlRQdXhuWDA4MHluMjRCVlVBLVBFLTJhbTJiRjM2QTlBSjB3V2dGR2tsSERXTEpydW9XcUJvVkY2V1JpcDNKN2xuQXp0WG5kaXF2LVRIc3VQUkk0Y1E?oc=5",
+    "published_date": "Tue, 01 Sep 2026 07:00:00 GMT",
+    "duration_sec": 48.93,
+    "script": "The American housing market is completely stuck right now. Mortgage rates keep climbing, and literally nobody is moving anywhere. Business Insider analyzed ten startling statistics showing the current state of real estate. Borrowing costs have surged significantly across the board. Millions of homeowners locked in ultra-low rates years ago. Trading those away for today's expensive loans makes zero financial sense. Because current owners refuse to sell, housing inventory remains historically low. Buyers are competing fiercely for a tiny fraction of available properties. High rates created a massive standoff. Sellers won't budge, buyers can't afford the jump, and the entire system remains completely frozen. Until borrowing costs drop or economic reality shifts, expect this unprecedented housing market paralysis to continue holding the country hostage.",
+    "pinned_comment": "Are you currently stuck in your home because of high mortgage rates? Drop a comment below.",
+    "media_ids": [
+      "pixvid:3584",
+      "pixvid:88883",
+      "pixvid:1028",
+      "pixvid:63749",
+      "pixvid:198752",
+      "pixvid:53902"
+    ],
+    "generated_at_utc": "2026-12-08 01:07 UTC",
+    "analytics": {
+      "video_id": "Jg2pvFC1MZg",
+      "published_at_utc": "2026-12-08T03:07:58Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
