@@ -2041,5 +2041,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0070",
+    "video_format": "short",
+    "key": "wiki:credit score in the united states",
+    "topic": "Credit score in the United States",
+    "title": "The Invisible Number Controlling Your Wallet",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Personal finance) \u2014 Credit score in the United States",
+    "source_url": "https://en.wikipedia.org/wiki/Credit_score_in_the_United_States",
+    "published_date": null,
+    "duration_sec": 48.1,
+    "script": "A three-digit number dictates whether you buy a house or lease a car. But where did this invisible score actually come from? Banks use your credit report to calculate the exact risk of you failing to repay borrowed money. It replaces manual underwriting entirely. Lenders claim this standardization makes credit cheaper and more accessible. Under the 2010 Dodd-Frank Act, a denied loan guarantees you a free score report. However, the Consumer Financial Protection Bureau estimates twenty six million Americans lack any credit record. They remain entirely invisible to major bureaus. Millions more are unscoreable under standard models. This means your financial life is quietly judged by a hidden algorithm tracking your history. Always check your official reports annually. Knowing the mechanism keeps you in control of your financial destiny.",
+    "pinned_comment": "Did you know 26 million Americans are completely credit invisible? Drop your thoughts below!",
+    "media_ids": [
+      "pixvid:7027",
+      "pixvid:10839",
+      "pixvid:136750",
+      "pixvid:162719",
+      "pixvid:267741",
+      "pixvid:28042"
+    ],
+    "generated_at_utc": "2026-12-08 11:11 UTC",
+    "analytics": {
+      "video_id": "xW0diFj-yJg",
+      "published_at_utc": "2026-12-08T13:11:52Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
