@@ -2073,5 +2073,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0071",
+    "video_format": "short",
+    "key": "wiki:government-granted monopoly",
+    "topic": "Government-granted monopoly",
+    "title": "Why Governments Outlaw Your Business Rivals",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Market failure) \u2014 Government-granted monopoly",
+    "source_url": "https://en.wikipedia.org/wiki/Government-granted_monopoly",
+    "published_date": null,
+    "duration_sec": 59.5,
+    "script": "Imagine launching a brand-new business. Then, the government steps in and outlaws all of your potential competitors. That is a government-granted monopoly. Economists also refer to this setup as a de jure monopoly. Unregulated monopolies win market share by outperforming rivals. But a de jure monopoly relies strictly on legal force. If an ambitious entrepreneur tries to offer a competing service, government agencies legally shut them down immediately. You experience this regularly. Think of local electric utilities, city cable franchises, and long-term pharmaceutical drug patents. Advocates claim this structure guarantees public oversight over vital infrastructure. It avoids full state control while keeping services reliable. Opponents counter that it is plain corporate favor-trading. Private owners enjoy guaranteed revenue streams without facing market pressure. When legal barriers destroy market competition, prices surge, innovation stalls out completely, and consumers lose all alternative options.",
+    "pinned_comment": "Is legal protection for essential services worth losing market competition? Drop your thoughts below!",
+    "media_ids": [
+      "pixvid:3626",
+      "pixvid:547",
+      "pixvid:228218",
+      "pixvid:22354",
+      "pixvid:23470",
+      "pixvid:368399",
+      "pixvid:179649",
+      "pixvid:86629"
+    ],
+    "generated_at_utc": "2026-12-08 13:07 UTC",
+    "analytics": {
+      "video_id": "m3PlPm5juTc",
+      "published_at_utc": "2026-12-08T15:08:42Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
