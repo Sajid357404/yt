@@ -2145,5 +2145,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0073",
+    "video_format": "short",
+    "key": "wiki:pensions crisis",
+    "topic": "Pensions crisis",
+    "title": "Why National Pensions Are Mathematically Broken",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Macroeconomics) \u2014 Pensions crisis",
+    "source_url": "https://en.wikipedia.org/wiki/Pensions_crisis",
+    "published_date": null,
+    "duration_sec": 59.67,
+    "script": "Your future retirement check relies on a hidden financial pipeline that is breaking. The pension time bomb has officially started ticking. Public pensions rarely store your tax contributions inside a personalized vault. Instead, national governments operate pay-as-you-go systems. Payroll taxes collected from active young workers today are immediately paid out to cover current retirees. The system requires continuous demographic growth. Here is the structural flaw. Pension obligations require multi-decade planning, but politicians rarely look past four-year election cycles. Retirees live significantly longer today. Meanwhile, low birth rates after the post-war baby boom severely shrank the incoming workforce. When fertility rates collapse, lifetime pension benefits drop below what workers contributed over their entire careers. The math simply fails. Governments face constitutional obligations to care for aging citizens, forcing brutal choices between higher taxes, reduced benefits, or later retirement.",
+    "pinned_comment": "Is your country currently raising the retirement age? Let us know below!",
+    "media_ids": [
+      "pixvid:200636",
+      "pixvid:198755",
+      "pixvid:27453",
+      "pixvid:191518",
+      "pixvid:9788",
+      "pixvid:1210",
+      "pixvid:39786"
+    ],
+    "generated_at_utc": "2026-12-08 17:11 UTC",
+    "analytics": {
+      "video_id": "9EmR3CBD6K4",
+      "published_at_utc": "2026-12-08T19:11:39Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
