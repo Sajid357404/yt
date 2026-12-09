@@ -2212,5 +2212,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0075",
+    "video_format": "long",
+    "key": "news:mortgage rates hit 7% as iran war fallout crushes a weak housing market - the ne",
+    "topic": "Mortgage Rates Hit 7% Amid Geopolitical Conflict",
+    "title": "Why Mortgage Rates Just Hit 7% (And What Comes Next)",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "Google News Global Economics — Mortgage Rates Hit 7% as Iran War Fallout Crushes a Weak Housing Market - The New York Times",
+    "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1PaUNqV3pYSS1PWW1EMmI3cXh6TU00X0RVazl1OGs0dEdHMUdKcmVnVzF5ZFZUWjh4MHFTRnY5S3kyOFZ1V1VNQWNoaWRQTFVtVnZlZ3dYMjNhbDI3dGIxaUtFNUVWZ2dPTVhiVGtpZ2FFZFgzTlExdFdRV0ZEZw?oc=5",
+    "published_date": "Thu, 24 Sep 2026 07:00:00 GMT",
+    "duration_sec": 435.54,
+    "script": "On September 24, 2026, global trading desks picked up a quiet shift that rapidly became a headline crisis. United States mortgage rates officially broke through seven percent. The catalyst did not originate in Washington or on Wall Street. It started thousands of miles away as geopolitical conflict in Iran shook global crude oil supplies. Energy prices surged instantly. Energy inflation triggers broader market panic. In response, global bond markets reacted with violent precision. Investors dumped US Treasuries, sending yields upward. Because standard thirty-year fixed mortgage rates track the ten-year Treasury yield, housing finance costs skyrocketed overnight. The American housing market was already standing on shaky ground. Sales volume had dropped to historic lows. Affordability metrics were stretched past breaking points. Buyers were waiting for interest rate relief that never arrived. Instead, escalating conflict in the Middle East rewrote global interest rate expectations. Higher oil prices mean sustained central bank pressure and persistent inflation. The financial pipes connecting Middle Eastern energy corridors to suburban home contracts proved surprisingly direct. This sudden spike represents a structural wall for millions of families. A market already frozen by high prices now faces borrowing costs that alter household balance sheets completely. To understand how geopolitical conflict spikes home loan costs, follow the money through the bond market. When military actions in Iran threaten oil shipping routes, global energy markets react immediately. Oil prices rise. Energy flows into every sector of the global economy, from shipping fuel to agriculture. When energy costs climb, inflation figures jump. Inflation is the central enemy of fixed-income investors. If a pension fund holds a ten-year bond paying four percent, and inflation rises to five percent, that fund loses purchasing power every single year. To protect their capital, bond investors demand higher returns. They sell off existing Treasuries, driving bond prices down and Treasury yields up. Mortgage lenders construct their rates by taking the ten-year Treasury yield and adding a risk margin, typically around two percentage points. When the ten-year yield surges past four point five percent, mortgage rates inevitably hit seven percent. This hidden incentive mechanism transforms foreign conflict into local mortgage rate spikes. Lenders are not being greedy; they are pricing in systemic risk and global inflation expectations. The entire financial transmission mechanism happens in days, leaving prospective homebuyers completely stranded. The mathematical reality of seven percent interest destroys consumer purchasing power. Let us look at the actual numbers. Consider a standard home buyer purchasing a house with a four hundred thousand dollar mortgage balance. A few years ago, when rates hovered near three percent, the principal and interest payment was approximately sixteen hundred and eighty-six dollars per month. At seven percent, that exact same four hundred thousand dollar loan requires a monthly principal and interest payment of roughly twenty-six hundred and sixty-one dollars. That is a monthly increase of nine hundred and seventy-five dollars. Over a single year, the borrower pays an extra eleven thousand seven hundred dollars in interest alone. Over the thirty-year life of the loan, total interest costs climb from approximately two hundred and seven thousand dollars to over five hundred and fifty-seven thousand dollars. That represents an extra three hundred and fifty thousand dollars paid directly to financial institutions for the exact same physical asset. The underlying house did not gain extra bedrooms or upgraded finishes. Its physical utility remained identical. Only the financial friction changed. Income growth has not kept pace with a fifty-eight percent jump in monthly loan obligations, pricing millions out completely. This interest rate spike",
+    "pinned_comment": "If you currently hold a mortgage rate under 4%, what rate would convince you to sell your home in this market? Share your thoughts below.",
+    "media_ids": [
+      "pixvid:206633",
+      "pixvid:166289",
+      "pixvid:110923",
+      "pixvid:12903",
+      "pixvid:12924",
+      "pixvid:198751",
+      "pixvid:251066",
+      "pixvid:57243",
+      "pixvid:49377",
+      "pixvid:55274",
+      "pixvid:277099",
+      "pixvid:75366"
+    ],
+    "generated_at_utc": "2026-12-09 07:13 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
