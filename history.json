@@ -2318,5 +2318,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0078",
+    "video_format": "long",
+    "key": "wiki:credit history",
+    "topic": "Credit History and Bureaus",
+    "title": "How Credit Bureaus Track Every Dollar You Spend",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Personal finance) — Credit history",
+    "source_url": "https://en.wikipedia.org/wiki/Credit_history",
+    "published_date": null,
+    "duration_sec": 336.21,
+    "script": "When you swipe a credit card for a five-dollar coffee, the transaction doesn't stop at the store terminal. That single purchase kicks off a complex digital relay race. First, the merchant's payment processor routes the payment request to the issuing bank. The bank approves the funds, takes a fee, and settles the balance. But behind that immediate exchange lies a secondary data pipeline operating in complete shadow. Every billing cycle, your bank packages up your total balance, your credit limit, and your payment habits. They send this detailed record straight to massive centralized databases known as credit bureaus. These bureaus don't care about coffee quality. They care about behavioral patterns. They compile every swipe, balance transfer, and monthly payment into a permanent archive of your financial conduct. When you apply for a auto loan or apartment lease later, that archive becomes your financial passport. This data pipeline turns your daily spending habits into a marketable risk metric. Understanding this trail is the first step to mastering your money. Credit bureaus act as the central intelligence agencies of the financial industry. They collect massive quantities of personal financial records from a wide network of data suppliers. Banks and credit card issuers report your balances and payment status every thirty days. Retail stores with store-branded credit cards feed the exact same pipeline. But the data gathering doesn't end with traditional lenders. Collection agencies report delinquent accounts, medical debts, and unpaid utility bills. Local, state, and federal government entities supply public records like tax liens, court judgments, and bankruptcy filings. The bureau takes these fragmented pieces and matches them directly to your name, current address, and social security number. If your identifying details match, the record gets added to your master file. This central profile forms your official credit report. Lenders pay bureaus subscription fees to pull this file whenever you request new credit. The bureaus don't lend money themselves; they aggregate raw behavioral data to profit off risk management. A credit report can span dozens of pages, filled with payment codes and balance histories. Because human underwriters don't have time to read thousands of words, the financial industry turned to mathematics. A credit score is the direct output of a mathematical algorithm applied to your credit report. This formula analyzes your historical records to generate a single three-digit number. The sole purpose of this number is to predict future delinquency. In plain English, it calculates the mathematical probability that you will default on a debt within twenty-four months. The algorithm weighs several distinct factors inside your report. It looks at how long you've used credit, how much total debt you owe, and how much of your available credit line you are currently using. High balances relative to your limits trigger lower scores, signaling potential financial distress. Each category pushes your numeric score up or down. A higher score tells a bank that you present a low statistical risk of default. A common misconception in personal finance is that extra money can wipe away past mistakes. Imagine you miss a minimum monthly payment of fifty dollars in January. In February, you realize the mistake and pay two hundred dollars to make up for it. Logic suggests that paying extra proves your good intentions. But the scoring algorithm operates on strict mechanical rules, not intent. The thirty-day late mark logged in January remains permanently on your credit record. The mathematical algorithm marks that missed payment as a failure of timeliness. An overpayment in February is simply recorded as a standard balance reduction. The extra money does not act as an offset for a past missed payment. Lenders focus heavily on payment regularity. They view a missed payment as a signal of cash flow breakdown or poor money managemen",
+    "pinned_comment": "Has a late payment ever unexpectedly impacted your credit score? Share your experience below!",
+    "media_ids": [
+      "pixvid:55286",
+      "pixvid:191729",
+      "pixvid:310611",
+      "pixvid:187588",
+      "pixvid:115018",
+      "pixvid:119928",
+      "pixvid:156818",
+      "pixvid:50627",
+      "pixvid:50291",
+      "pixvid:4760",
+      "pixvid:27725",
+      "pixvid:891"
+    ],
+    "generated_at_utc": "2026-12-09 15:16 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
