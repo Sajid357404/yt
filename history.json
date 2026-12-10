@@ -2461,5 +2461,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0082",
+    "video_format": "short",
+    "key": "news:nike has lost nearly half its value this year. why i'm buying the stock now",
+    "topic": "Nike Stock Turnaround Strategy",
+    "title": "Nike Lost 50% in 2026: Why Smart Money Is Buying",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "CNBC Investing — Nike has lost nearly half its value this year. Why I'm buying the stock now",
+    "source_url": "https://www.cnbc.com/2026/12/08/kevin-simpson-buying-nike-stock.html",
+    "published_date": "Tue, 08 Dec 2026 18:56:25 GMT",
+    "duration_sec": 58.17,
+    "script": "Nike stock took a brutal beating, losing nearly half its total market value throughout 2026. Wall Street dumped shares as panic selling surged. The sneaker giant stumbled after shifting focus away from core athletic performance. Newer rival brands immediately capitalized on that strategic mistake to grab market share. While most traders run for the exits, seasoned investor Kevin Simpson is officially buying Nike stock right now. He sees a high-conviction value setup emerging. Simpson highlights Nike's aggressive new strategy refocusing on primary sports categories. Early operational data already shows modest turnaround signals across key wholesale channels. The institutional playbook for deep-value stocks demands patience. Intelligent investors look for real product pivots, not just temporary price discounts on damaged balance sheets. When an iconic titan doubles down on its core strengths, smart money takes action. Keep your eyes on execution quality over pure market sentiment.",
+    "pinned_comment": "Would you buy Nike after a 50% drop, or wait for clearer earnings proof? Drop your strategy below!",
+    "media_ids": [
+      "pixvid:126944",
+      "pixvid:140595",
+      "pixvid:88492",
+      "pixvid:14840",
+      "pixvid:22191",
+      "pixvid:9588"
+    ],
+    "generated_at_utc": "2026-12-10 11:06 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
