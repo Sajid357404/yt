@@ -472,5 +472,25 @@ class TestFinanceEngineExcellence(unittest.TestCase):
         self.assertEqual(att[1]["stage_invocation_id"], "script-gen-2")
         self.assertEqual(att[1]["reason"], "underlength_regeneration_1")
 
+
+    def test_31_malformed_chart_data_items_safe_fallback(self):
+        import generate_short as gs_mod
+        gs_mod.VIDEO_WIDTH, gs_mod.VIDEO_HEIGHT = 1920, 1080
+        with tempfile.TemporaryDirectory() as td:
+            p1 = Path(td) / "str_items.png"
+            p2 = Path(td) / "dollar_vals.png"
+            # String list instead of dicts -> must not crash with AttributeError
+            gs_mod.create_widescreen_chapter_slide(
+                0, 6, "Economics", "Test", "Headline", p1, "FBE Brief",
+                chart_data={"type": "bars", "title": "Bad Items", "items": ["Item A", "Item B"]}
+            )
+            # Formatted strings like "$40" / "85%" -> must parse cleanly
+            gs_mod.create_widescreen_chapter_slide(
+                1, 6, "Economics", "Test", "Headline", p2, "FBE Brief",
+                chart_data={"type": "bars", "title": "Formatted", "items": [{"label": "A", "value": "$40"}, {"label": "B", "value": "85%"}]}
+            )
+            self.assertTrue(p1.exists() and p1.stat().st_size > 20000)
+            self.assertTrue(p2.exists() and p2.stat().st_size > 20000)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
