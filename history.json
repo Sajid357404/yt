@@ -2423,5 +2423,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0081",
+    "video_format": "long",
+    "key": "news:fed raises rates: what it means for your credit cards, mortgages, car loans and ",
+    "topic": "Federal Reserve December Rate Hike",
+    "title": "Why the Fed's Rate Hike Breaks Consumer Math",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Personal Finance — Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
+    "source_url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
+    "published_date": "Wed, 09 Dec 2026 19:41:29 GMT",
+    "duration_sec": 488.17,
+    "script": "On Wednesday, December ninth, two thousand twenty-six, the Federal Reserve did exactly what financial markets anticipated. Led by Chairman Kevin Warsh, the Federal Open Market Committee raised the benchmark overnight funds rate by a quarter percentage point. That brings the target range straight to four percent to four point twenty-five percent. This move arrived after another year of stubborn, persistent inflation. It also arrived despite direct pressure from President Donald Trump. In a post on Truth Social, the president argued that the U.S. should maintain lower interest rates relative to other countries. He wrote that higher rates make it harder to pay down the national debt, calling them the difference between liquidity and disaster. But the central bank went forward anyway. The federal funds rate is the foundational engine of the financial system. It controls the rate at which commercial banks borrow and lend money to one another overnight. When this baseline rate climbs, it triggers an instant mechanical chain reaction across the entire economy. It alters the cost of carrying a balance on your plastic, financing a new car, or securing a home loan. Yet most consumers drastically underestimate how fast these institutional rate adjustments hit their personal bank statements. We are going to examine the exact numbers behind this shift. Every single household budget is about to feel the friction of this monetary policy change. Let us break down the real mathematics of what a twenty-five basis point hike actually costs you. Let us start with the most immediate casualty of the central bank's decision: plastic debt. Most credit cards operate on a variable interest rate. That means when the Federal Open Market Committee moves its benchmark rate upward, your credit card APR moves right along with it. Consumer borrowing costs tied to short-term rates move directly with the prime rate. The prime rate sits roughly three percentage points above the federal funds rate. Right now, the average annual percentage rate on a new credit card stands at a staggering twenty-four percent. That is near historic highs. Matt Schulz, who serves as LendingTree's chief consumer finance analyst, pointed out the stark reality of the timing. He noted that in the short term, the debt you run up during the holiday season may cost a little extra to pay off. That is the absolute last thing American households want. Many consumers are already struggling with elevated prices on everyday goods and tight household budgets. When you carry a balance at a twenty-four percent APR, a quarter-point bump is not just a rounding error. It compounds against you week after week. If you carry a multi-thousand-dollar balance from holiday shopping, your minimum monthly payments will capture less principal and more interest. The math penalizes delay. Understanding this mechanism is vital because credit card interest does not wait for a monthly statement cycle to adjust. It recalculates almost immediately after the prime rate shifts. That speed catches millions of cardholders completely off guard as their minimum dues creep upward. Beyond credit cards, the twenty-five basis point increase sweeps directly into the auto loan market. Buying a car in the current economic environment requires navigating structurally higher financing costs than we saw earlier in the decade. When the central bank pushes the overnight rate to four point twenty-five percent, commercial banks pass those wholesale funding costs down to retail auto buyers. Dealership financing arms adjust their tier-one and subprime loan offers upward. If you are financing a thirty-thousand-dollar vehicle over sixty months, even a fractional shift in your interest rate changes the total cost of ownership by hundreds of dollars over the life of the loan. This happens at a time when households are already dealing with elevated vehicle sticker prices and tight financing standards. The Federal Reserve's stated goal is simple:",
+    "pinned_comment": "How has the recent shift in interest rates changed the way you handle your monthly debt payments? Let us know below.",
+    "media_ids": [
+      "pixvid:138737",
+      "pixvid:88727",
+      "pixvid:190970",
+      "pixvid:106666",
+      "pixvid:23021",
+      "pixvid:112397",
+      "pixvid:223624",
+      "pixvid:20254",
+      "pixvid:105009",
+      "pixvid:51027",
+      "pixvid:13460",
+      "pixvid:298817"
+    ],
+    "generated_at_utc": "2026-12-10 07:10 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
