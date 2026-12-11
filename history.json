@@ -2772,5 +2772,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0091",
+    "video_format": "short",
+    "key": "wiki:danish state bankruptcy of 1813",
+    "topic": "Danish state bankruptcy of 1813",
+    "title": "When Printing Money Bankrupted an Entire Kingdom",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Financial crises) — Danish state bankruptcy of 1813",
+    "source_url": "https://en.wikipedia.org/wiki/Danish_state_bankruptcy_of_1813",
+    "published_date": null,
+    "duration_sec": 60.57,
+    "script": "Myth: Modern governments can never truly go bankrupt because they can always print more cash to cover their debts. Reality: Printing fiat money without real economic output just triggers extreme devaluation and complete financial ruin. Take Denmark-Norway in 1807. After British naval forces bombarded Copenhagen, the Danish kingdom allied directly with Napoleon. Rearmament demanded enormous funding. Buying artillery, timber, and soldier rations quickly emptied out the royal state treasury. King Frederik the Sixth tried solving the deficit by running the government printing presses at maximum speed. Unbacked paper currency flooded cities. Merchants rejected the notes, imports froze, and citizens faced devastating runaway inflation. On January 5, 1813, Denmark officially declared state bankruptcy, plunging the country into a severe crisis lasting until 1818. In 1814, the Treaty of Kiel forced bankrupt Denmark to surrender the entire Kingdom of Norway to Sweden.",
+    "pinned_comment": "Printing money doesn't create wealth—it just dilutes what's already there. What other historical collapse should we cover next?",
+    "media_ids": [
+      "pixvid:148208",
+      "pixvid:174006",
+      "pixvid:333885",
+      "pixvid:80292",
+      "pixvid:11186",
+      "pixvid:784",
+      "pixvid:284556",
+      "pixvid:30087"
+    ],
+    "generated_at_utc": "2026-12-11 17:09 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
