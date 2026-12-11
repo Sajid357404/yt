@@ -2598,5 +2598,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0086",
+    "video_format": "short",
+    "key": "news:lost entry-level jobs from ai could cost u.s. economy $11 billion per year, repo",
+    "topic": "AI Entry-Level Jobs Economic Impact",
+    "title": "How AI Entry-Level Cuts Cost the US $11B",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Economy \u2014 Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
+    "source_url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html",
+    "published_date": "Thu, 10 Dec 2026 16:51:27 GMT",
+    "duration_sec": 59.03,
+    "script": "AI isn't just replacing entry-level desk workers. It is triggering a hidden eleven-billion-dollar economic chain reaction. A new report from economic firm Implan reveals that vanishing junior roles drain eleven billion dollars from U.S. GDP annually. Census data shows employers hired 159,000 fewer workers aged 22 to 24 in AI-exposed sectors since OpenAI launched ChatGPT. Here is the hidden mechanism: unemployed graduates earn less, move back home, and freeze everyday spending. For every two entry-level tech and finance roles eliminated, roughly one local service job disappears alongside them. That multiplier effect wiped out an extra 79,500 jobs across restaurants, barbershops, and local retail stores. On top of that, the government loses an estimated 2.5 billion dollars in tax revenue each year. Without entry-level positions today, future senior talent disappears, permanently shrinking the foundation of the modern economy.",
+    "pinned_comment": "Did you know entry-level cuts destroy service jobs too? What do you think happens to the workforce in five years?",
+    "media_ids": [
+      "pixvid:1655",
+      "pixvid:88235",
+      "pixvid:4737",
+      "pixvid:93550",
+      "pixvid:3580",
+      "pixvid:2340",
+      "pixvid:8872",
+      "pixvid:3611"
+    ],
+    "generated_at_utc": "2026-12-11 01:05 UTC",
+    "analytics": {
+      "video_id": "9WHc7MQl_dQ",
+      "published_at_utc": "2026-12-11T03:05:35Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
