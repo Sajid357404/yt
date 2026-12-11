@@ -2702,5 +2702,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0089",
+    "video_format": "short",
+    "key": "wiki:journal of economic psychology",
+    "topic": "Journal of Economic Psychology",
+    "title": "Why Economists Finally Studied Your Brain",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Behavioral economics) \u2014 Journal of Economic Psychology",
+    "source_url": "https://en.wikipedia.org/wiki/Journal_of_Economic_Psychology",
+    "published_date": null,
+    "duration_sec": 60.7,
+    "script": "Standard economic models long assumed you calculate compound interest before every grocery run. Classical theory treated everyday spenders like emotionless, perfectly calculating math robots. But real human spending leaks through emotional blind spots, guilt, and panic. Economists ignored brain chemistry until Dutch researcher Fred van Raaij stepped in. In 1981, van Raaij launched the Journal of Economic Psychology. He merged balance sheets with human brains to uncover why logic fails at checkout counters. Published through Elsevier, this bimonthly journal systematically proved that cognitive biases, framing effects, and social anxiety dictate modern financial markets more than spreadsheets. Academic leadership under Carlos Al\u00f3s-Ferrer and Eldad Yechiam pushed its impact factor to 3.5, validating decades of research into irrational consumer behavior. You do not run on pure mathematics. Your bank account is constantly steered by psychological quirks that economists finally began measuring back in 1981.",
+    "pinned_comment": "Do you make spending decisions with cold logic or pure emotion? Let us know below!",
+    "media_ids": [
+      "pixvid:218504",
+      "pixvid:183968",
+      "pixvid:123513",
+      "pixvid:14924",
+      "pixvid:103967",
+      "pixvid:1056"
+    ],
+    "generated_at_utc": "2026-12-11 13:13 UTC",
+    "analytics": {
+      "video_id": "FtLt1tXq5iQ",
+      "published_at_utc": "2026-12-11T15:14:31Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
