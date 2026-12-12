@@ -2984,5 +2984,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0097",
+    "video_format": "short",
+    "key": "wiki:fisher effect",
+    "topic": "Fisher effect",
+    "title": "Why Your 8% Interest Rate Is A Lie",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Macroeconomics) \u2014 Fisher effect",
+    "source_url": "https://en.wikipedia.org/wiki/Fisher_effect",
+    "published_date": null,
+    "duration_sec": 52.87,
+    "script": "A bank promises an eight percent return on your cash. That sounds like free profit, but that headline figure is often deceptive. Economist Irving Fisher investigated why interest rates rise during inflationary periods and formulated what we call the Fisher effect. He established that nominal rates\u2014the raw percentages banks advertise\u2014simply adjust upward to compensate for anticipated increases in living costs. Let us look at a simple transaction. Suppose you lend one hundred dollars today at an eight percent nominal rate. After twelve months, you collect one hundred and eight dollars. Yet during that exact period, consumer prices jumped by six percent. Fisher\u2019s equation is straightforward: real rate equals nominal rate minus expected inflation. Eight percent minus six percent equals two percent. Your real wealth grew by just two dollars. Lenders demand higher nominal rates whenever inflation looms, just to stay afloat.",
+    "pinned_comment": "Does your savings account beat current inflation, or are you losing real purchasing power? Drop your thoughts below.",
+    "media_ids": [
+      "pixvid:110734",
+      "pixvid:135955",
+      "pixvid:174066",
+      "pixvid:172893",
+      "pixvid:20895",
+      "pixvid:81653",
+      "pixvid:125627"
+    ],
+    "generated_at_utc": "2026-12-12 17:07 UTC",
+    "analytics": {
+      "video_id": "ZWTV9aydG8g",
+      "published_at_utc": "2026-12-12T19:07:39Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
