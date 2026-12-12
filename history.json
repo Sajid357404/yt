@@ -2912,5 +2912,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0095",
+    "video_format": "short",
+    "key": "wiki:blissful ignorance effect",
+    "topic": "Blissful ignorance effect",
+    "title": "Why Researching Products Makes You Hate Them",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Practical Playbook",
+    "source": "Wikipedia (Consumer behaviour) \u2014 Blissful ignorance effect",
+    "source_url": "https://en.wikipedia.org/wiki/Blissful_ignorance_effect",
+    "published_date": null,
+    "duration_sec": 57.13,
+    "script": "Spending five hours comparing spec sheets before buying a gadget practically guarantees you will hate owning it. Consumer behavior researchers identify this as the blissful ignorance effect. Extra data actually kills buyer satisfaction. Before making a purchase, your cognitive goal is pure accuracy. You hunt for exact numbers, teardowns, and flaw lists. In controlled experiments, researchers gave one group full manufacturer specs alongside outside testing reports for a product. They gave the second group vague, minimal details. Both groups then received the identical item to evaluate. The uninformed buyers reported substantially higher happiness. Meanwhile, informed buyers struggled to justify even the tiniest performance dips. After checkout, your brain shifts instantly from seeking raw truth to desperately wanting to validate your own decision. Vagueness conceals imperfections, keeping you satisfied. Here is the playbook: delete your bookmarks and stop researching the moment you buy.",
+    "pinned_comment": "Do you still look at product reviews after buying something? Let us know below!",
+    "media_ids": [
+      "pixvid:215751",
+      "pixvid:65772",
+      "pixvid:151706",
+      "pixvid:385092",
+      "pixvid:131988",
+      "pixvid:267359",
+      "pixvid:97818",
+      "pixvid:15305"
+    ],
+    "generated_at_utc": "2026-12-12 13:05 UTC",
+    "analytics": {
+      "video_id": "gbv4xD4Fhrk",
+      "published_at_utc": "2026-12-12T15:05:36Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
