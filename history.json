@@ -3017,5 +3017,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0098",
+    "video_format": "short",
+    "key": "news:u.s. budget deficit jumped in november, now up 28% from a year ago on debt finan",
+    "topic": "US Budget Deficit and Debt Financing Burden",
+    "title": "The $107B Interest Trap Breaking the U.S. Budget",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Economy \u2014 U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
+    "source_url": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html",
+    "published_date": "Thu, 10 Dec 2026 19:51:51 GMT",
+    "duration_sec": 62.33,
+    "script": "Two months into the fiscal year, the U.S. government already blew a 586-billion-dollar hole in its budget. That is a 28 percent spike from last year. November alone ran a 182-billion-dollar deficit. But this sudden explosion of red ink is not coming from new defense spending or domestic programs. The real culprit is the compounding interest on America\u2019s 40.8-trillion-dollar national debt. The underlying math has completely detached from policy. Net interest payments hit 107 billion dollars for November alone. That single bill dwarfed every federal program except Social Security. In just sixty days, gross debt service reached 245 billion dollars. That is nearly 45 billion higher than the same stretch last year. Donald Trump demanded the Federal Reserve slash rates to stop Treasury\u2019s borrowing costs. Instead, the Fed hiked another quarter point Tuesday to fight inflation. With customs receipts down 11 billion after refunds, the loop is locked: higher rates create bigger deficits, forcing even more borrowing.",
+    "pinned_comment": "Net interest payments are now larger than every government expense except Social Security. How should Washington break this debt spiral?",
+    "media_ids": [
+      "pixvid:172888",
+      "pixvid:28975",
+      "pixvid:237643",
+      "pixvid:2320",
+      "pixvid:197",
+      "pixvid:199294",
+      "pixvid:59139"
+    ],
+    "generated_at_utc": "2026-12-13 01:04 UTC",
+    "analytics": {
+      "video_id": "oj-ohsAGRPs",
+      "published_at_utc": "2026-12-13T03:04:52Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
