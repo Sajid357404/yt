@@ -3122,5 +3122,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0101",
+    "video_format": "short",
+    "key": "wiki:cryptocurrency bubble",
+    "topic": "Cryptocurrency bubble",
+    "title": "The Brutal Truth About Early Crypto Bubbles",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Economic bubbles) \u2014 Cryptocurrency bubble",
+    "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency_bubble",
+    "published_date": null,
+    "duration_sec": 58.03,
+    "script": "Bitcoin did not start with corporate balance sheets or Wall Street funds. It started with sheer mania. An economic bubble occurs when an asset's price skyrockets completely detached from its hypothetical underlying value. Warren Buffett and multiple Nobel Prize economists warned crypto was classic speculation. Its early history proves why. In February 2011, Slashdot posts pushed Bitcoin to one dollar and six cents. By April, it fell to sixty-seven cents. That June, a Gawker article about Silk Road sent it to twenty-nine dollars. By November, it crashed to two dollars and fourteen cents. In late 2013, Bitcoin peaked at eleven hundred twenty-seven dollars. By January 2015, it bottomed out at one hundred seventy-two dollars. Every cycle repeated the exact same blueprint: viral headlines, frantic buying, and brutal ninety percent crashes. When price completely leaves reality behind, market gravity always wins.",
+    "pinned_comment": "Which early crypto drop would have tested your nerves the most: 2011 or 2013?",
+    "media_ids": [
+      "pixvid:1971",
+      "pixvid:228091",
+      "pixvid:177347",
+      "pixvid:1021",
+      "pixvid:88225",
+      "pixvid:89031",
+      "pixvid:206272"
+    ],
+    "generated_at_utc": "2026-12-13 13:04 UTC",
+    "analytics": {
+      "video_id": "FBlLDBtILJ4",
+      "published_at_utc": "2026-12-13T15:05:11Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
