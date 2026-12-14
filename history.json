@@ -3404,5 +3404,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0109",
+    "video_format": "short",
+    "key": "news:no. 1 on the fortune global 500: amazon's jeff bezos on how his garage startup b",
+    "topic": "Amazon No 1 on Fortune Global 500",
+    "title": "How Amazon Actually Conquered the Fortune Global 500",
+    "category": "FINANCE NEWS",
+    "story_format": "Myth vs. Reality",
+    "source": "Google News Startups & Tech Business \u2014 No. 1 on the Fortune Global 500: Amazon's Jeff Bezos on how his garage startup became the largest company in the world by revenue - Fortune",
+    "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWlFLaFE3OUFQNm5rN1ZLZTFsTW5SMTdRM1hzbm83OTRETUJmNF9xVEtINGRoYkt2SlU4RV9MVElYOWg5RDVWQ0FVRWNlNU9GUDIxdmIwNm44bWM3YTN5Y2llMGJjZTdGOUxhSTRNUDZGTnVUZFNkMWtWMjI4NnhYS3pTMDNPTjJUSURaN2dnamF5SEdJVW9RRw?oc=5",
+    "published_date": "Tue, 28 Jul 2026 07:00:00 GMT",
+    "duration_sec": 49.27,
+    "script": "Everyone thinks Amazon became the biggest company in the world overnight simply by selling books out of a suburban garage in Washington. The reality is much heavier. Fortune officially ranked Amazon as number one on the Global 500 list, measuring massive global revenue scale. Jeff Bezos built that garage operation into a titan by relentlessly reinvesting cash flow back into logistics, infrastructure, and customer Prime memberships. Instead of chasing quick quarterly profits, the company focused entirely on long-term market dominance and lowering prices for everyday online shoppers. From a makeshift desk to topping the definitive corporate revenue charts, the bookstore experiment permanently rewired global retail economics. That is how a modest garage startup methodically executed its way to the absolute peak of the modern corporate world.",
+    "pinned_comment": "Which company takes the top spot next year? Drop your guesses below.",
+    "media_ids": [
+      "pixvid:318885",
+      "pixvid:48420",
+      "pixvid:120433",
+      "pixvid:73847",
+      "pixvid:42489",
+      "pixvid:12654"
+    ],
+    "generated_at_utc": "2026-12-14 17:11 UTC",
+    "analytics": {
+      "video_id": "8q--vKSXPV0",
+      "published_at_utc": "2026-12-14T19:12:20Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
