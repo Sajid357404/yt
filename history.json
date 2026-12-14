@@ -3226,5 +3226,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0104",
+    "video_format": "short",
+    "key": "news:a surprising boost: how receivables factoring helped turn celestica\u2019s cash flow ",
+    "topic": "Celestica Receivables Factoring",
+    "title": "Myth vs Reality: How Celestica Really Fixed Cash Flow",
+    "category": "FINANCE NEWS",
+    "story_format": "Myth vs. Reality",
+    "source": "CNBC Investing \u2014 A surprising boost: How receivables factoring helped turn Celestica\u2019s cash flow positive",
+    "source_url": "https://www.cnbc.com/2026/12/13/celestica-cash-flow-receivables.html",
+    "published_date": "Sun, 13 Dec 2026 13:33:42 GMT",
+    "duration_sec": 59.8,
+    "script": "Myth: Celestica flipped its cash flow positive simply because manufacturing customers suddenly paid their outstanding bills much faster. Reality: A massive chunk of that balance sheet turnaround came from an aggressive financial strategy called receivables factoring. According to reporting, Celestica held 700.8 million dollars of sold receivables outstanding at the end of third quarter. Normally, when giant tech clients order manufacturing runs, they take sixty to ninety days to settle their invoices. With factoring, Celestica offloads those unpaid customer IOUs directly to commercial banks in exchange for immediate capital. The financial institution takes a modest discount cut, while Celestica books upfront liquidity to juice operating cash flow. That seven-hundred-million-dollar tailwind made the crucial difference, turning the company's net quarterly cash position firmly positive. Receivables factoring is legal and common, but serious investors must inspect the balance sheet footnotes before celebrating headline cash.",
+    "pinned_comment": "Did you know companies could sell their unpaid invoices to generate cash flow? Drop your thoughts below.",
+    "media_ids": [
+      "pixvid:262482",
+      "pixvid:32937",
+      "pixvid:287988",
+      "pixvid:130646",
+      "pixvid:32021",
+      "pixvid:50628",
+      "pixvid:207436",
+      "pixvid:272633"
+    ],
+    "generated_at_utc": "2026-12-14 01:05 UTC",
+    "analytics": {
+      "video_id": "C8xaljxKyvc",
+      "published_at_utc": "2026-12-14T03:06:04Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
