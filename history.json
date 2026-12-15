@@ -3470,5 +3470,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0111",
+    "video_format": "long",
+    "key": "news:use the market’s fourth-quarter slide to make these smart tax moves",
+    "topic": "Fourth-Quarter Market Slide Tax Strategies",
+    "title": "How the Q4 Market Slide Can Lower Your Tax Bill",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Investing — Use the market’s fourth-quarter slide to make these smart tax moves",
+    "source_url": "https://www.cnbc.com/2026/12/14/2026-year-end-tax-moves-stock-market-sell-off.html",
+    "published_date": "Mon, 14 Dec 2026 20:36:11 GMT",
+    "duration_sec": 472.58,
+    "script": "The S&P 500 shed eight percent during a brutal fourth-quarter slide. Portfolios bled red across the board. Wall Street desks panicked. But behind the brokerage dashboards, a hidden mechanism kicked into gear. When asset prices crater, standard portfolio values shrink. Yet tax codes treat realized losses differently than paper drops. Every dollar of unrealized loss sitting in a taxable brokerage account represents potential leverage. Smart investors do not just stare at declining account balances. They track the cost basis of every single share purchased throughout the year. Money flows from high-flying equities into distressed positions for a specific reason. The IRS allows citizens to offset ordinary income or capital gains using realized investment losses. This is the foundational mechanic of tax-loss harvesting. When the market drops eight percent, the volume of harvestable losses multiplies exponentially. Retail traders miss this entirely because they only watch gross portfolio value. Institutional desks, however, program automated algorithms to scan for these exact entry points. They convert market volatility into concrete ledger deductions before the calendar year closes on December thirty-first. Understanding this flow of capital separates passive victims of market downturns from proactive wealth managers who turn red numbers into green tax savings. Let us trace the exact money trail behind a harvested loss. Imagine you bought a tech stock for ten thousand dollars in January. By December, following the broader market slide, that same position sits at seven thousand dollars. You now hold three thousand dollars in paper losses. If you sell the asset today, that loss becomes realized. The brokerage firm logs the transaction on your Form 1099-B. That realized loss does not simply vanish into thin air. It enters your aggregate tax ledger as a direct counterweight to your financial gains. If you sold other winning stocks earlier in the year for a five thousand dollar profit, your net taxable capital gain drops instantly from five thousand to two thousand dollars. The middleman broker handles the execution routing for a nominal fee, but the ultimate savings flow directly to your tax liability. This transaction alters your balance sheet reality at tax season. The IRS permits you to use unlimited capital losses to offset capital gains. If your losses exceed your gains, you can even deduct up to three thousand dollars of ordinary income per year. Any remaining loss carries forward into future tax cycles indefinitely. You are essentially monetizing a market downturn by transferring the financial burden from your personal bank account to the federal tax agency. The tax code contains strict guardrails designed to prevent investors from abusing this mechanism. Enter the dreaded wash-sale rule. You cannot sell a depressed stock to harvest the tax loss, and then immediately buy it back five minutes later. The IRS enforces a strict thirty-day window before and after the sale date. If you repurchase a substantially identical security within that sixty-one-day window, your tax deduction is instantly disallowed. The lost amount gets added right back to the cost basis of your new shares. The money chain breaks if you fail to respect this regulatory boundary. Suppose you sell your plunging shares on December fifteenth. You cannot buy them back until January fifteenth of the following year without triggering a violation. But market exposure remains a core dilemma during that mandatory thirty-day blackout period. If the sector rebounds sharply during those four weeks, you miss the upside recovery. This friction creates a strategic chess match for the investor. Do you sit on the sidelines in cash and risk missing a market bounce, or do you utilize a clever workaround? The solution requires substituting assets rather than sitting entirely in cash. You can sell your specific falling stock and immediately purchase an index-linked ETF that tracks a",
+    "pinned_comment": "Have you ever utilized tax-loss harvesting during a market downturn? Let's discuss your strategy below.",
+    "media_ids": [
+      "pixvid:21827",
+      "pixvid:45132",
+      "pixvid:135226",
+      "pixvid:388830",
+      "pixvid:388831",
+      "pixvid:362732",
+      "pixvid:265672",
+      "pixvid:347952",
+      "pixvid:239366",
+      "pixvid:176681",
+      "pixvid:162991",
+      "pixvid:174185"
+    ],
+    "generated_at_utc": "2026-12-15 07:10 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
