@@ -3611,5 +3611,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0115",
+    "video_format": "short",
+    "key": "news:wholesale prices fell 0.1% in november, but core excluding food and energy rose ",
+    "topic": "November Wholesale Prices & Core Inflation",
+    "title": "Why AI is Driving Up Wholesale Inflation",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Economy — Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
+    "source_url": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
+    "published_date": "Tue, 15 Dec 2026 15:45:12 GMT",
+    "duration_sec": 65.23,
+    "script": "Official reports show wholesale inflation fell 0.1% in November. At first glance, cooling producer prices look like a major win for the economy. Look inside the Bureau of Labor Statistics data, and a hidden mechanism emerges. A 15.6% drop in gasoline prices drove over 80% of the entire decline. Strip out food and energy, and core wholesale inflation actually jumped 0.4%—double the forecast. Underlying price pressures are still rising. What drove core costs up? Part of the answer lies in the massive artificial intelligence hardware buildout. Prices for printed circuit assemblies, boards, modules, and modems exploded 31.2% in November as AI infrastructure demand surged. Overall services rose 0.5%, pushed higher by trade margins for fuels and lubricants jumping 27.4%. Business expenses remain high. Annual wholesale inflation sits at 5.7%. Cheap gas offered temporary cover, but AI demand and service margins prove cost pressures are still bubbling.",
+    "pinned_comment": "Cheap gas masked a 31.2% surge in AI hardware costs. Do you think inflation is actually cooling down?",
+    "media_ids": [
+      "pixvid:298813",
+      "pixvid:199545",
+      "pixvid:5440",
+      "pixvid:207499",
+      "pixvid:84086",
+      "pixvid:141045",
+      "pixvid:214695"
+    ],
+    "generated_at_utc": "2026-12-15 17:04 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
