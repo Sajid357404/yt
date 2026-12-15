@@ -3540,5 +3540,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0113",
+    "video_format": "short",
+    "key": "wiki:capital asset pricing model",
+    "topic": "Capital asset pricing model",
+    "title": "Why Risk Doesn't Always Pay Off (CAPM Explained)",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Financial markets) \u2014 Capital asset pricing model",
+    "source_url": "https://en.wikipedia.org/wiki/Capital_asset_pricing_model",
+    "published_date": null,
+    "duration_sec": 63.77,
+    "script": "Myth: Taking wild, random stock risks automatically guarantees massive financial payouts. Reality: Financial markets only reward you for carrying non-diversifiable, systematic market risk. Back in the 1960s, economists William Sharpe and Jack Treynor introduced the Capital Asset Pricing Model. It determines the theoretical required return for portfolio assets. The model assumes zero transaction costs and perfectly diversified portfolios. Under these conditions, individual company drama gets completely eliminated through broad diversification. That leaves only systematic market risk, quantified by a metric called Beta. Beta measures how violently an individual asset swings relative to market averages. To calculate expected return, CAPM combines a baseline risk-free asset rate with Beta. This Beta is multiplied by expected overall market returns over that baseline. The core payoff? The cost of equity capital is determined only by Beta. Financial markets never pay you for avoidable, company-specific risks.",
+    "pinned_comment": "Which stock in your portfolio do you think has the highest Beta? Drop your thoughts below!",
+    "media_ids": [
+      "pixvid:362252",
+      "pixvid:2104",
+      "pixvid:13232",
+      "pixvid:5441",
+      "pixvid:27020",
+      "pixvid:230061"
+    ],
+    "generated_at_utc": "2026-12-15 13:11 UTC",
+    "analytics": {
+      "video_id": "0eOgkOMFTik",
+      "published_at_utc": "2026-12-15T15:12:43Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
