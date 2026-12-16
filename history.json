@@ -3644,5 +3644,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0116",
+    "video_format": "short",
+    "key": "news:investors can pick up extra yield in a 'quintessential' tax-free bond",
+    "topic": "Tax-Free Municipal Bonds",
+    "title": "The Tax-Free Bond Yield Trick",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Investing — Investors can pick up extra yield in a 'quintessential' tax-free bond",
+    "source_url": "https://www.cnbc.com/2026/12/15/get-extra-yield-with-toll-road-munis.html",
+    "published_date": "Tue, 15 Dec 2026 21:14:32 GMT",
+    "duration_sec": 44.6,
+    "script": "Smart investors are hunting for extra yield right now. Nuveen just flagged a quintessential asset class sitting in plain sight. We are talking about investment grade municipal bonds. Released data highlights their unique position in current market conditions. The hidden mechanism here is simple. These specific bonds are backed by highly stable revenue streams from essential public projects. Beyond the solid yields, you get a massive tax free advantage. That completely changes the math on your annual returns. Reported news confirms strong fundamentals. Always review your portfolio allocation before chasing extra yield in fixed income. Keep tracking December updates for more shifts. Tap the subscribe button for factual breakdowns on every major financial headline.",
+    "pinned_comment": "Are municipal bonds part of your current strategy? Let's discuss below.",
+    "media_ids": [
+      "pixvid:268290",
+      "pixvid:43238",
+      "pixvid:119431",
+      "pixvid:215433",
+      "pixvid:202135",
+      "pixvid:91080"
+    ],
+    "generated_at_utc": "2026-12-16 01:06 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
