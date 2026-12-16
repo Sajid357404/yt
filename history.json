@@ -3780,5 +3780,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0120",
+    "video_format": "long",
+    "key": "news:h&r block to pay $5 million in refunds in free tax filing settlement",
+    "topic": "H&R Block Free Filing Settlement",
+    "title": "H&R Block Paying $5M Settlement Over Hidden Free Tax Filing",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Personal Finance \u2014 H&R Block to pay $5 million in refunds in free tax filing settlement",
+    "source_url": "https://www.cnbc.com/2026/12/15/hr-block-free-tax-filing-settlement.html",
+    "published_date": "Tue, 15 Dec 2026 21:46:32 GMT",
+    "duration_sec": 323.17,
+    "script": "On December 15, 2026, 31 state attorneys general and Washington D.C. ordered H&R Block to pay $5 million in refunds. The state investigation revealed that eligible low-income taxpayers were systematically diverted away from genuinely free tax filing tools. Many consumers assume searching for free tax software leads directly to zero-cost solutions. The underlying math shows a different reality. The IRS Free File Program exists as a public-private partnership for taxpayers under specific income thresholds. Instead of connecting eligible users directly to this program, H&R Block deployed online advertising campaigns to funnel users into commercial software packages. New York Attorney General Letitia James called the tactic a classic bait-and-switch design to line corporate pockets. Taxpayers who qualified for completely free federal processing ended up paying out-of-pocket preparation fees during peak tax season. The state investigation concluded these commercial search placements created an artificial barrier between low-income filers and federally supported filing programs. The mechanism behind this diversion relied on search engine optimization and targeted online advertising. When taxpayers typed search queries looking for free government-backed filing portals, commercial advertising engines intercepted those queries. H&R Block targeted those search terms to push their commercial website to the top of results pages. Qualified users clicked the top links expecting a free process. Once inside the company portal, complex user interfaces made it difficult to find or switch back to the official IRS Free File option. The multi-state coalition found this design pattern obscured free government alternatives. Instead of fulfilling the free filing promise, the workflow steered users through paid upsell pages. Taxpayers completed inputting their financial data only to discover fees attached at the final payment screen. Many paid the fees simply to finish their filings on time. This December 2026 multi-state agreement is not an isolated legal action against the tax prep provider. It directly follows a separate FTC settlement finalized in January 2025 over similar deceptive practice allegations. The Federal Trade Commission deal forced H&R Block to pay $7 million to impacted consumers. The FTC enforcement also mandated that the company eliminate hurdles that prevented customers from downgrading to cheaper software options. When you add the FTC settlement to the state attorneys general decision, H&R Block has faced $12 million in mandatory financial restitution. Regulators systematically dismantled advertising tactics that concealed tax prep limitations. Court orders now require explicit eligibility disclosures across all digital marketing campaigns. The double regulatory hit underscores how heavily tax preparation firms relied on paid user conversion flows. Under the December 2026 settlement terms, H&R Block must fund a $5 million consumer restitution pool. A designated settlement administrator will contact qualifying consumers directly to process payments. Affected individuals will receive a partial refund averaging roughly $13.50 each. The math reveals a stark disparity between customer losses and settlement payouts. Taxpayers diverted from free software often spent between $50 and $100 in unexpected software costs. A $13.50 refund check recovers only a small fraction of the total commercial fees paid. For low-income households, every dollar deducted during tax filing reduces critical net income. The $5 million pool compensates hundreds of thousands of users, but the individual cash return demonstrates how hard it is to make consumers entirely whole after digital diversion. In response to the settlement announcement, an H&R Block spokesperson stated the company was pleased to reach a resolution with the state attorneys general. The company emphasized its 70-year operational history helping taxpayers file returns. However, the legally bi",
+    "pinned_comment": "Have you ever qualified for free tax filing only to be charged at checkout? Share your experience below.",
+    "media_ids": [
+      "pixvid:225661",
+      "pixvid:6782",
+      "pixvid:120382",
+      "pixvid:1236",
+      "pixvid:172529",
+      "pixvid:215500",
+      "pixvid:389161",
+      "pixvid:153288",
+      "pixvid:149391",
+      "pixvid:90559",
+      "pixvid:26366",
+      "pixvid:35566"
+    ],
+    "generated_at_utc": "2026-12-16 15:14 UTC",
+    "analytics": {
+      "video_id": "yhwdtrLBcLs",
+      "published_at_utc": "2026-12-16T17:16:11Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
