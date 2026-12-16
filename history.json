@@ -3746,5 +3746,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0119",
+    "video_format": "short",
+    "key": "book:Atomic Habits:How tiny 1 percent daily financial habits compound into completely different outcomes over five years",
+    "topic": "Atomic Habits Financial Compounding",
+    "title": "The 1% Money Myth vs Reality (Atomic Habits)",
+    "category": "FINANCE BOOKS",
+    "story_format": "Myth vs. Reality",
+    "source": "Atomic Habits by James Clear",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 57.57,
+    "script": "Myth: You need a massive salary jump or brutal lifestyle sacrifices to build real wealth. We assume one giant lucky break creates financial freedom. That logic fails every time. Reality: Tiny, unsexy micro-habits compound quietly behind the scenes every single day. If you get just one percent better with your money daily, mathematical compounding makes you thirty-seven times wealthier after three hundred sixty-five days. Cut five dollars of daily mindless spending and automate it into an index fund earning eight percent. In year one, you barely notice eighteen hundred dollars accumulating. Fast forward to year five: that invisible daily habit snowballs into over eleven thousand seven hundred dollars. A microscopic pivot completely reshapes your trajectory. The reverse holds true too. Slumping one percent daily through small subscription leaks destroys your wealth trajectory over time. James Clear nailed it: you do not rise to your financial goals; you fall to your daily systems. Tweak one percent today.",
+    "pinned_comment": "What is one daily 1% financial habit you can start today? Drop it below!",
+    "media_ids": [
+      "pixvid:201734",
+      "pixvid:202831",
+      "pixvid:37006",
+      "pixvid:343177",
+      "pixvid:42408",
+      "pixvid:59137",
+      "pixvid:189964",
+      "pixvid:42305"
+    ],
+    "generated_at_utc": "2026-12-16 13:12 UTC",
+    "analytics": {
+      "video_id": "qN7hOYkccos",
+      "published_at_utc": "2026-12-16T15:13:29Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
