@@ -3818,5 +3818,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0121",
+    "video_format": "short",
+    "key": "wiki:psychological pricing",
+    "topic": "Psychological pricing",
+    "title": "Why Everything Ends in .99",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Behavioral economics) \u2014 Psychological pricing",
+    "source_url": "https://en.wikipedia.org/wiki/Psychological_pricing",
+    "published_date": null,
+    "duration_sec": 55.1,
+    "script": "Why does an item priced at nineteen ninety-nine instantly feel dramatically cheaper than a flat twenty dollars? Your brain processes numbers left to right. Behavioral economists call this phenomenon charm pricing. When shoppers see one ninety-nine, the brain anchors immediately on the one rather than the two. Retailers have calculated this effect meticulously. A landmark nineteen ninety-seven study published in the Marketing Bulletin analyzed thousands of print ads to track pricing habits. Researchers found that sixty percent of retail prices ended in nine. Thirty percent ended in five, while zero captured only seven percent of all tags. This behavioral tactic is timeless. Before Britain eliminated the halfpenny coin in nineteen sixty-nine, shops priced goods at elevenpence halfpenny to mimic the same discount. Shedding one single cent creates an illusion of value, triggering irrational demand. To protect your wallet, train your mind to always round up.",
+    "pinned_comment": "Do you mentally round $19.99 down to $19 or up to $20? Be honest in the comments!",
+    "media_ids": [
+      "pixvid:2719",
+      "pixvid:185503",
+      "pixvid:32641",
+      "pixvid:9168",
+      "pixvid:21782",
+      "pixvid:113861"
+    ],
+    "generated_at_utc": "2026-12-16 17:11 UTC",
+    "analytics": {
+      "video_id": "WbDlKt-yKRs",
+      "published_at_utc": "2026-12-16T19:11:18Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
