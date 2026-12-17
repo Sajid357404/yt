@@ -3850,5 +3850,36 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0122",
+    "video_format": "short",
+    "key": "news:learn how to monetize: strategies, types, and real-world examples - investopedia",
+    "topic": "Investopedia Monetization Strategies",
+    "title": "Stop Guessing How To Monetize",
+    "category": "FINANCE NEWS",
+    "story_format": "Myth vs. Reality",
+    "source": "Google News Business Strategy \u2014 Learn How to Monetize: Strategies, Types, and Real-World Examples - Investopedia",
+    "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE11ZlZRSjJnVXlXRFl6VzZRNlRCcEwybVdUeHVOVnY1RXJLVmRsY2N0cV9XUmZDREZDdWl3dW5hX3VndUdSV2tacFJSUWF1b2pCZUw1NDZYMlNtbm9jTVE?oc=5",
+    "published_date": "Thu, 30 Apr 2026 07:00:00 GMT",
+    "duration_sec": 43.7,
+    "script": "Everyone thinks making money online is just throwing ads at a random blog and watching cash roll in automatically every single month. That myth got thoroughly crushed. Investopedia published a comprehensive April 2026 breakdown detailing actual structured monetization strategies, types, and real-world examples. The reality outlined in the guide is that sustainable businesses rely on deliberate models like direct subscriptions, freemium tiers, or affiliate integration. Instead of guessing what sticks, successful operators match their specific product type to proven frameworks rather than hoping ad networks save them. Stop treating revenue like a lottery ticket. Read the complete Investopedia breakdown to pick a monetization model that actually fits your business.",
+    "pinned_comment": "Which monetization model surprised you the most?",
+    "media_ids": [
+      "pixvid:171044",
+      "pixvid:51851",
+      "pixvid:3593",
+      "pixvid:7826",
+      "pixvid:130212"
+    ],
+    "generated_at_utc": "2026-12-17 01:06 UTC",
+    "analytics": {
+      "video_id": "5bVZOY4ZRkw",
+      "published_at_utc": "2026-12-17T03:06:23Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
