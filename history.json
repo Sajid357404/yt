@@ -3919,5 +3919,35 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0124",
+    "video_format": "short",
+    "key": "news:the ai honeymoon is over. how to invest in tech for 2027",
+    "topic": "AI capex shift for 2027 tech investing",
+    "title": "The AI Honeymoon Is Officially Over",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Investing — The AI honeymoon is over. How to invest in tech for 2027",
+    "source_url": "https://www.cnbc.com/2026/12/16/ai-investing-2027-stocks-chips-software-power.html",
+    "published_date": "Wed, 16 Dec 2026 20:57:17 GMT",
+    "duration_sec": 43.9,
+    "script": "The AI honeymoon phase is officially over. As we close out December twenty-six, the massive capital expenditure tide is starting to subside across global tech markets. For years, billions poured blindly into any infrastructure carrying an artificial intelligence label. Now, Wall Street demands actual revenue conversion instead of endless hardware spending sprees. This shift creates a brutal divergence. The hidden mechanism is simple: pure infrastructure builders face margin compression, while application layer software firms finally capture real enterprise cash flow. Smart portfolio positioning for twenty-seven requires tracking utility over hype. Watch who actually monetizes user demand as the easy spending era vanishes completely from balance sheets.",
+    "pinned_comment": "Are you adjusting your tech portfolio for 2027? Let's discuss below.",
+    "media_ids": [
+      "pixvid:2141",
+      "pixvid:358513",
+      "pixvid:5619",
+      "pixvid:58010"
+    ],
+    "generated_at_utc": "2026-12-17 11:11 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
