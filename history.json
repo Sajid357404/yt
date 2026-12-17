@@ -3949,5 +3949,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0125",
+    "video_format": "short",
+    "key": "wiki:2008 financial crisis",
+    "topic": "2008 financial crisis",
+    "title": "The Real Cause of 2008",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Economic bubbles) — 2008 financial crisis",
+    "source_url": "https://en.wikipedia.org/wiki/2008_financial_crisis",
+    "published_date": null,
+    "duration_sec": 49.3,
+    "script": "People think the 2008 financial crash happened because everyday homeowners simply bought houses they could never afford to pay back. The reality is systemic. During the nineteen nineties, Congress passed laws expanding affordable housing through much looser mortgage financing rules. Then in nineteen ninety nine, parts of the nineteen thirty three Banking Act were repealed, letting banks mix high risk trading with deposits. Banks targeted low income buyers with subprime loans, packaging them into complex mortgage backed securities that spread globally through financial markets. When those housing values dropped, a massive liquidity crisis hit global institutions, climaxing with the Lehman Brothers bankruptcy in September two thousand eight. That single collapse triggered severe stock market crashes, intense bank runs, and ultimately fueled the brutal worldwide Great Recession.",
+    "pinned_comment": "Which financial bubble surprised you the most? Drop your thoughts below!",
+    "media_ids": [
+      "pixvid:105852",
+      "pixvid:154549",
+      "pixvid:31480",
+      "pixvid:3254",
+      "pixvid:182970",
+      "pixvid:25624"
+    ],
+    "generated_at_utc": "2026-12-17 13:11 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
