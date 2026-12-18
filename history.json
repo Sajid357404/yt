@@ -4086,5 +4086,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0129",
+    "video_format": "long",
+    "key": "news:european central bank follows fed with rate hike after surprise uk hold",
+    "topic": "ECB Rate Hike 2026",
+    "title": "Why the European Central Bank Just Raised Rates to 2.75%",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Economy \u2014 European Central Bank follows Fed with rate hike after surprise UK hold",
+    "source_url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+    "published_date": "Thu, 17 Dec 2026 15:09:51 GMT",
+    "duration_sec": 525.83,
+    "script": "On Thursday, the European Central Bank raised its key interest rate from 2.5% to 2.75%. This marked the third and final rate hike of 2026. Policymakers acted to counter continued inflationary pressures across the eurozone. The move followed a surprise decision by the Bank of England to hold its rates steady. Meanwhile, the U.S. Federal Reserve had already hiked rates by 25 basis points just days earlier on December 9. Central banks are split on their final moves of the year. But in Frankfurt, the ECB chose tighter monetary policy. The math is straightforward. Higher borrowing costs aim to cool down spending when prices refuse to drop. Yet, this hike arrives against a backdrop of weak economic momentum. The twenty-one-nation bloc started the year with inflation at just 1.7%. By November, headline inflation sat at 3.7%. That is well above the central bank's two percent target. The turning point was clear. Energy prices surged seventeen point nine percent year-on-year in November alone, according to Eurostat data. The root cause traces back to late February. The outbreak of the Iran war triggered a massive supply shock in global energy markets. According to official ECB statements, that March energy shock proved far more persistent than models predicted. It generated strong near-term inflationary pressures across the entire continent. This case study examines how a geopolitical crisis broke economic forecasts and forced central bankers into a corner. To understand why the ECB hiked rates, look at the raw energy numbers. Eurostat data published on Thursday revealed euro zone energy prices were up 17.9% compared to the previous year. That single sector pushed headline inflation to 3.7%. The shock hit early in the year. The Iran war started in late February, disrupting global fuel supplies almost overnight. In March, the energy shock began rippling through manufacturing, transport, and household utility bills. The ECB noted in its official statement that the energy shock has proved more persistent over recent months. This persistence is generating stronger inflationary pressures, particularly in the near term. However, the transmission mechanism is showing unusual delays. According to the ECB, the impact on underlying inflation and wages has been limited so far. But policymakers warn that the full effects of the shock are still unfolding across the economy. Households and businesses are absorbing higher costs, but those costs have not yet fully translated into broad wage-price spirals. That lag gives central bankers a narrow window to intervene. Raising the benchmark rate to 2.75% is an attempt to anchor expectations before wage demands catch up to energy realities. It is a classic defensive maneuver in macroeconomic management. When supply chains break and commodity prices spike, central banks have only one primary tool. They cannot produce more oil or reopen shipping lanes. They can only raise the cost of money to suppress aggregate demand. The most striking detail in the ECB's December announcement was not the rate hike itself. It was the long-term macroeconomic forecast. In new staff projections, the ECB forecast that inflation would average 3.1% in both 2026 and 2027. More importantly, the models show inflation will not return to the bank's 2% target until 2029. That is a painfully slow convergence. It means elevated price levels will plague consumers for nearly three more years. Meanwhile, economic growth paints a sluggish picture. ECB staff estimated real GDP growth at 1.1% for 2026. For each of the next three years, growth is projected at a modest 1.4%. This is the textbook definition of stagflationary headwinds. Low growth combined with stubborn inflation leaves monetary policymakers with zero easy choices. If they cut rates too soon, inflation could re-accelerate toward the highs seen mid-year. If they keep rates too high for too long, they risk tipping fragile European industries into a recession. The math behind the 2029",
+    "pinned_comment": "Do you think the ECB's 2029 inflation target is realistic given current energy shocks? Let us know below.",
+    "media_ids": [
+      "pixvid:298818",
+      "pixvid:304209",
+      "pixvid:304217",
+      "pixvid:200259",
+      "pixvid:82598",
+      "pixvid:134053",
+      "pixvid:150521",
+      "pixvid:138962",
+      "pixvid:61695",
+      "pixvid:59138",
+      "pixvid:304598",
+      "pixvid:246184"
+    ],
+    "generated_at_utc": "2026-12-18 07:11 UTC",
+    "analytics": {
+      "video_id": "C5HeJGEZ6KU",
+      "published_at_utc": "2026-12-18T09:13:02Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
