@@ -4124,5 +4124,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0130",
+    "video_format": "short",
+    "key": "wiki:effectuation",
+    "topic": "Effectuation",
+    "title": "Stop Writing Business Plans: Effectuation",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Entrepreneurship) \u2014 Effectuation",
+    "source_url": "https://en.wikipedia.org/wiki/Effectuation",
+    "published_date": null,
+    "duration_sec": 61.13,
+    "script": "Myth: Successful entrepreneurs predict the future with massive, multi-page business plans before spending a single dollar. Reality: In 2001, researcher Saras Sarasvathy proved elite founders actually do the exact opposite. She called this process effectuation. When uncertainty is extreme, financial predictions become completely useless. Instead of setting a rigid goal and buying resources, founders look at what they already own, know, and who they know. It is like dinner. Traditional planning picks a fancy recipe first. Effectuation looks inside the fridge and invents a meal. Developed alongside Nobel laureate Herbert Simon, this concept drove 680 published academic papers between 2001 and 2024. Skeptics argue it is not a complete management theory yet. But when market data literally does not exist, effectuation keeps startups alive. Stop waiting for perfect forecasts. Inventory your current tools, allow your goals to emerge, and start creating value right now.",
+    "pinned_comment": "Do you prefer planning every step or building with what you have? Let us know below!",
+    "media_ids": [
+      "pixvid:54326",
+      "pixvid:161739",
+      "pixvid:201293",
+      "pixvid:15483",
+      "pixvid:61037",
+      "pixvid:43275",
+      "pixvid:34608",
+      "pixvid:7128"
+    ],
+    "generated_at_utc": "2026-12-18 11:08 UTC",
+    "analytics": {
+      "video_id": "ZpyhDBMfn3k",
+      "published_at_utc": "2026-12-18T13:08:58Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
