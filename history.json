@@ -4158,5 +4158,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0131",
+    "video_format": "short",
+    "key": "wiki:baltic states housing bubble",
+    "topic": "Baltic states housing bubble",
+    "title": "When Baltic Real Estate Exploded",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Practical Playbook",
+    "source": "Wikipedia (Economic bubbles) \u2014 Baltic states housing bubble",
+    "source_url": "https://en.wikipedia.org/wiki/Baltic_states_housing_bubble",
+    "published_date": null,
+    "duration_sec": 59.6,
+    "script": "Between 2005 and 2007, official house prices in Estonia, Latvia, and Lithuania jumped by over one hundred percent in just two years. The primary culprit was an explosion of credit supply. Foreign lenders, predominantly Scandinavian banks, flooded private sectors with cheap and easy financing. Latvia recorded a staggering one hundred thirty four percent price increase. Meanwhile, the broader Euro Area saw a modest eleven percent rise over the same period. Every bubble pops. Estonia started correcting by mid-2007, while Latvia and Lithuania followed by mid-2008 as borrowing costs finally caught up with reality. When the global financial crisis hit in 2008, it compounded the local crash, sending all three Baltic economies into a deep, painful recession by 2009. The playbook lesson is simple. When credit expands faster than actual economic output, real estate booms inevitably turn into brutal economic busts.",
+    "pinned_comment": "Cheap credit always writes checks reality eventually has to cash.",
+    "media_ids": [
+      "pixvid:29884",
+      "pixvid:30089",
+      "pixvid:71457",
+      "pixvid:206692",
+      "pixvid:204306",
+      "pixvid:78"
+    ],
+    "generated_at_utc": "2026-12-18 13:06 UTC",
+    "analytics": {
+      "video_id": "dq2Zu5EcUBk",
+      "published_at_utc": "2026-12-18T15:07:41Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
