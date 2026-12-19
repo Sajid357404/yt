@@ -4436,5 +4436,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0139",
+    "video_format": "short",
+    "key": "news:grab’s business model: how sea’s super app makes money - digital in asia",
+    "topic": "Grab's Super App Business Model",
+    "title": "Grab Isn't Just Uber: How the Super App Makes Money",
+    "category": "FINANCE NEWS",
+    "story_format": "Myth vs. Reality",
+    "source": "Google News Business Strategy — Grab’s Business Model: How SEA’s Super App Makes Money - Digital in Asia",
+    "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5KSnBwaUR4ODBMbUJia3ozNWtYM2tTakdnOE9MTGpKWmhVV2ZTaHRYRVE4R0xMM2lVUW9PSW8wVkd2bjNLLXRVd2VsOXR5c0ZndUdGa1RQUm94RGduTEg4Zk95aEF1VXc?oc=5",
+    "published_date": "Mon, 20 Apr 2026 07:00:00 GMT",
+    "duration_sec": 61.2,
+    "script": "Myth: Grab makes its billions simply driving passengers around Southeast Asian cities like an Asian Uber clone. Reality: Ride-hailing is merely the front door. Transport alone has brutal overhead and razor-thin operating margins. Grab transformed its network across eight countries into a funnel. Cheap rides acquire millions of daily active users. Deliveries supercharge the engine. Grab monetizes every order by taking commission cuts from consumers, delivery riders, and merchant restaurants. Merchant advertising adds pure profit. Thousands of local storefronts pay extra to secure top placement on the Grab app feed. Fintech creates the real moat. GrabFinancial provides digital payments, instant micro-loans, and micro-insurance to millions of previously unbanked consumers. This super app flywheel slashes customer acquisition costs. One user books a scooter, orders lunch, and pays via GrabPay. Grab isn't a taxi service burning fuel. It built an inescapable digital tollbooth over Southeast Asia's cash economy.",
+    "pinned_comment": "Did you think Grab was just a ride app? Tell us which service you think earns them the fattest margin.",
+    "media_ids": [
+      "pixvid:133694",
+      "pixvid:34616",
+      "pixvid:88117",
+      "pixvid:33256",
+      "pixvid:209854",
+      "pixvid:5351",
+      "pixvid:197990",
+      "pixvid:267747"
+    ],
+    "generated_at_utc": "2026-12-19 17:09 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
