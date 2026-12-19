@@ -4332,5 +4332,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0136",
+    "video_format": "short",
+    "key": "news:odu report: virginia\u2019s economic growth expected to slow in 2026 as inflation, in",
+    "topic": "ODU Economic Report on Virginia Growth Slowdown",
+    "title": "Virginia Economy Slowdown: The 2026 Playbook",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "Google News Macroeconomics \u2014 ODU report: Virginia\u2019s economic growth expected to slow in 2026 as inflation, interest rates set to rise early 2027 - 13newsnow.com",
+    "source_url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPT0lwRE8wd1VHNjZtcjAxOHMtX3NZVDBWMmV4MS1VbnJXYXRUQWwwUnFzQXZUYk5xWmFUX0FBOGM2NDJ5VS1hOWxVV3NhTHdmU0NpYjhiaDJINDVqREV4SGVzM1U2M0w0Zm5fS2RrQ2dVdEhBN01kTW9yNXA3cDBxbG5YVW9KNElSRmtxYXF1ZEE5Zzdaa3dFRHhrQjUybV95YlNOVzlKREhDWE1PMEE2SlJfZjZRWW5QdlZzbEg4NUk2ZlZUbENNZkF1VG5xbTJrZko0dDZlRmNqNVFEb2VnVVRac1VjYWR3ejBmcGV4OEVIbGJqWm4wSHlSOFFpZW9WRDV5SjlfSk5zTG9jdXBIM2IyMXRyR2hLOGc?oc=5",
+    "published_date": "Wed, 16 Dec 2026 20:29:00 GMT",
+    "duration_sec": 61.93,
+    "script": "Virginia's economic engine is flashing yellow. A new forecast warns statewide growth will noticeably decelerate throughout 2026. The latest report from Old Dominion University outlines a difficult dual threat approaching the commonwealth over the next eighteen months. First, broader economic output cools across Virginia in 2026. Then, researchers project inflation and interest rates will both climb in early 2027. Higher rates alongside sticky inflation create a classic squeeze, making borrowing significantly more expensive while consumer wallets tighten. Here is the playbook when regional cooling looms. Step one: audit all personal and business debt immediately. If you carry floating rate credit, moving toward fixed financing locks in predictability before interest rates tick higher. Step two: protect cash buffers. Higher inflation eats margins quickly, so building liquidity now cushions the impact. Economic forecasts provide valuable lead time. Managing debt in 2026 prepares you before the 2027 rate hikes arrive.",
+    "pinned_comment": "Are you adjusting your savings or debt ahead of projected rate changes? Let us know below.",
+    "media_ids": [
+      "pixvid:293084",
+      "pixvid:69279",
+      "pixvid:337459",
+      "pixvid:49311",
+      "pixvid:80314",
+      "pixvid:147337",
+      "pixvid:215096",
+      "pixvid:4878"
+    ],
+    "generated_at_utc": "2026-12-19 11:08 UTC",
+    "analytics": {
+      "video_id": "V6EH_qdIIyk",
+      "published_at_utc": "2026-12-19T13:09:37Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
