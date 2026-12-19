@@ -4261,5 +4261,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0134",
+    "video_format": "short",
+    "key": "news:japan raises rates to fresh 31-year high as core inflation surges to highest in ",
+    "topic": "Japan interest rate hike to 31-year high",
+    "title": "Japan's Massive Rate Hike Explained",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Economy \u2014 Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+    "source_url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+    "published_date": "Fri, 18 Dec 2026 03:58:03 GMT",
+    "duration_sec": 43.03,
+    "script": "Japan just pushed interest rates to a thirty-one year high of one point five percent. Here is the hidden mechanism driving this historic shift. The Bank of Japan voted seven to two for the hike because core inflation climbed to two point six percent in November. Energy prices jumped seven point seven percent year on year. That high cost directly fed into fuel and utility bills. At the same time, the yen hovered near one sixty-one per dollar. A weaker currency forced businesses to pass higher costs to consumers. Following the rate decision, the Nikkei index rose one point one seven percent and the yen strengthened slightly against the dollar. Economists expect two more rate hikes in early twenty twenty-seven until the policy rate reaches a neutral two percent.",
+    "pinned_comment": "Did you expect Japan to finally ditch negative rates? Let us know below.",
+    "media_ids": [
+      "pixvid:214946",
+      "pixvid:166285",
+      "pixvid:112957",
+      "pixvid:85156",
+      "pixvid:88697",
+      "pixvid:21609"
+    ],
+    "generated_at_utc": "2026-12-19 01:03 UTC",
+    "analytics": {
+      "video_id": "jyh-aoTQ9Aw",
+      "published_at_utc": "2026-12-19T03:04:33Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
