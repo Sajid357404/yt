@@ -4366,5 +4366,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0137",
+    "video_format": "short",
+    "key": "book:A Random Walk Down Wall Street:Why trying to time market tops and bottoms usually loses to steady dollar-cost averaging",
+    "topic": "Market Timing vs. Dollar Cost Averaging",
+    "title": "Why Market Timers Always Lose",
+    "category": "FINANCE BOOKS",
+    "story_format": "Myth vs. Reality",
+    "source": "A Random Walk Down Wall Street by Burton Malkiel",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 43.27,
+    "script": "You think you can buy the absolute market bottom and sell the peak? Burton Malkiel proved in his classic book that you cannot. The myth is simple: wait for a massive crash, invest a lump sum, and ride the rocket ship upward to instant riches. If you miss just the ten best trading days in a decade, your total investment returns get cut in half. Nobody can predict them. The reality is boring. Dollar cost averaging means investing the exact same amount every month, regardless of whether stocks crash or soar. When prices drop, your fixed cash buys more shares automatically. You pick up bargains without stressing over daily news headlines. Stop guessing tops and bottoms. Automate your deposits, ignore the noise, and let steady math build your actual wealth.",
+    "pinned_comment": "Consistency beats timing every single decade. What strategy do you use?",
+    "media_ids": [
+      "pixvid:215189",
+      "pixvid:174460",
+      "pixvid:151",
+      "pixvid:42420",
+      "pixvid:204526",
+      "pixvid:360429"
+    ],
+    "generated_at_utc": "2026-12-19 13:11 UTC",
+    "analytics": {
+      "video_id": "dGLkDkEIxgE",
+      "published_at_utc": "2026-12-19T15:11:23Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
