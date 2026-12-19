@@ -4293,5 +4293,44 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0135",
+    "video_format": "long",
+    "key": "wiki:currency crisis",
+    "topic": "Currency Crisis Mechanics",
+    "title": "How National Currencies Collapse Overnight",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Monetary economics) \u2014 Currency crisis",
+    "source_url": "https://en.wikipedia.org/wiki/Currency_crisis",
+    "published_date": null,
+    "duration_sec": 428.29,
+    "script": "A currency crisis happens fast. One day, a nation's currency buys a stable amount of foreign goods. The next day, it loses a massive chunk of its purchasing power. It is a specific type of financial crisis. It is frequently tied to a real economic crisis. When a currency crisis hits, the probability of a banking crisis or a default crisis shoots up dramatically. Why does this matter to ordinary people? Because money is just a promise. When the central bank breaks that promise, the entire financial system shakes. Let us follow the money trail to see how a national currency actually holds its value, and more importantly, how it loses it. Every single day, billions of dollars move across international borders. Central banks stand in the middle of these flows. They try to keep prices stable by managing exchange rates. But when chronic deficits pile up, the math stops working. The central bank's vault of foreign exchange reserves starts running dry. Market traders smell blood in the water. They launch a speculative attack. They bet against the local currency in the foreign exchange market. Suddenly, the fixed exchange rate becomes unsustainable. The central bank faces a brutal choice. Burn through the remaining reserves, or let the currency float and drop in value. This is the exact moment a currency crisis is born. Let us look at the balance sheet reality for businesses and governments inside a struggling nation. Suppose a local company borrows heavily from foreign lenders. They take out loans denominated in US dollars because the interest rates look appealing. As long as the local currency stays stable against the dollar, the math works out fine. But then the currency crisis strikes. The home currency depreciates sharply. Suddenly, the value of that foreign-denominated debt rises drastically relative to the declining local currency. A company earning local currency now needs vastly more local cash just to pay off the exact same dollar-denominated loan. Financial institutions and the government alike suddenly struggle to meet their debt obligations. Devaluation becomes inevitable. The central bank officially lowers the value of the currency to match market realities. But devaluation is not a painless fix. It acts like a shockwave through the domestic economy. Imported goods instantly become much more expensive. Fuel, medicine, and raw materials spike in price. Citizens find their savings buying fewer and fewer daily necessities. The balance of payments deficit that started the whole chain reaction deepens further. The crisis feeds on itself in a vicious economic loop. At the heart of many currency crises sits a fixed exchange rate system. A country's central bank sets an official rate, promising to exchange one unit of local currency for a fixed amount of foreign currency, usually US dollars. To keep this promise, the central bank must hold deep foreign exchange reserves. These reserves act as a massive financial buffer. When investors want to sell the local currency, the central bank steps in. It buys up its own currency using its foreign reserves. But these reserves are finite. If the country runs a chronic balance of payments deficit, foreign currency flows out faster than it flows in. Speculators notice this imbalance. Hedge funds and institutional investors enter the foreign exchange market. They borrow the local currency and sell it aggressively, betting that the central bank will run out of reserves and abandon the fixed rate. This is called a speculative attack. It puts immense pressure on the central bank. Doubts grow rapidly across global financial markets. Does the central bank have sufficient foreign exchange reserves to maintain the fixed rate? If the answer is no, the game is up. The reserves evaporate, the peg breaks, and the currency plunges in a matter of days. A currency crisis rarely travels alone. It is usually part of a toxic financial triad. When a currency collapses, it often triggers a banking crisis or a s",
+    "pinned_comment": "What factors do you think play the biggest role in draining a central bank's foreign exchange reserves?",
+    "media_ids": [
+      "pixvid:5438",
+      "pixvid:118104",
+      "pixvid:207864",
+      "pixvid:35565",
+      "pixvid:159049",
+      "pixvid:25380",
+      "pixvid:203986",
+      "pixvid:3134",
+      "pixvid:14385",
+      "pixvid:12127",
+      "pixvid:51029",
+      "pixvid:48089",
+      "pixvid:51028"
+    ],
+    "generated_at_utc": "2026-12-19 07:10 UTC",
+    "analytics": {
+      "video_id": "kRN446SIWpQ",
+      "published_at_utc": "2026-12-19T09:11:57Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
