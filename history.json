@@ -4572,5 +4572,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0143",
+    "video_format": "short",
+    "key": "wiki:1999\u20132001 liechtenstein financial crisis",
+    "topic": "1999\u20132001 Liechtenstein financial crisis",
+    "title": "How A Spy Report Blacklisted Liechtenstein",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Financial scandals) \u2014 1999\u20132001 Liechtenstein financial crisis",
+    "source_url": "https://en.wikipedia.org/wiki/1999%E2%80%932001_Liechtenstein_financial_crisis",
+    "published_date": null,
+    "duration_sec": 55.07,
+    "script": "On November eight, nineteen ninety-nine, German spies dropped a bombshell. They accused Liechtenstein banks of laundering cash for the Russian mafia. Liechtenstein is tiny, nestled between Switzerland and Austria. Suddenly, its entire banking sector faced severe accusations of sheltering dirty international money. The fallout was instant. By June two thousand, the Financial Action Task Force blacklisted the nation, cutting off its access to global financial plumbing. Liechtenstein hired investigator Kurt Spitzer. He argued their financial crime rates matched the European median, calling the explosive intelligence report unfair. Facing total economic isolation, the government rapidly overhauled banking regulations. The strict reforms worked, and the global blacklist was lifted the following year. Liechtenstein proved that when global capital freezes, strict regulatory compliance becomes the only currency that actually matters.",
+    "pinned_comment": "Which financial scandal should we break down next? Let me know below.",
+    "media_ids": [
+      "pixvid:133318",
+      "pixvid:8558",
+      "pixvid:30978",
+      "pixvid:87146",
+      "pixvid:123945",
+      "pixvid:170063"
+    ],
+    "generated_at_utc": "2026-12-20 13:11 UTC",
+    "analytics": {
+      "video_id": "o7v19kB47NM",
+      "published_at_utc": "2026-12-20T15:12:03Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
