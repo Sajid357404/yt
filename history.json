@@ -4502,5 +4502,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0141",
+    "video_format": "long",
+    "key": "wiki:everything bubble",
+    "topic": "Everything bubble",
+    "title": "How Central Banks Created the Everything Bubble",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Monetary economics) \u2014 Everything bubble",
+    "source_url": "https://en.wikipedia.org/wiki/Everything_bubble",
+    "published_date": null,
+    "duration_sec": 460.08,
+    "script": "When a severe global crisis hits, basic financial logic says asset values should drop. Yet during the COVID-19 pandemic, equities, real estate, bonds, commodities, and cryptocurrencies all surged upward together. This strange synchronization baffled traditional analysts. The phenomenon became known as the everything bubble. It proved that market values were no longer tethered strictly to individual company profits or local economic conditions. Instead, they were driven by a massive, overarching monetary policy. The Federal Reserve, the European Central Bank, and the Bank of Japan deployed unprecedented amounts of quantitative easing. They pumped trillions of dollars directly and indirectly into the global financial system. When central banks buy assets on this scale, borrowing costs drop to historic lows. Money floods every available investment channel simultaneously. Investors chase yield anywhere they can find it. Real estate prices climb while corporate bonds rally. Even speculative assets like crypto catch the wave. This is not normal market behavior. It is a direct reaction to central bank intervention. When the plumbing of global finance gets flooded with liquidity, every asset rises regardless of its underlying fundamental value. Understanding this mechanism is the first step to decoding modern monetary economics. We are looking at a system engineered from the top down by central authorities. How does quantitative easing actually work in practice? Central banks create electronic money out of thin air. They use these newly minted digital funds to purchase government bonds and mortgage-backed securities from commercial banks. This action floods commercial banks with fresh reserves. Banks now have massive amounts of cash sitting on their balance sheets. To make a profit, they must lend that cash out or buy other financial assets. Yields on safe government debt get pushed down to nearly zero. Investors who normally rely on safe Treasury bonds suddenly earn nothing. Desperate for a return on their capital, pension funds, insurance companies, and retail traders are forced to move out on the risk curve. They buy riskier corporate debt, high-flying technology stocks, commercial real estate, and digital tokens. This portfolio rebalancing effect is the core engine of quantitative easing. It was designed to rescue economies from severe recessions by making borrowing cheap and encouraging risk-taking. But when maintained for too long, it detaches asset prices from reality. Every corner of the financial landscape becomes saturated with cheap liquidity. The techniques used to execute this policy, both direct and indirect, form the foundation of what financial markets call the central bank put. In options trading, a put option guarantees a minimum selling price, protecting an investor against losses. In macroeconomics, Wall Street began counting on a metaphorical central bank put. Traders learned a powerful lesson from previous financial crises. Whenever markets dropped sharply, central banks would step in with emergency rate cuts and massive liquidity injections to rescue asset prices. This safety net changed investor behavior permanently. Why worry about corporate debt defaults or overvalued stock multiples if the Federal Reserve is standing by to catch the falling knife? During the chairmanship of Janet Yellen, the term everything bubble first started circulating among cautious market observers. But it reached its absolute peak during the tenure of Jerome Powell. Amidst the COVID-19 pandemic, the Fed expanded its balance sheet at a breathtaking pace. Wall Street knew the script by heart. Bad economic news translated directly into expectations of more monetary stimulus. Good news meant economic recovery. Either way, asset prices kept climbing. This created a profound moral hazard. Investors took on extreme financial leverage because they believed losses would be absorbed by public policy. Market pricing mechanisms stopped signaling ",
+    "pinned_comment": "Do you think central bank policies distort free market pricing permanently? Let us know below.",
+    "media_ids": [
+      "pixvid:343292",
+      "pixvid:75160",
+      "pixvid:54670",
+      "pixvid:132378",
+      "pixvid:24916",
+      "pixvid:96807",
+      "pixvid:325616",
+      "pixvid:54907",
+      "pixvid:264753",
+      "pixvid:212672",
+      "pixvid:23094",
+      "pixvid:191876"
+    ],
+    "generated_at_utc": "2026-12-20 07:10 UTC",
+    "analytics": {
+      "video_id": "nzD6kSf0Ra8",
+      "published_at_utc": "2026-12-20T09:10:52Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
