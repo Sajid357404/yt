@@ -4707,5 +4707,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0147",
+    "video_format": "long",
+    "key": "news:dec. 31 is the deadline to sign up for a bigger federal student loan autopay dis",
+    "topic": "Federal Student Loan Autopay Discount Deadline",
+    "title": "Dec. 31 Student Loan Autopay Deadline: Claim Your Rate Cut",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Personal Finance — Dec. 31 is the deadline to sign up for a bigger federal student loan autopay discount. Here’s how to get it",
+    "source_url": "https://www.cnbc.com/2026/12/20/federal-student-loan-autopay-interest-rate-discount.html",
+    "published_date": "Sun, 20 Dec 2026 14:30:01 GMT",
+    "duration_sec": 562.79,
+    "script": "Federal student loan borrowers have until December 31 to sign up for autopay and capture a rare interest rate break. The U.S. Department of Education originally set September 30 as the deadline. Then they gave borrowers an extra three months to enroll. Most people assume standing rules apply across all borrowing products. They think automatic payment discounts are fixed at standard baseline rates. But the Trump administration is offering a temporary, larger interest break right now. If you authorize automatic payments by the December 31 deadline, you get a full one percentage point discount on your interest rate through June 30, 2028. Outside this specific offer, standard autopay typically yields just a quarter of a percentage point. That is a fourfold increase in your automatic payment savings. Yet thousands of eligible borrowers let these deadlines pass every single year simply due to inertia. The average interest rate across federal student loans sits at 6.54 percent, according to higher education expert Mark Kantrowitz. When borrowing costs are climbing across the broader economy, missing a government-backed interest discount is an avoidable cash leak. We need to look closely at the mechanics of this policy. Understanding how the numbers stack up requires peeling back the standard assumptions about fixed government debt. The Federal Reserve raised its benchmark rate recently and signaled more hikes might follow. That makes every basis point of interest reduction valuable. This discount offers a rare cushion while broader financing gets more expensive. Knowing how to claim it before midnight on December 31 separates disciplined borrowers from those paying extra interest for no functional reason. Let us run the exact math behind this policy to see why the difference matters. Standard autopay nets you a 0.25 percentage point discount on your federal student loans. Under this temporary government offer, that discount quadruples to a full one percentage point. To put that in perspective, if your federal loan balance sits at fifty thousand dollars with an average rate of 6.54 percent, a one percentage point drop changes your long-term interest accrual significantly. Over the duration of the policy window running through June 30, 2028, that extra three-quarters of a percent reduction scales up quickly. People often dismiss small percentage shifts because decimals look tiny on a screen. But when applied to five-figure loan balances, decimals translate directly into hundreds of dollars saved. Federal student loan rates are fixed over the life of the loan. They are anchored in large part to the 10-year Treasury note yield. Because those baseline yields fluctuate independently of your personal budget, you cannot negotiate your core interest rate down with your servicer. The government sets the baseline based on macroeconomic auctions. Your only lever to manually compress that cost is through administrative programs like automatic debit enrollment. Most borrowers set up manual bill pay because they fear overdrafts or prefer controlling exact disbursement dates. That behavioral habit costs them real money. By refusing to automate, they leave an active government discount on the table. The math does not care about your payment preferences. It rewards automated consistency with a direct subtraction from your annual interest capitalization. Ignoring a one percentage point discount when the Federal Reserve keeps benchmark rates elevated is mathematically backward. You are essentially volunteering to pay a higher financing fee than required. Signing up requires knowing who manages your debt and navigating their online portal. Scott Buchanan, executive director of the Student Loan Servicing Alliance, lays out the exact steps. Borrowers can enroll in automatic payments through their loan servicer's website during the holidays. You do not need to wait for business hours or talk to a customer service agent on the phone. First, log into StudentA",
+    "pinned_comment": "Did you know about this temporary one percentage point discount before seeing this breakdown? Let us know in the comments below.",
+    "media_ids": [
+      "pixvid:58760",
+      "pixvid:83044",
+      "pixvid:189244",
+      "pixvid:137535",
+      "pixvid:31399",
+      "pixvid:124381",
+      "pixvid:353844",
+      "pixvid:364399",
+      "pixvid:317319",
+      "pixvid:23355",
+      "pixvid:201735",
+      "pixvid:208682"
+    ],
+    "generated_at_utc": "2026-12-21 07:13 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
