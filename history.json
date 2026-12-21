@@ -4847,5 +4847,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0151",
+    "video_format": "short",
+    "key": "wiki:bull trap",
+    "topic": "Bull trap",
+    "title": "The Fake Stock Market Recovery",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Financial crises) \u2014 Bull trap",
+    "source_url": "https://en.wikipedia.org/wiki/Bull_trap",
+    "published_date": null,
+    "duration_sec": 42.27,
+    "script": "Stocks drop for weeks. Suddenly, prices jump up green. You think the crash is over and buy in fast. That upward blip is called a bull trap. Investors assume a bullish reversal means values will now climb steadily higher. In reality, the downward trend never actually reversed. It is just temporary relief before prices plunge much deeper down. You wanted a bargain. Instead, you are stuck holding a poorly performing asset while its market value keeps falling. Markets love faking comebacks. Always check broader economic volume before chasing sudden price spikes during a major bear market. Never confuse a temporary dead cat bounce with a true economic recovery. Protect your cash from deceptive traps.",
+    "pinned_comment": "Have you ever fallen for a dead cat bounce? Drop your experience in the comments!",
+    "media_ids": [
+      "pixvid:1643",
+      "pixvid:14214",
+      "pixvid:71571",
+      "pixvid:272667",
+      "pixvid:91744",
+      "pixvid:223892"
+    ],
+    "generated_at_utc": "2026-12-21 17:04 UTC",
+    "analytics": {
+      "video_id": "gC63smGVtZE",
+      "published_at_utc": "2026-12-21T19:05:12Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
