@@ -4809,5 +4809,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0150",
+    "video_format": "long",
+    "key": "wiki:personal finance",
+    "topic": "The Science of Personal Finance",
+    "title": "The 1920 Discovery That Invented Personal Finance",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Personal finance) \u2014 Personal finance",
+    "source_url": "https://en.wikipedia.org/wiki/Personal_finance",
+    "published_date": null,
+    "duration_sec": 396.58,
+    "script": "In 1920, a graduate student named Hazel Kyrk submitted her dissertation at the University of Chicago. Most academic papers gather dust on library shelves, but Kyrk\u2019s work did the opposite. She dismantled the idea that economics only happened in factories or stock exchanges. Kyrk argued that the home was a complex financial engine. Before this, personal finance didn't exist as a formal study. It was buried under the umbrella of home economics or basic housekeeping. This was the birth of consumer economics. Kyrk identified that individuals make decisions based on risk and future life events. These decisions weren't just about survival. They were about control. A family unit is its own micro-economy. It requires a budget, a savings plan, and a way to mitigate catastrophe. Kyrk paved the way for a century of financial literacy. Her work forced institutions to look at the individual as a sophisticated manager. Today, we call this personal finance. But in 1920, it was a radical shift in thinking. The dissertation proved that how you spend is as important as how you earn. This set the stage for everything we know about modern money management. It turned the household into a laboratory for financial science. Following Kyrk, another pioneer emerged at the University of Chicago. Margaret Reid took the lead in the mid-20th century. She focused on household behavior and consumer choices. Reid realized that family economics wasn't just about buying groceries. It was about how humans react to market forces. For over 100 years, colleges taught home economics as a basic life skill. It was often dismissed as instruction for the kitchen. Reid and Kyrk transformed it into a rigorous discipline. They analyzed how families budget across decades, not just weeks. They saw that a household functions like a small corporation. It has liabilities, assets, and capital requirements. This shift moved money management from the kitchen table to the boardroom. Personal finance became a specialty that demanded its own products and professionals. We started seeing the development of specific banking tools for the average person. Checking accounts and savings accounts weren't just for the wealthy anymore. They became the standard tools for the modern family. The study of consumer behavior showed that people needed structured systems. Without a plan, the household economy would eventually collapse under the weight of inflation or emergencies. Modern personal finance is built on three core actions: budgeting, saving, and spending. It sounds simple, but the mechanism is complex. It requires balancing monetary resources against financial risks. Think of your income as a raw material. Without a controlled process, that material is wasted. Effective budgeting isn't about restriction. It is about directing flow. You take into account future life events like marriage, buying a home, or sudden illness. This is where risk management enters the frame. You aren't just managing money; you are managing uncertainty. Most people view spending as the end of the line. In personal finance, spending is a strategic allocation. Every dollar spent on a depreciating asset is a dollar not working elsewhere. Savings isn't just leftover money. It is the fuel for future investment. The goal is to move from a defensive posture to an offensive one. You stop reacting to bills and start anticipating opportunities. This requires a feedback loop. You monitor your output, adjust your inputs, and refine the system. It is a continuous cycle of assessment. If the budget doesn't account for the unexpected, it isn't a budget. It is just a list of hopes. To manage this micro-economy, you need specific tools. The financial industry responded to Kyrk and Reid\u2019s theories by creating an array of products. First, there are banking products. Checking accounts provide liquidity for daily transactions. Savings accounts provide a modest buffer with low risk. Then, there are credit products. Credit cards and loa",
+    "pinned_comment": "How much has your approach to budgeting changed since you first started earning money? Let's discuss in the comments.",
+    "media_ids": [
+      "pixvid:293324",
+      "pixvid:384030",
+      "pixvid:86742",
+      "pixvid:229053",
+      "pixvid:214706",
+      "pixvid:184784",
+      "pixvid:309316",
+      "pixvid:240752",
+      "pixvid:63667",
+      "pixvid:184815",
+      "pixvid:179333",
+      "pixvid:113367"
+    ],
+    "generated_at_utc": "2026-12-21 15:12 UTC",
+    "analytics": {
+      "video_id": "D_4dENvOyX4",
+      "published_at_utc": "2026-12-21T17:12:55Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
