@@ -4777,5 +4777,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0149",
+    "video_format": "short",
+    "key": "wiki:canal mania",
+    "topic": "Canal Mania",
+    "title": "The 1790s Ditch-Digging Bubble",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Practical Playbook",
+    "source": "Wikipedia (Economic bubbles) \u2014 Canal Mania",
+    "source_url": "https://en.wikipedia.org/wiki/Canal_Mania",
+    "published_date": null,
+    "duration_sec": 58.13,
+    "script": "In the 1790s, Britain went completely crazy building ditches. Yes, ditches. It is called Canal Mania, and it was a textbook economic bubble. It started simply. The Bridgewater Canal shipped coal straight to Manchester and instantly cut local fuel prices in half. Investors instantly noticed the massive profits. Then two things happened. A costly war ended in 1783, and great harvests left people with extra cash desperately hunting for high investment returns. Speculation went into absolute overdrive. Parliament authorised just one new canal project in 1790. By 1793, that number exploded to twenty massive new canals. People bought shares in completely absurd canal routes with zero interest in actual shipping. They just traded paper back and forth to get rich quick. Reality always strikes back. When the frenzy peaked, the speculative bubble burst, leaving investors holding worthless shares in poorly planned ditches across the countryside.",
+    "pinned_comment": "Ditches, stocks, and speculative mania. History loves a repeat!",
+    "media_ids": [
+      "pixvid:324891",
+      "pixvid:30875",
+      "pixvid:1641",
+      "pixvid:90",
+      "pixvid:121776",
+      "pixvid:46305"
+    ],
+    "generated_at_utc": "2026-12-21 13:04 UTC",
+    "analytics": {
+      "video_id": "g2KW5XM100c",
+      "published_at_utc": "2026-12-21T15:05:04Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
