@@ -4983,5 +4983,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0155",
+    "video_format": "short",
+    "key": "book:The 4-Hour Workweek:Relative income vs. absolute income \u2014 why earning more per hour beats working endless weeks",
+    "topic": "Relative vs Absolute Income",
+    "title": "Why Earning $100k Can Make You Poor",
+    "category": "FINANCE BOOKS",
+    "story_format": "Case Study Breakdown",
+    "source": "The 4-Hour Workweek by Tim Ferriss",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 53.73,
+    "script": "Wall Street Trader Bob makes one hundred thousand dollars a year working eighty grueling hours every single week. That sounds rich until you actually calculate his hourly wage. Tim Ferriss broke this math down in The 4-Hour Workweek. Absolute income measures gross yearly cash. Relative income measures dollars earned per actual hour worked. Bob earns just twenty-four dollars an hour after accounting for his eighty-hour workweeks, three-hour daily commutes, expensive suits, and constant stress-induced dinners. Now meet Anne. She earns forty thousand dollars a year working just ten remote hours a week managing simple automated e-commerce software from home. Anne earns eighty-three dollars per hour. She collects less total cash than Bob, but her hourly rate is over three times higher than his. Wealth is not just gross income. True financial leverage means maximizing your hourly rate and keeping your time, rather than collecting burnout badges at work.",
+    "pinned_comment": "Are you tracking absolute income or relative income? Drop your thoughts below!",
+    "media_ids": [
+      "pixvid:137263",
+      "pixvid:277042",
+      "pixvid:220480",
+      "pixvid:39892",
+      "pixvid:5058",
+      "pixvid:91079"
+    ],
+    "generated_at_utc": "2026-12-22 13:11 UTC",
+    "analytics": {
+      "video_id": "maQhwy9EiQ4",
+      "published_at_utc": "2026-12-22T15:11:43Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
