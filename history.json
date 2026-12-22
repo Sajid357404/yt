@@ -4911,5 +4911,45 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0153",
+    "video_format": "long",
+    "key": "wiki:1990–1994 swedish financial crisis",
+    "topic": "1990-1994 Swedish financial crisis",
+    "title": "How Sweden Solved Its Housing Crash in the 1990s",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Financial crises) — 1990–1994 Swedish financial crisis",
+    "source_url": "https://en.wikipedia.org/wiki/1990%E2%80%931994_Swedish_financial_crisis",
+    "published_date": null,
+    "duration_sec": 385.5,
+    "script": "Most people assume a massive housing crash always ends in a permanent lost decade of total economic ruin. The math often tells a different story if you look at how leverage unwinds. In 1990, Sweden entered a brutal financial crisis when the deflation of a massive housing bubble sparked a severe credit crunch. Property prices collapsed. Developers defaulted. Banks faced immediate insolvency as the collateral backing their loans evaporated overnight. Exactly the same mechanics drove the subprime mortgage crisis of 2007 and 2008. When cheap credit fuels speculative real estate buying, the inevitable withdrawal of liquidity leaves a trail of toxic debt. Sweden found itself staring down the barrel of a complete banking system collapse. The economy contracted sharply. Unemployment surged. Businesses that relied on short-term bank credit could no longer roll over their loans. The entire financial machinery ground to a dead halt. To understand how a nation repairs a broken banking sector, we have to look past the panic and examine the exact legal and structural mechanisms deployed by the Swedish state. When a bank run starts, the speed of capital flight defies belief. Depositors pull cash. Interbank lending freezes instantly. Sweden faced this exact panic across its entire financial system. The government decided to take an unprecedented step to stop the bleeding. They announced a blanket state guarantee covering all bank deposits and creditors across all 114 banks operating in the country. Think about the scale of that promise. The state essentially stepped in as the ultimate backstop for every single commercial bank. This move was designed to restore immediate confidence and halt any systemic bank runs before they wiped out remaining reserves. By guaranteeing creditors, the government ensured that short-term funding markets would not completely seize up. But this rescue did not come as a free gift to wealthy bankers or reckless lenders. The state imposed strict structural conditions. Banks could not simply take the guarantee and continue business as usual. They had to face their actual losses head-on, writing down impaired assets and restructuring their internal balance sheets before any state support was finalized. Confidence returned, but the fundamental insolvency problem remained. Here is where the Swedish model diverges sharply from modern bailout expectations. Shareholders at the remaining large banks did not get off scot-free. Their holdings were heavily diluted through private recapitalizations. This meant banks had to sell new equity to fresh investors, crushing the value of existing shares. If you owned stock in a poorly managed Swedish bank, your ownership stake shrank drastically. At the same time, bondholders at all banks were fully protected by the state guarantee. The logic here is simple. Bondholders provide stable debt funding and need confidence to keep lending, whereas equity holders take the first-loss risk when investments go wrong. By forcing private recapitalizations and diluting existing shareholders, Sweden avoided the worst forms of moral hazard. Owners paid the price for excessive risk-taking, while the operational plumbing of the debt market stayed intact. It proved that systemic rescue does not require giving a free pass to equity investors. The math of the recapitalization forced the market to price risk accurately once again, laying the groundwork for a genuine recovery rather than a superficial paper fix. Some institutions were too far gone for private recapitalization to work. Nordbanken and Götabanken were completely underwater, drowning in non-performing real estate loans. The Swedish government took direct action, granting massive financial support and nationalizing both institutions. The total cost reached a staggering 64 billion kronor. Nationalization meant the state took direct control of the failing banks' operations. But the government did not want to run commercial banks forever. They neede",
+    "pinned_comment": "Should governments guarantee all bank deposits during a liquidity crisis, or let failing institutions fail? Drop your perspective below.",
+    "media_ids": [
+      "pixvid:80133",
+      "pixvid:121812",
+      "pixvid:81655",
+      "pixvid:223481",
+      "pixvid:219832",
+      "pixvid:13759",
+      "pixvid:153455",
+      "pixvid:47568",
+      "pixvid:31251",
+      "pixvid:173613",
+      "pixvid:119",
+      "pixvid:159052",
+      "pixvid:120848",
+      "pixvid:159053"
+    ],
+    "generated_at_utc": "2026-12-22 07:11 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
