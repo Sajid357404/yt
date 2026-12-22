@@ -5015,5 +5015,44 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0156",
+    "video_format": "long",
+    "key": "news:anthropic is joining the nasdaq-100. what it means for index fund investors",
+    "topic": "Anthropic Joins Nasdaq-100 Index",
+    "title": "Anthropic Just Joined the Nasdaq-100: What Index Investors Own Now",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Personal Finance \u2014 Anthropic is joining the Nasdaq-100. What it means for index fund investors",
+    "source_url": "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html",
+    "published_date": "Mon, 21 Dec 2026 13:15:01 GMT",
+    "duration_sec": 442.54,
+    "script": "On November 19, 2026, Anthropic executed the largest initial public offering on record, surpassing the historic debut set by SpaceX earlier that June. By the close of trading on Friday, December 18, millions of everyday index fund investors were scheduled to acquire shares of the company without executing a single trade. Before the opening bell rings on Monday, December 21, 2026, Anthropic officially joins the Nasdaq-100 index. If you hold common index mutual funds or exchange-traded funds tracking the Nasdaq-100, your portfolio absorbs this new tech equity by default. The Nasdaq-100 measures the performance of 100 of the largest nonfinancial companies listed on the Nasdaq stock exchange, heavily weighted toward technology. The $467 billion Invesco QQQ Trust, ticker symbol QQQ, is one of the largest U.S. stock ETFs tracking this benchmark. When index providers modify their benchmark roster, ETF portfolio managers must purchase shares of the incoming company after market close to match the benchmark weight precisely. Index fund holders become default owners of Anthropic stock over the weekend. You do not place a buy order ticket. You do not evaluate a prospectus. Institutional portfolio rebalancing algorithms perform the asset allocation automatically across millions of individual retirement and brokerage accounts. The mechanism driving this sudden index addition stems from a major policy shift by financial index providers. Historically, newly public companies waited long seasoning periods before joining major benchmark indexes. However, index providers like Nasdaq accelerated their inclusion timelines earlier in 2026 to accommodate unprecedented investor interest surrounding SpaceX's market debut in June. Other benchmark creators followed suit. The Morningstar U.S. Total Market Index accelerated its timeline for large public debuts. That benchmark is tracked by the $1.8 trillion Vanguard Morningstar Total Stock Market ETF, ticker symbol VTI, currently the single largest U.S. stock ETF in existence. When index creators compress these inclusion windows, the structural mechanics of passive investing change. Accelerating large initial public offerings allows index funds to capture total market capitalization trends in real time. However, it removes the traditional waiting period that once allowed new public stocks to establish long-term financial reporting stability and price discovery. Passive index buyers now absorb newly listed companies almost immediately after debut, shifting billions in automated capital flows directly into newly public technology equities. To understand how Anthropic alters the Nasdaq-100, look at the initial weighting calculations estimated by quantitative market analysts. Jay Ritter, director of The IPO Initiative at the University of Florida, estimates Anthropic will account for roughly 1.6% of the index weight. Min Moon, a quantitative analyst at JPMorgan, estimated a slightly higher share at about 2.4% of the index weight. At a 1.6% weighting, Anthropic instantly enters as the 14th largest company in the entire Nasdaq-100 index. That positioning places it ahead of long-standing corporate giants like Cisco Systems and Palantir. However, it sits just behind names like Tesla, Walmart, Micron, and Advanced Micro Devices. For perspective, Apple holds the top weighting in the index, representing approximately 8.1% of the Invesco QQQ Trust based on mid-December holdings data. Nvidia holds the number two position at 5.6%, while Microsoft ranks third at 5.5%. A 1.6% index weight appears small as a single percentage, but inside a $467 billion fund like QQQ, a 1.6% allocation triggers over seven billion dollars in structural stock purchases across fund portfolios. When an index provider officially adds a new stock, an automated institutional process unfolds across Wall Street. Asset management firms handling funds pegged to the Nasdaq-100 must trimmed tiny fractional percentages from existing positions to free up",
+    "pinned_comment": "If you hold broad index funds like QQQ or VTI, does fast-tracking major tech IPOs into indexes make you comfortable, or would you prefer a longer waiting period?",
+    "media_ids": [
+      "pixvid:187792",
+      "pixvid:377148",
+      "pixvid:381655",
+      "pixvid:7260",
+      "pixvid:326677",
+      "pixvid:21985",
+      "pixvid:10442",
+      "pixvid:333642",
+      "pixvid:27239",
+      "pixvid:47717",
+      "pixvid:308078",
+      "pixvid:68036",
+      "pixvid:366409"
+    ],
+    "generated_at_utc": "2026-12-22 15:16 UTC",
+    "analytics": {
+      "video_id": "LhET5fuU6A8",
+      "published_at_utc": "2026-12-22T17:17:52Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
