@@ -5156,5 +5156,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0160",
+    "video_format": "short",
+    "key": "wiki:revenue model",
+    "topic": "Revenue model",
+    "title": "Why Most New Businesses Fail Instantly",
+    "category": "Economics & Business",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Business models) — Revenue model",
+    "source_url": "https://en.wikipedia.org/wiki/Revenue_model",
+    "published_date": null,
+    "duration_sec": 44.47,
+    "script": "A brilliant product means nothing without a revenue model. It is the exact blueprint of how a company makes actual money. According to business theory, it answers four basic questions. What you sell, how you price it, and who actually pays. Take the classic production model. A bakery makes fresh bread, sells it directly to customers, and collects cash immediately for value delivered. Without this framework defined early, startups fail fast. They burn cash because nobody knows who is paying or how much. A clear plan lets you open bank credit lines and raise outside capital. Lenders need proof of how cash enters your business. Stop building random products. Define your revenue mechanism first, secure your target audience, and fund your development plans sustainably.",
+    "pinned_comment": "Drop a comment: Which revenue model is your favorite?",
+    "media_ids": [
+      "pixvid:95606",
+      "pixvid:22194",
+      "pixvid:7372",
+      "pixvid:62595",
+      "pixvid:9772",
+      "pixvid:1038"
+    ],
+    "generated_at_utc": "2026-12-23 11:13 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
