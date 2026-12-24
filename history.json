@@ -5290,5 +5290,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0164",
+    "video_format": "short",
+    "key": "news:brazil inflation breaches 5% despite hefty borrowing costs - bloomberg.com",
+    "topic": "Brazil Inflation Breaches 5%",
+    "title": "Brazil's Inflation Defies High Rates",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "Google News Macroeconomics \u2014 Brazil Inflation Breaches 5% Despite Hefty Borrowing Costs - Bloomberg.com",
+    "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPLXJIMTYzbWZjdzIzVXJ2NlpSM1E1eVRNcF8xQWNVVlEyU2ZXNVc0akhIUEJsVjhDOHp3dVpmUDluUDVkaEZIcHZNRHhfT2xvdTZVR3hyc2NrZHZ0bE9ja25DRXdKV3liY3NmM1RKVEF6cmNfTHczSERwNTFKRVRSZkdKNTRsNVIzRWpKMWRZN2JBMjNlb29NMVZQVHhiT1M4V0gwcVdidDdXQXpS?oc=5",
+    "published_date": "Wed, 23 Dec 2026 12:33:35 GMT",
+    "duration_sec": 46.2,
+    "script": "Brazil inflation just breached five percent. This happened despite hefty borrowing costs meant to cool the surging economy right down. Central bankers aggressively hiked interest rates to heavy levels. Yet consumer prices keep climbing past the official target threshold anyway. Bloomberg reports the latest December data confirms price pressures remain sticky across food, energy, and essential domestic consumer goods. Monetary policy works with a lag. But when borrowing costs stay high and inflation still rises, policymakers face tough choices. Markets are now watching to see if additional rate hikes are coming to force stubborn inflation back down below target. Brazil serves as a prime test case for global central banks fighting persistent post-pandemic price pressures with strict monetary tightening.",
+    "pinned_comment": "High rates are failing to cool prices fast enough. What does this mean for emerging markets?",
+    "media_ids": [
+      "pixvid:3757",
+      "pixvid:133502",
+      "pixvid:181995",
+      "pixvid:38084",
+      "pixvid:27706",
+      "pixvid:45954"
+    ],
+    "generated_at_utc": "2026-12-24 01:04 UTC",
+    "analytics": {
+      "video_id": "SEdmcLdoGMs",
+      "published_at_utc": "2026-12-24T03:05:51Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
