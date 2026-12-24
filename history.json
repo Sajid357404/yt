@@ -5426,5 +5426,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0168",
+    "video_format": "long",
+    "key": "wiki:annual percentage rate",
+    "topic": "Annual percentage rate",
+    "title": "The Hidden Math Behind Every Loan: What APR Actually Means",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Personal finance) \u2014 Annual percentage rate",
+    "source_url": "https://en.wikipedia.org/wiki/Annual_percentage_rate",
+    "published_date": null,
+    "duration_sec": 416.08,
+    "script": "A loan advertises a monthly rate of one percent. That sounds small, almost negligible. But multiply that across twelve months, and you encounter the core paradox of consumer debt. Humans naturally think in monthly increments because paychecks arrive monthly, rent is paid monthly, and bills land in our digital inboxes every thirty days. Banks know this. They quote monthly fees, periodic rates, and installment costs because smaller numbers obscure the true weight of borrowing. When you borrow money for a car, a mortgage, or via a credit card, looking only at the monthly figure hides the total cost of capital over a full year. The annual percentage rate, or APR, was created to shatter this illusion. It forces lenders to state the interest rate for a whole year rather than just a monthly fee or rate. It turns a fragmented twelve-part puzzle into a single standardized number. Yet even within that single metric, finance laws split the concept into two distinct mathematical realities: nominal APR and effective APR. One is simple interest multiplied across periods. The other factors in compounding and fees, revealing the true cost you actually pay. Understanding this split transforms how you view every financial contract you sign. Let us examine the first definition: the nominal APR. In the United States and across various legal jurisdictions, nominal APR represents the simple-interest rate for a year. How is it calculated? It is simply the interest rate for a single payment period multiplied by the total number of payment periods in that year. If a lender charges two percent interest per month and there are twelve months in a year, the nominal APR is simply twenty-four percent. It is straightforward arithmetic. No hidden variables, no compounding gymnastics, and no extra fees baked into the numerator. It tells you the baseline cost of the loan principal over twelve months without accounting for the fact that you might be paying interest on top of interest. Think of nominal APR as the raw engine specification. It is the headline number lenders often use in marketing materials because it represents the simplest calculation of periodic rates scaled up to an annual timeframe. However, relying solely on nominal APR is like looking at the sticker price of a car without checking dealer fees, destination charges, and mandatory add-ons. It is a legally defined term in many regions, but it rarely reflects the actual cash leaving your bank account. If nominal APR is the raw engine specification, effective APR is the fuel efficiency on a real highway with traffic and hills. The effective APR incorporates two critical elements that nominal APR leaves behind: compound interest and additional finance charges. Because interest often compounds across shorter periods\u2014such as daily or monthly\u2014you end up paying interest on previously accumulated interest. Furthermore, loans often carry upfront fees, origination charges, and administrative costs. Effective APR folds these costs into the annualized calculation, presenting a higher, more honest percentage. If your nominal APR is twenty percent, your effective APR might be twenty-one point nine percent once compounding and fees are fully factored in. This distinction matters enormously for consumer protection. In many countries, regulators mandate that banks and financial institutions disclose this effective cost in a standardized format. The intention is simple: to make it easier for ordinary borrowers to compare competing lenders and loan options on an equal footing. Without a standardized effective APR, two banks could quote the exact same nominal interest rate while charging drastically different hidden fees, making comparison shopping nearly impossible for consumers. Consumer protection laws around the world treat the disclosure of borrowing costs as a fundamental safeguard. Because financial terminology varies wildly between jurisdictions, governments established legal definitions to prevent predatory",
+    "pinned_comment": "How has comparing loan offers based on APR changed how you shop for credit?",
+    "media_ids": [
+      "pixvid:349086",
+      "pixvid:325617",
+      "pixvid:368289",
+      "pixvid:118585",
+      "pixvid:110092",
+      "pixvid:49702",
+      "pixvid:198753",
+      "pixvid:113368",
+      "pixvid:185631",
+      "pixvid:2181",
+      "pixvid:5360",
+      "pixvid:250368"
+    ],
+    "generated_at_utc": "2026-12-24 15:17 UTC",
+    "analytics": {
+      "video_id": "zoglljE5nY8",
+      "published_at_utc": "2026-12-24T17:19:04Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
