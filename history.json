@@ -5394,5 +5394,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0167",
+    "video_format": "short",
+    "key": "wiki:brand community",
+    "topic": "Brand community",
+    "title": "Why Strangers Buy The Same Logo",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Consumer behaviour) \u2014 Brand community",
+    "source_url": "https://en.wikipedia.org/wiki/Brand_community",
+    "published_date": null,
+    "duration_sec": 43.27,
+    "script": "Why do complete strangers wave to each other just because they bought the exact same brand of motorcycle or coffee? Researchers Albert Muniz and Thomas O'Guinn named this exact economic phenomenon in a famous nineteen ninety five academic paper. By two thousand and one, they officially defined it as a specialized, non geographically bound community built on social relations. Members do not just buy items. They share distinct rituals, traditions, and a genuine sense of responsibility toward fellow buyers. The mechanism lives right at the heavy intersection between individual identity, commercial brand, and wider consumer culture. That is why people defend corporations for free. You are not buying a product anymore. You are buying a ready made family.",
+    "pinned_comment": "Which brand community do you secretly belong to? Let me know below.",
+    "media_ids": [
+      "pixvid:126845",
+      "pixvid:28320",
+      "pixvid:8105",
+      "pixvid:21116",
+      "pixvid:24114",
+      "pixvid:201011"
+    ],
+    "generated_at_utc": "2026-12-24 13:03 UTC",
+    "analytics": {
+      "video_id": "I8SvaZtz1_8",
+      "published_at_utc": "2026-12-24T15:04:08Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
