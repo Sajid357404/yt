@@ -5600,5 +5600,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0173",
+    "video_format": "short",
+    "key": "wiki:liquidity crisis",
+    "topic": "Liquidity crisis",
+    "title": "Why Rich Banks Suddenly Run Out of Cash",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Economic crises) \u2014 Liquidity crisis",
+    "source_url": "https://en.wikipedia.org/wiki/Liquidity_crisis",
+    "published_date": null,
+    "duration_sec": 48.3,
+    "script": "You own a billion dollars in skyscrapers. But today, your rent is due in hard cash. That trap is a liquidity crisis. Liquidity is how fast assets convert into cash. When markets freeze, finding someone to buy those skyscrapers instantly becomes totally impossible. Asset prices crash way below their actual value. Funding vanishes, market participants disappear, and cash held by institutions simply evaporates. Desperate holders must sell assets at steep losses just to meet sudden cash needs, accelerating the downward market spiral. Solvency means your long-term assets exceed debts. But during a liquidity panic, you can be totally solvent and still go bankrupt. That is why maintaining cash reserves matters more than huge paper valuations when economic storms hit the financial system.",
+    "pinned_comment": "Paper wealth means nothing when everyone needs actual cash at the exact same second.",
+    "media_ids": [
+      "pixvid:55527",
+      "pixvid:84947",
+      "pixvid:108459",
+      "pixvid:5435",
+      "pixvid:2887",
+      "pixvid:241132"
+    ],
+    "generated_at_utc": "2026-12-25 13:11 UTC",
+    "analytics": {
+      "video_id": "5kWkcmKG3Sc",
+      "published_at_utc": "2026-12-25T15:12:13Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
