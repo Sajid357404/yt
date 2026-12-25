@@ -5568,5 +5568,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0172",
+    "video_format": "short",
+    "key": "wiki:3cs model",
+    "topic": "The 3Cs Model",
+    "title": "Strategy is a Triangle",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Business models) \u2014 3Cs model",
+    "source_url": "https://en.wikipedia.org/wiki/3Cs_model",
+    "published_date": null,
+    "duration_sec": 49.53,
+    "script": "Most founders think winning in business is just about having a great product. Japanese strategist Kenichi Ohmae proved that is a dangerous myth. The reality is you must build a strategic triangle. Ohmae called it the 3Cs model, focusing on three distinct players in any market. First are your customers with their exact wants and needs. Your company must recognize these demands and offer a differentiated product to satisfy them. Second is the company itself, and third are your competitors. Rivals are also trying to differentiate their goods to generate profits and market growth. You cannot ignore any single point on this triangle. Only by actively integrating company, customer, and competitor can a sustained competitive advantage exist. Stop focusing on just your own product. Map out your customers and rivals today to find the missing edge your business strategy needs.",
+    "pinned_comment": "Which of the three Cs do you think startups ignore the most?",
+    "media_ids": [
+      "pixvid:179649",
+      "pixvid:210207",
+      "pixvid:112059",
+      "pixvid:78640",
+      "pixvid:132212",
+      "pixvid:3068"
+    ],
+    "generated_at_utc": "2026-12-25 11:10 UTC",
+    "analytics": {
+      "video_id": "4bq1QFPHETM",
+      "published_at_utc": "2026-12-25T13:10:49Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
