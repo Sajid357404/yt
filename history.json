@@ -5672,5 +5672,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0175",
+    "video_format": "short",
+    "key": "wiki:monopoly profit",
+    "topic": "Monopoly profit",
+    "title": "Why Monopolies Make Insane Money",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Market failure) — Monopoly profit",
+    "source_url": "https://en.wikipedia.org/wiki/Monopoly_profit",
+    "published_date": null,
+    "duration_sec": 46.23,
+    "script": "You probably think big companies make massive profits simply by selling millions of standard products to everyday consumers. In a truly competitive market, classical economics proves firms are price takers. Rivals constantly force prices down to the market equilibrium. But when competition completely vanishes, a single producer gains disproportionate pricing power over the entire industry demand curve. Instead of producing more, the monopolist deliberately withholds production to artificially drive market prices much higher for everyone. That extra margin is pure monopoly profit. It is a textbook market failure where consumers lose their normal bargaining power. Without competing firms to stop them, dominant enterprises capture extreme wealth simply by controlling the entire supply.",
+    "pinned_comment": "Competition keeps prices low, but monopolies change the entire game.",
+    "media_ids": [
+      "pixvid:119855",
+      "pixvid:47621",
+      "pixvid:88240",
+      "pixvid:1275",
+      "pixvid:13476",
+      "pixvid:18629"
+    ],
+    "generated_at_utc": "2026-12-25 17:08 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
