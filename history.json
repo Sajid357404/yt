@@ -5736,5 +5736,45 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0177",
+    "video_format": "long",
+    "key": "news:bank of canada reached a clear consensus to raise interest rate to reduce inflat",
+    "topic": "Bank of Canada Interest Rate Consensus",
+    "title": "Why the Bank of Canada Just Forced a Rate Hike",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "Google News Macroeconomics \u2014 Bank of Canada reached a clear consensus to raise interest rate to reduce inflation risk, deliberations show - Reuters",
+    "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnl2YkR5M0JHVzZZLUl5VjZPb1FPR3BnODJoREI4LXlyMmFpa2VTYnBSblNZZUVDUkhqUDljSkVkWnFJdzZybHc4ZTg0bTFFRUhGNmhTb0NBa09MX1RqR2hxNHBoZG9TelVmUWIyOGNnZ2psbUxUdkFtUTdNSTBVS2ctTzFKdnVGdVh1N0UyMDk2dHpUSFBVMEpFRGwtd2ZITFpLU2ZnN3dDVUYxT1BUazRqZEN2cjFwTFFPUm1wUUN3MlNR?oc=5",
+    "published_date": "Wed, 23 Dec 2026 20:49:50 GMT",
+    "duration_sec": 642.88,
+    "script": "You walk into the grocery store on a Tuesday morning. Your cart is half as full as it was three years ago, yet the receipt total climbs another ten percent. We experience inflation as a personal tax on survival. We blame supply chains, corporate greed, or bad luck. But behind the grocery aisles and car lots sits a sterile room in Ottawa. On December twenty-third, two thousand twenty-six, Reuters reported a critical shift inside the Bank of Canada. Policymakers stopped arguing. They reached a clear, undeniable consensus. The mandate was simple. Rates had to go up. When everyday citizens struggle with the cost of daily essentials, central bankers look at macro numbers. They look at velocity, wage growth, and capacity limits. They see an economy running too hot. To cool it down, they pull the heaviest lever in modern finance. They make borrowing expensive. This is the paradox of modern money. To save the purchasing power of your dollar, the central bank must first make it harder for you to borrow one. We feel this tension instantly in our monthly budgets. Mortgages stretch. Car loans tighten. Business expansions freeze. Yet, reading the deliberations reveals why this path was chosen. Inflation risk does not wait for consensus. It feeds on hesitation. The Bank of Canada reviewed the data and saw a clear runway ahead. Price stability required immediate intervention. They chose action over comfort. Understanding this decision requires looking past the political noise. We must examine the raw mechanics of consensus rate hikes. How do central bankers weigh persistent inflation against economic slowdown? What signals tipped the scale inside their latest meeting? The answers define the financial reality for millions of households. Monetary policy decisions are rarely unanimous by accident. Central bank boards feature diverse economic viewpoints. Some members lean dovish, prioritizing growth and employment. Others lean hawkish, fearing runaway prices. Reuters detailed how this specific divide vanished during the latest bank deliberations. The data left no room for compromise. Inflation risk remained persistent. When core consumer price indexes refuse to hit the target, debate turns into alignment. Imagine a board meeting where every model points to the same red flag. If aggregate demand outpaces productive capacity, prices inevitably surge. The Bank of Canada evaluates multiple forecasting models simultaneously. They look at labour market tightness, capacity utilization, and global trade dynamics. In this session, the convergence of indicators was striking. Every economic projection signaled that inaction carried a higher cost than tightening. Raising rates is a calculated risk. It dampens economic activity. It pressures housing markets. But leaving rates flat while inflation expectations unanchor is far worse. Unanchored inflation destroys purchasing power permanently. The board weighed these grim choices and reached a distinct conclusion. Consensus became the only logical outcome. This unified stance sends a powerful signal to commercial banks, bond markets, and everyday borrowers. When the governing council speaks with one voice, markets listen. The message was clear. Fighting inflation remains the absolute priority, regardless of short-term friction. This internal alignment forms the foundation of modern central banking. Credibility depends on unity. If the public doubts the central bank's resolve, inflation psychology takes over. Workers demand higher wages to chase rising prices, and businesses raise prices to cover wage demands. Breaking this wage-price spiral requires absolute institutional clarity. The Bank of Canada achieved that clarity. How does raising the policy interest rate actually tame consumer prices? The mechanism is indirect, slow, but relentless. When the Bank of Canada raises its benchmark rate, the cost of borrowing for commercial banks immediately increases. Those banks pass those costs down to you. Prime rates c",
+    "pinned_comment": "How do you think higher borrowing costs will alter consumer spending habits over the next two quarters?",
+    "media_ids": [
+      "pixvid:146307",
+      "pixvid:95818",
+      "pixvid:265675",
+      "pixvid:395590",
+      "pixvid:347048",
+      "pixvid:57243",
+      "pixvid:254617",
+      "pixvid:264514",
+      "pixvid:20459",
+      "pixvid:246808",
+      "pixvid:122508",
+      "pixvid:77830",
+      "pixvid:59134",
+      "pixvid:358409"
+    ],
+    "generated_at_utc": "2026-12-26 07:14 UTC",
+    "analytics": {
+      "video_id": "DeXQUlz7BvY",
+      "published_at_utc": "2026-12-26T09:15:56Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
