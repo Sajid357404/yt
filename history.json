@@ -6047,5 +6047,44 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0186",
+    "video_format": "long",
+    "key": "wiki:accretion (finance)",
+    "topic": "Accretion (finance)",
+    "title": "What Is Accretion? The M&A Math Wall Street Uses",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Corporate finance) \u2014 Accretion (finance)",
+    "source_url": "https://en.wikipedia.org/wiki/Accretion_(finance)",
+    "published_date": null,
+    "duration_sec": 417.58,
+    "script": "We constantly chase bargains in daily life. We buy items on clearance, expecting them to hold or grow in utility. But in corporate finance, a positive change in value following a transaction has a very specific name: accretion. When you look at high-stakes financial dealings, accretion is the actual value created after a particular transaction occurs. It represents the quiet, measurable accumulation of worth. Think about how we perceive discounts on everyday goods. If you purchase an item below its printed face value, you anticipate a positive shift over time. That exact logic scales up into the trillion-dollar machinery of global markets. We see it in fixed-income securities and massive corporate takeovers. It sounds complex, but the underlying mechanic is remarkably straightforward. It is the literal antonym of amortization, the gradual writing down of an asset's value. To understand how modern capitalism creates and measures growth, we have to look past the corporate PR and examine the raw math. Every major transaction undergoes a rigorous test to see if it generates true positive value or if it merely shuffles paper around. Accretion is the yardstick used to separate real economic expansion from expensive vanity projects. Let us start with fixed income and bonds. When trading in bonds, accretion refers to the capital gain expected when a bond is bought at a discount to its par value. Imagine a bond with a par value of one thousand dollars. You purchase it on the secondary market for nine hundred dollars. That one-hundred-dollar gap is not just sitting there. As the bond approaches its maturity date, its book value steadily climbs toward that one-thousand-dollar par value. That expected capital gain is accretion in action. It happens automatically over the remaining life of the instrument. It requires no new market activity, just the passage of time and the fulfillment of the issuer's promise to pay. This mechanism forms a direct counterpart to amortization. In financial swaps, market participants regularly contrast an accreting swap against an amortising swap. One grows in notional value while the other shrinks. By understanding how a discount unwinds over time, investors can map out predictable streams of capital gains. It is a slow, methodical process, far removed from the high-frequency chaos of the equity trading floors. Yet it remains a foundational pillar of how institutional portfolios generate steady, reliable returns without taking on speculative market risk. Now let us shift gears from bonds to corporate boardrooms. In mergers and acquisitions, accretion takes on a different, highly scrutinized meaning. Here, accretion refers to the increase in a company's earnings per share on a pro forma basis following a transaction. When Company A buys Company B, analysts immediately run an accretion dilution analysis. They want to know what happens to the combined earnings per share. If Company A has an earnings per share of one dollar, and after acquiring Company B, the combined company earnings per share rises to one dollar and twenty-five cents, the acquisition is considered twenty-five percent accretive. It means the deal instantly generates more earnings per share than Company A produced on its own. Shareholders love this outcome because their slice of the earnings pie just grew larger without them having to invest a single extra penny. Conversely, if earnings per share drop, the deal is labeled dilutive. Board members spend months negotiating transaction structures precisely to avoid the dreaded dilutive outcome. The entire financial press watches these metrics like hawks, knowing that a single poorly structured merger can destroy shareholder wealth overnight while an accretive deal can send stock prices soaring. What actually drives this earnings boost? The answer lies in valuation multiples, specifically the price-to-earnings ratio. A deal is earnings accretive if the acquirer's price-to-earnings ratio is greater tha",
+    "pinned_comment": "Have you ever looked under the hood of a corporate merger? Share your thoughts below.",
+    "media_ids": [
+      "pixvid:298817",
+      "pixvid:190970",
+      "pixvid:275172",
+      "pixvid:86133",
+      "pixvid:3138",
+      "pixvid:264525",
+      "pixvid:134112",
+      "pixvid:14900",
+      "pixvid:172170",
+      "pixvid:2176",
+      "pixvid:88727",
+      "pixvid:349088",
+      "pixvid:88782"
+    ],
+    "generated_at_utc": "2026-12-27 15:14 UTC",
+    "analytics": {
+      "video_id": "L4ibEYSXddQ",
+      "published_at_utc": "2026-12-27T17:15:34Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
