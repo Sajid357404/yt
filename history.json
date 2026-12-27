@@ -6086,5 +6086,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0187",
+    "video_format": "short",
+    "key": "wiki:steel crisis",
+    "topic": "Steel crisis",
+    "title": "Myth vs Reality: What Destroyed the Steel Industry?",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Myth vs. Reality",
+    "source": "Wikipedia (Economic crises) \u2014 Steel crisis",
+    "source_url": "https://en.wikipedia.org/wiki/Steel_crisis",
+    "published_date": null,
+    "duration_sec": 65.0,
+    "script": "Myth: Industrial regions like America\u2019s Rust Belt collapsed in the 1970s simply because local steel mills got lazy. Reality: A combination of violent oil shocks and massive global trade shifts triggered the catastrophic Steel Crisis. Following post-war expansion, US steel production reached a massive peak of 111.4 million tons in 1973. Then the 1973 and 1979 oil crises struck hard. Skyrocketing energy costs crippled heavy industry globally, gutting Britain's Midlands, Sweden's Bergslagen, and West Germany's Ruhr region. At the same time, cheap imports flooded in. US steel imports skyrocketed from just 146,000 tons in 1946 to 24 million tons in 1978. Federal responses like import quotas failed to stop the bleeding. By 1984, American steel output collapsed down to 70 million tons. US output didn't rebound to 100 million tons until the year 2000. When energy prices spike and trade shifts, heavy industry pays the ultimate price.",
+    "pinned_comment": "Did you know the US became a net importer of steel as early as 1959? Which stat surprised you most?",
+    "media_ids": [
+      "piximg:1929422",
+      "piximg:1510592",
+      "piximg:1549096",
+      "piximg:1533513",
+      "piximg:2049394",
+      "piximg:1495150",
+      "piximg:3645379"
+    ],
+    "generated_at_utc": "2026-12-27 17:06 UTC",
+    "analytics": {
+      "video_id": "8vXqmvGDPDY",
+      "published_at_utc": "2026-12-27T19:07:23Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
