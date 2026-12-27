@@ -5981,5 +5981,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0184",
+    "video_format": "short",
+    "key": "news:new anthropic models impress wall street even as ai adoption, revenue growth slo",
+    "topic": "Anthropic's New AI Models",
+    "title": "Wall Street Reacts To New AI Models",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "CNBC Investing — New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
+    "source_url": "https://www.cnbc.com/2026/12/23/anthropic-claude-opus-sonnet-5-6-ai-adoption.html",
+    "published_date": "Wed, 23 Dec 2026 17:38:57 GMT",
+    "duration_sec": 58.23,
+    "script": "Wall Street just got a massive update from Anthropic. Fresh AI models are dropping right now, but the market is watching one specific metric. Anthropic just released Claude Opus 5.6 and Sonnet 5.6. The big surprise is simple. Pricing per token stays completely flat compared to their older predecessors. This model drop lands during a weird phase. Actual enterprise AI adoption and broader revenue growth across the sector are noticeably cooling down right now. Analysts are now tracking whether these stronger capabilities will actually lift paid usage. Better software usually demands higher volume, but reality is slower. You get smarter AI performance without paying higher token fees. Companies save cash, but Wall Street demands proof that adoption velocity will bounce back soon. Keep eyes on upcoming enterprise earnings reports. Token pricing is stable, but paid user conversion rates will dictate the next wave of tech investments.",
+    "pinned_comment": "Are you seeing slower AI adoption in your workplace? Let us know below.",
+    "media_ids": [
+      "pixvid:185821",
+      "pixvid:181537",
+      "pixvid:1046",
+      "pixvid:103066",
+      "pixvid:5458",
+      "pixvid:7023"
+    ],
+    "generated_at_utc": "2026-12-27 11:08 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
