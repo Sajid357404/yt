@@ -5943,5 +5943,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0183",
+    "video_format": "long",
+    "key": "wiki:inflation in brazil",
+    "topic": "Inflation in Brazil",
+    "title": "How Brazil Survived 215% Inflation in a Single Decade",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Macroeconomics) — Inflation in Brazil",
+    "source_url": "https://en.wikipedia.org/wiki/Inflation_in_Brazil",
+    "published_date": null,
+    "duration_sec": 523.5,
+    "script": "Most people assume high inflation is a modern invention tied to recent supply chain shocks. Let us test that math against actual history. Between 1940 and 1949, prices in Brazil increased by a staggering 215.6 percent. That is an average of 12.2 percent compounded year after year. The root driver here was the Second World War spanning from 1939 to 1945. Global trade disruptions and domestic shifts collided to erode purchasing power at an unprecedented pace. Yet, the story shifts dramatically right after the war ended. After 1945, the Brazilian government stepped in with a strict policy tool. They maintained fixed exchange rates for foreign currencies. That single policy mechanism helped clamp down on runaway import costs and kept broader inflation at surprisingly moderate levels for the remainder of the decade. We see a direct cause-and-effect loop. Wartime scarcity accelerates price growth. Government pegs put a temporary floor beneath the currency. It is a textbook lesson in how monetary management shapes everyday commerce. When you look at the raw numbers, a cumulative 215 percent climb fundamentally alters how households budget, how businesses forecast, and how a nation prices its goods. Understanding this foundation is critical before we examine how these structural forces escalated further in the decades that followed. If the 1940s served as an introductory shock, the 1950s marked a much steeper escalation. Inflation accumulated nearly 460 percent across the decade. That more than doubled the total price growth of the previous ten years. Annual inflation rates fluctuated wildly between 12 percent and 40 percent year over year. What caused this sudden leap? Brazil was undergoing massive structural transformations in its economy. The country was shifting rapidly from an agrarian-based market toward an industrial powerhouse. Industrialization requires heavy capital investment, massive infrastructure buildouts, and rapid urban migration. These large-scale shifts often create temporary supply bottlenecks, driving prices upward as demand outpaces production capacity. Traditional economic models show that when a nation industrializes at breakneck speed, local supply chains struggle to keep pace with new urban consumers. Money velocity increases, credit expands, and consumer goods face immediate shortages. The math is relentless. When prices climb by 40 percent in a single year, cash savings lose over a third of their real purchasing power in twelve months. Fixed-income earners take the heaviest hit because wages rarely adjust at the same speed as wholesale manufacturing costs. This decade laid bare the tension between rapid economic development and monetary stability. It set the stage for even greater monetary instability as the nation entered the 1960s. By 1960, annual inflation in Brazil had climbed to 30 percent. Just four years later, by 1964, the rate surged past 90 percent. A near-triple digit inflation rate threatens the very fabric of commercial exchange. To combat this crisis, the government enacted aggressive stabilization policies. These measures included strict price controls, significant government budget cuts, and mandated wage reductions. Let us examine the immediate arithmetic of these policy levers. Price controls legally cap what sellers can charge. Budget cuts reduce government borrowing and money creation. Wage reductions lower aggregate consumer demand. Did the strategy work? The numbers show a clear reversal. By 1965 and 1966, inflation dropped back down to the 35 to 40 percent range. Continuing the push, rates fell further to approximately 25 percent in 1967 and 1968. By the end of the decade, annual inflation hovered around 19 percent. While 19 percent remains high by modern developed market standards, it represented a massive relief compared to the 90 percent peak of 1964. However, these policy tools came with severe economic trade-offs. Wage caps hurt working families, and price controls often led to u",
+    "pinned_comment": "What surprised you most about the inflation rates in mid-century Brazil? Let us know below.",
+    "media_ids": [
+      "pixvid:12716",
+      "pixvid:27725",
+      "pixvid:36784",
+      "pixvid:163160",
+      "pixvid:267744",
+      "pixvid:188530",
+      "pixvid:4360",
+      "pixvid:18442",
+      "pixvid:148596",
+      "pixvid:5439",
+      "pixvid:138737",
+      "pixvid:298815"
+    ],
+    "generated_at_utc": "2026-12-27 07:14 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
