@@ -6256,5 +6256,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0192",
+    "video_format": "long",
+    "key": "news:irs, treasury limit tax credit refunds for some immigrants. up to 700,000 filers",
+    "topic": "IRS Tax Credit Restrictions",
+    "title": "Why 700,000 Immigrants Just Lost Their Tax Refunds",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Personal Finance \u2014 IRS, Treasury limit tax credit refunds for some immigrants. Up to 700,000 filers could be affected",
+    "source_url": "https://www.cnbc.com/2026/12/22/irs-treasury-cuts-tax-credits-immigrants.html",
+    "published_date": "Tue, 22 Dec 2026 18:18:48 GMT",
+    "duration_sec": 439.96,
+    "script": "For the average taxpayer, a refund check feels like a reward for overpayment. It is your own money coming back home. But for roughly 700,000 people, that check is about to vanish. The Treasury Department and the IRS recently finalized a rule that changes the very definition of a tax refund. Under this new regulation, the refundable portion of certain tax credits is no longer just a tax adjustment. It is now classified as a 'federal public benefit.' This distinction is critical. If you are an immigrant living and working in the U.S. without a 'qualified' status, you may still pay your taxes, but you can no longer claim the excess. The IRS estimates the average loss per affected household will be $3,656. That is not just a rounding error. For a low-income family, that is three months of rent or half a year of groceries. This move is the latest attempt to use the nation's financial safety net as a tool for immigration enforcement. It creates a striking paradox: you are legal enough to work and pay into the system, but suddenly too 'unqualified' to receive the standard math of a tax return. The clock is ticking toward the 2026 tax year, where this $2.6 billion shift becomes reality. To understand why this is happening, we have to look at how tax credits actually function. Most people confuse deductions with credits. A deduction lowers your taxable income. A credit is better; it lowers your tax bill dollar-for-dollar. If you owe $1,000 and have a $1,000 credit, your bill hits zero. But there is a subset called 'refundable' credits. These are the heavy hitters of the tax code. If your tax bill is zero and you still have $2,000 in credits left over, the government writes you a check for the difference. This is the mechanism the Trump administration is targeting. The new rule focuses on four specific credits: the Child Tax Credit, the Earned Income Tax Credit, the Adoption Tax Credit, and the American Opportunity Tax Credit. For decades, these have been the primary tools to lift working families out of poverty. They encourage labor by subsidizing low wages through the tax system. By reclassifying these cash-back portions as 'public benefits,' the government can now legally bar certain immigrants from receiving them. Even if these individuals are lawfully in the U.S., they are being filtered out of the 'refundable' side of the equation. They can still use the credits to reach a zero-tax liability, but they can no longer collect the 'overage' check. This isn't a brand-new law passed by Congress. Instead, the administration is reaching back thirty years to a piece of legislation called PRWORA. That stands for the Personal Responsibility and Work Opportunity Reconciliation Act of 1996. Most people know it as 'Welfare Reform.' This law established that only U.S. citizens, nationals, and 'qualified' immigrants are eligible for federal public benefits. For three decades, tax refunds were generally seen as a separate category from welfare. They were part of the tax code, not the benefit system. The current Treasury Department is closing that gap. By formally labeling the refundable portion of these credits as a 'benefit,' they trigger the 1996 restrictions automatically. This legal maneuver bypasses the need for new legislation. It simply changes the administrative definition of what a tax credit is. Treasury Secretary Scott Bessent stated that American taxpayers should not foot the bill for benefits going to those barred by law from receiving them. He framed the move as a way to protect the 'integrity of the tax system.' Critics, however, argue this is a semantic trick. They claim it punishes people who are following the law, filing their returns, and contributing to the economy just like everyone else. The scale of this shift is massive. The Treasury estimates that this rule will restrict immigrants from receiving up to $2.6 billion in tax credits annually. That is a direct transfer from the pockets of immigrant families back into the feder",
+    "pinned_comment": "Do you believe tax refunds should be classified as federal public benefits, or are they simply a return of overpaid wages? Let\u2019s discuss the economic impact below.",
+    "media_ids": [
+      "pixvid:308077",
+      "pixvid:51027",
+      "pixvid:79265",
+      "pixvid:50622",
+      "pixvid:238098",
+      "pixvid:144452",
+      "pixvid:169549",
+      "pixvid:48687",
+      "pixvid:112324",
+      "pixvid:223624",
+      "pixvid:125595",
+      "pixvid:105009"
+    ],
+    "generated_at_utc": "2026-12-28 15:15 UTC",
+    "analytics": {
+      "video_id": "BBB9wMe7Tdw",
+      "published_at_utc": "2026-12-28T17:16:36Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
