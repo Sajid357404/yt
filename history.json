@@ -6119,5 +6119,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0188",
+    "video_format": "short",
+    "key": "news:china's record-low bond yields are stoking worries of a japan-style stagnation",
+    "topic": "China's record-low bond yields and Japan-style stagnation risks",
+    "title": "China's 1.5% Bond Yield Panic",
+    "category": "FINANCE NEWS",
+    "story_format": "Case Study Breakdown",
+    "source": "CNBC Economy \u2014 China's record-low bond yields are stoking worries of a Japan-style stagnation",
+    "source_url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+    "published_date": "Tue, 22 Dec 2026 02:48:32 GMT",
+    "duration_sec": 56.57,
+    "script": "China's benchmark ten-year government bond yield just crashed to a record low of one point five percent. Markets are now sounding major alarms. This relentless bond rally is flashing a very ominous signal. Analysts are openly comparing the situation to Japan's decades of economic stagnation. Beijing faces a stark domestic imbalance. Households are hoarding cash instead of spending, businesses refuse to borrow, and a prolonged property slump crushes confidence. Even though advanced manufacturing remains resilient, it fails to generate enough domestic income. Banks and institutional investors are channeling excess liquidity directly into government bonds. Experts note these lower yields clearly signal weak investment demand and subdued long-term growth expectations. Forecasts point to yields dropping even further next year. While cheap borrowing costs give Beijing some fiscal breathing room, reviving actual domestic consumption remains an uphill battle for policymakers moving forward.",
+    "pinned_comment": "Are China's record-low bond yields flashing a real warning sign for global markets? Drop your thoughts below.",
+    "media_ids": [
+      "pixvid:4572",
+      "pixvid:126724",
+      "pixvid:138504",
+      "pixvid:1196",
+      "pixvid:5432",
+      "pixvid:47177"
+    ],
+    "generated_at_utc": "2026-12-28 01:06 UTC",
+    "analytics": {
+      "video_id": "jqB18VdmqAU",
+      "published_at_utc": "2026-12-28T03:06:48Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
