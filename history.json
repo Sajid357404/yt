@@ -6151,5 +6151,45 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0189",
+    "video_format": "long",
+    "key": "wiki:carbon bubble",
+    "topic": "Carbon Bubble",
+    "title": "The Hidden Trillion-Dollar Fossil Fuel Valuation Trap",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Economic bubbles) \u2014 Carbon bubble",
+    "source_url": "https://en.wikipedia.org/wiki/Carbon_bubble",
+    "published_date": null,
+    "duration_sec": 481.62,
+    "script": "Energy companies trade on public stock exchanges based on a massive assumption. That assumption is simple. Every barrel of oil sitting underground will eventually be extracted and sold. If a company claims it owns ten billion barrels of reserves, Wall Street values the firm based on those future sales. But modern economic theory points to a fatal flaw in this math. Global carbon budgets limit total greenhouse gas emissions to prevent catastrophic climate tipping points. To stay within those safe limits, a large percentage of existing fossil fuel reserves must stay permanently in the ground. They cannot be burned. They cannot be sold. Yet, stock market valuations still treat these unburnable reserves as valuable assets. This discrepancy creates what financial analysts call the carbon bubble. It is an overvaluation of fossil-fuel-dependent companies driven by accounting systems that ignore environmental limits. Companies continue raising capital for exploration. They drill for oil that has a zero percent chance of being combusted if global climate targets are met. Investors buy shares based on quarterly results and traditional accounting metrics. These metrics encourage short-term profits while completely ignoring long-term systemic risks. The result is a looming correction. When markets finally realize these assets are unusable, valuations will collapse. This is not just an environmental debate. It is a massive financial mispricing hiding in plain sight on global balance sheets. To understand how this bubble inflates, look at corporate accounting rules. Financial reporting focuses heavily on short-term horizons. Public companies report earnings every three months. Asset values are calculated based on current market prices and expected future cash flows over standard timeframes. The negative externalities of carbon emissions are largely left off the balance sheet. Pollution costs money to society, but companies do not pay for it directly in most markets. Because these external costs are omitted, fossil fuel extraction looks artificially profitable. Investors chase those high quarterly returns. Capital flows into exploration projects designed to find even more oil, gas, and coal. This creates a feedback loop. More capital leads to more exploration, which leads to larger reported reserves, which drives up share prices. The core failure lies in the disconnect between corporate accounting and physical reality. Physical reality dictates a strict carbon budget. Accounting reality dictates maximum extraction for maximum profit. These two systems cannot coexist permanently. When the adjustment happens, the market value of these companies will drop to reflect their actual usable inventory. Traditional financial analysis misses this entirely because it treats environmental limits as outside factors rather than direct financial liabilities. The longer the market ignores the carbon budget, the larger the eventual correction will be. For years, the movement away from fossil fuels relied almost entirely on ethics. Activists argued that burning coal and oil damages ecosystems and harms human health. While morally compelling, this argument often failed to convince hard-nosed institutional investors focused on portfolio returns. Pension funds and asset managers exist to generate financial growth for their beneficiaries. If an ethical choice meant losing money, many funds chose the profit. But the carbon bubble theory fundamentally changes the debate. Economists and financial analysts now argue against fossil fuels for purely financial reasons. Holding overvalued fossil fuel assets is simply bad risk management. If reserves become stranded\u2014meaning they lose their economic value because regulations or market forces make them unusable\u2014investors holding those stocks face devastating losses. Financial institutions are starting to realize that climate action is not just an environmental policy. It is a fiduciary duty. Properly pricing fossil fuels mea",
+    "pinned_comment": "How should stock markets price fossil fuel reserves that exceed global carbon budgets?",
+    "media_ids": [
+      "pixvid:210798",
+      "pixvid:69627",
+      "pixvid:46934",
+      "pixvid:12924",
+      "pixvid:178648",
+      "pixvid:381661",
+      "pixvid:188102",
+      "pixvid:3192",
+      "pixvid:5624",
+      "pixvid:198477",
+      "pixvid:251066",
+      "pixvid:6431",
+      "pixvid:34203",
+      "pixvid:79912"
+    ],
+    "generated_at_utc": "2026-12-28 07:11 UTC",
+    "analytics": {
+      "video_id": "a12zME33krc",
+      "published_at_utc": "2026-12-28T09:13:20Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
