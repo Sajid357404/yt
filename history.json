@@ -6191,5 +6191,38 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0190",
+    "video_format": "short",
+    "key": "wiki:2008 soci\u00e9t\u00e9 g\u00e9n\u00e9rale trading loss",
+    "topic": "2008 Soci\u00e9t\u00e9 G\u00e9n\u00e9rale trading loss",
+    "title": "The \u20ac4.9 Billion Glitch One Trader Exploited",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Investment) \u2014 2008 Soci\u00e9t\u00e9 G\u00e9n\u00e9rale trading loss",
+    "source_url": "https://en.wikipedia.org/wiki/2008_Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale_trading_loss",
+    "published_date": null,
+    "duration_sec": 57.7,
+    "script": "In January 2008, a single junior bank employee wiped out nearly five billion euros in seventy-two hours. His name was J\u00e9r\u00f4me Kerviel, a trader at Soci\u00e9t\u00e9 G\u00e9n\u00e9rale. But how did he slip past risk controls? The hidden mechanism wasn't elite hacking. It was inside knowledge. Before joining the trading desk, Kerviel worked in the bank's middle-office compliance team. He understood the verification systems inside out. When promoted to Delta One products in 2005, he used that insight to mask enormous directional bets. He entered massive genuine positions, then created fictitious trades to cancel out the risk alerts on the bank's internal monitors. On January 21, 2008, the bank finally caught the trades. But instead of quietly unwinding them, they panic-sold into a tumbling market. That three-day fire sale locked in an astronomical 4.9 billion euro loss, turning a control failure into history's costliest trading disaster.",
+    "pinned_comment": "Did the bank make it worse by panic-selling during a market drop?",
+    "media_ids": [
+      "pixvid:7021",
+      "pixvid:27023",
+      "pixvid:142528",
+      "pixvid:74930",
+      "pixvid:7030",
+      "pixvid:368875",
+      "pixvid:14696"
+    ],
+    "generated_at_utc": "2026-12-28 11:11 UTC",
+    "analytics": {
+      "video_id": "FDIBw7yoYeg",
+      "published_at_utc": "2026-12-28T13:12:29Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
