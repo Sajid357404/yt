@@ -6294,5 +6294,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0193",
+    "video_format": "short",
+    "key": "news:core inflation accelerated to a three-year high, fed\u2019s preferred measure shows",
+    "topic": "Core Inflation Hits 3-Year High as PCE Accelerates",
+    "title": "Core Inflation Hits 3-Year High: Markets React",
+    "category": "FINANCE NEWS",
+    "story_format": "Hidden Mechanism",
+    "source": "CNBC Economy \u2014 Core inflation accelerated to a three-year high, Fed\u2019s preferred measure shows",
+    "source_url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+    "published_date": "Wed, 23 Dec 2026 15:16:06 GMT",
+    "duration_sec": 63.9,
+    "script": "Core inflation just hit a three-year high of 3.4%. It sent immediate shockwaves through Treasury yields and U.S. stock futures on Wednesday morning. The Commerce Department revealed core PCE topped expectations. The Fed\u2019s favorite gauge, excluding food and energy, beat the 3.3% estimate from Dow Jones economists. Overall PCE inflation reached 3.8%, while October was revised upward to 3.9%. Following the news, the 10-year Treasury yield surged past 5.02%. Strong underlying growth complicates this battle. Third-quarter GDP expanded at an aggressive 4.3% annualized rate, proving the broader economy is still running very hot. The Federal Reserve recently approved a quarter-point rate hike. Official projections now indicate at least two more rate hikes coming throughout 2027 to tame prices. Fed Chair Kevin Warsh insists the situation isn't deteriorating. However, sticky inflation means higher borrowing costs will stay locked in much longer than anticipated.",
+    "pinned_comment": "Core PCE rose to 3.4% while 10-year yields broke 5.02%. Will the Fed's planned 2027 rate hikes succeed in cooling this economy?",
+    "media_ids": [
+      "pixvid:3125",
+      "pixvid:364783",
+      "pixvid:2321",
+      "pixvid:222294",
+      "pixvid:232538",
+      "pixvid:198887"
+    ],
+    "generated_at_utc": "2026-12-28 17:08 UTC",
+    "analytics": {
+      "video_id": "zDcXpCIT_dc",
+      "published_at_utc": "2026-12-28T19:09:44Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
