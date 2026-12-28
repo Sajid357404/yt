@@ -6224,5 +6224,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0191",
+    "video_format": "short",
+    "key": "book:I Will Teach You to Be Rich:Focus on $30,000 financial decisions instead of stressing over $3 coffees",
+    "topic": "The $30,000 Question",
+    "title": "Stop Worrying About $3 Coffees",
+    "category": "FINANCE BOOKS",
+    "story_format": "Hidden Mechanism",
+    "source": "I Will Teach You to Be Rich by Ramit Sethi",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 46.77,
+    "script": "Stop feeling guilty about your three-dollar morning latte. Financial media lied to you about where your money actually goes. Saving five dollars a day yields eighteen hundred bucks a year. That sounds great until inflation eats your meager savings alive. Ramit Sethi calls this chasing the wrong target. You are sweating micro decisions while ignoring massive thirty thousand dollar levers. Master the big four instead. Optimize your rent, negotiate your salary, refinance your car loan, and automate your investments. Negotiating a four percent raise beats skipping lattes for a decade. It takes one hour and changes your net worth forever. Enjoy your coffee in absolute peace. Redirect that mental energy toward the few massive financial choices that truly move mountains.",
+    "pinned_comment": "Which big financial decision are you focusing on this week?",
+    "media_ids": [
+      "pixvid:209424",
+      "pixvid:145482",
+      "pixvid:136273",
+      "pixvid:52039",
+      "pixvid:3174",
+      "pixvid:176597"
+    ],
+    "generated_at_utc": "2026-12-28 13:10 UTC",
+    "analytics": {
+      "video_id": "hcNjByVOoBY",
+      "published_at_utc": "2026-12-28T15:10:52Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
