@@ -6326,5 +6326,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0194",
+    "video_format": "short",
+    "key": "news:he bet his family's savings on a 'better for you' business. with 'no plan b,' he",
+    "topic": "Betting family savings on a better-for-you business to hit 9-figure revenue",
+    "title": "He Bet Everything On Snack Food",
+    "category": "FINANCE NEWS",
+    "story_format": "Case Study Breakdown",
+    "source": "Google News Business Strategy \u2014 He Bet His Family's Savings on a 'Better for You' Business. With 'No Plan B,' He Grew It to 9-Figure Revenue - Entrepreneur",
+    "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNFBaMmFVcldQT0FTRUw4ZXFzdzN2cmw0bVV4S090NzZBRlZxbGs5T04tbjN5b0lXRDZSOUp3UldZZlR0NXF6Zy1tVjQ5ckJNRFl0bmdwdmFsMDJScjNNR2xvS0tLQl9MaUdMNGNPTlZvRjVCZllpYTI4WDVqWmJzdnlJQ3FEcTBzMXctaW1raVJnaERkblJwN0R0cUdkc1FPS2F5eGFTelhvZw?oc=5",
+    "published_date": "Wed, 24 Jun 2026 07:00:00 GMT",
+    "duration_sec": 44.57,
+    "script": "He gambled his entire family savings on a brand new snack concept. Zero backup plan. Pure survival mode. The food market was dominated by junk. He spotted a massive opening for genuinely healthy, better-for-you alternatives. With no safety net, every single dollar had to generate immediate return. Operational efficiency became the ultimate weapon. Retailers noticed the demand. Distribution expanded rapidly across major chains, turning a risky kitchen table bet into retail gold. That high-stakes gamble finally paid off. The company officially crossed the nine-figure revenue threshold through sheer refusal to fail. Most founders keep a parachute. He burned his. That is how you force a business to scale against all odds.",
+    "pinned_comment": "Risking family savings is wild. Would you go all-in with zero backup plan?",
+    "media_ids": [
+      "pixvid:4731",
+      "pixvid:275052",
+      "pixvid:265359",
+      "pixvid:88185",
+      "pixvid:233043",
+      "pixvid:217516"
+    ],
+    "generated_at_utc": "2026-12-29 01:05 UTC",
+    "analytics": {
+      "video_id": "H-P2rfqgcXY",
+      "published_at_utc": "2026-12-29T03:06:04Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
