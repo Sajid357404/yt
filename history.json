@@ -6461,5 +6461,43 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0198",
+    "video_format": "long",
+    "key": "news:two travel stocks on josh brown's list are giving investors a new buying opportu",
+    "topic": "Marriott and Airbnb 2027 Outlook",
+    "title": "Why Josh Brown is Buying These 2 Travel Stocks for 2027",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Investing \u2014 Two travel stocks on Josh Brown's list are giving investors a new buying opportunity into 2027",
+    "source_url": "https://www.cnbc.com/2026/12/28/josh-brown-marriott-airbnb-travel-stocks-2027.html",
+    "published_date": "Mon, 28 Dec 2026 16:00:01 GMT",
+    "duration_sec": 467.5,
+    "script": "On Monday, December 28, 2026, the travel sector hit a definitive crossroads. While most retail investors were looking at year-end tax losses, Josh Brown and Sean Russo were eyeing a three-year horizon. They weren't just looking at the next quarter. They were mapping out a trajectory for 2027. The travel industry is no longer in a post-pandemic recovery phase. It has entered a structural growth phase. Marriott and Airbnb represent two distinct ends of this spectrum. One is a legacy giant built on physical footprints. The other is a software-driven platform that owns no rooms. Brown\u2019s thesis rests on the idea that current price levels offer a unique entry point before the next major cycle begins. The market often ignores the long-term compounding of travel demand until the breakout happens. Russo and Brown are specifically watching earnings growth and chart momentum. They see these two companies not just as stocks, but as proxies for global consumer resilience. The data suggests that travel spending has become a non-discretionary priority for high-earning households. This shift changes how we must value these assets. We aren't looking for a quick bounce here. We are looking at the fundamental mechanics of how these two companies capture every dollar spent on global lodging. Marriott is often misunderstood as a real estate company. It isn't. It is a massive management and franchising machine. This is the structural edge that Josh Brown highlights. Marriott doesn't want to own the buildings. They want to own the brand and the reservation system. By moving to an asset-light model, they offload the heavy capital expenditures of property maintenance to third-party owners. In return, they collect a steady stream of high-margin fees. This model creates incredible cash flow stability even during economic fluctuations. When Sean Russo looks at the Marriott chart, he isn't just looking at price action. He is looking at how earnings per share have stayed resilient. Marriott\u2019s portfolio now spans 30 different brands. This allows them to capture the budget-conscious traveler and the ultra-luxury guest simultaneously. Their Bonvoy loyalty program acts as a massive moat. It currently boasts over 200 million members. That is a captive audience that avoids search engines and goes directly to the Marriott app. This direct-to-consumer relationship saves millions in marketing costs. It also gives Marriott a data advantage that competitors find impossible to replicate. The 2027 outlook for Marriott depends on this continued expansion into luxury tiers. As global wealth expands, Marriott\u2019s fee-based revenue scales without the need for massive new debt. Airbnb is the inverse of the Marriott model. It is a pure technology play on human movement. Josh Brown notes that Airbnb\u2019s balance sheet is an anomaly in the travel space. They have more cash than debt. This provides them with a level of agility that traditional hotels can only dream of. However, the stock has faced volatility due to regulatory pressures in major cities. Sean Russo points out that the market often overreacts to these headlines. While New York or London might tighten rules, Airbnb\u2019s growth in mid-sized markets and rural stays continues to accelerate. The company has transitioned from a 'couch-surfing' alternative to a professionalized marketplace. Over 30 percent of their nights booked now come from stays longer than 28 days. This isn't just travel anymore. It is a new way of living. This structural shift in how people work and move is the engine for the 2027 valuation. Airbnb\u2019s margins are significantly higher than traditional hospitality because they don't have to clean the rooms or fix the elevators. Their primary cost is server space and software engineers. This allows for massive operating leverage. When revenue grows, a larger percentage of it drops straight to the bottom line. Brown and Russo are watching for the moment the market stops treating Airbnb like a cyclical travel sto",
+    "pinned_comment": "Between the legacy hotel model of Marriott and the tech-led platform of Airbnb, which business model do you think holds the most resilience for a 2027 portfolio?",
+    "media_ids": [
+      "pixvid:18795",
+      "pixvid:27657",
+      "pixvid:47211",
+      "pixvid:265249",
+      "pixvid:396212",
+      "pixvid:310611",
+      "pixvid:93550",
+      "pixvid:40572",
+      "pixvid:91679",
+      "pixvid:200260",
+      "pixvid:126334",
+      "pixvid:144763"
+    ],
+    "generated_at_utc": "2026-12-29 15:17 UTC",
+    "analytics": {
+      "video_id": "bdJzfngf-OM",
+      "published_at_utc": "2026-12-29T17:19:12Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
