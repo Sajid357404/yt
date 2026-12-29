@@ -6429,5 +6429,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0197",
+    "video_format": "short",
+    "key": "wiki:debt intolerance",
+    "topic": "Debt intolerance",
+    "title": "Why Some Countries Crash From Low Debt",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Monetary economics) \u2014 Debt intolerance",
+    "source_url": "https://en.wikipedia.org/wiki/Debt_intolerance",
+    "published_date": null,
+    "duration_sec": 51.4,
+    "script": "Developed nations handle massive debt loads easily. But emerging markets crash and default at much lower totals, sparking a severe economic puzzle. Economists Carmen Reinhart, Kenneth Rogoff, and Miguel Savastano coined debt intolerance. It compares countries to people who cannot process dairy normally. Analyzing middle-income countries from nineteen seventy to two thousand eight reveals a harsh reality. Most defaulted when debt ratios seemed entirely manageable. In only sixteen percent of default cases was the external debt to GNP ratio considered excessively high by normal global standards. Sovereign riskiness explodes out of proportion to actual burdens. This triggers extreme market volatility and sudden severe repayment difficulties. Financial history proves that context dictates risk. A safe debt load for one nation spells immediate danger for another.",
+    "pinned_comment": "Why do some countries crash from debt levels that others ignore? Drop your thoughts below!",
+    "media_ids": [
+      "pixvid:191304",
+      "pixvid:12040",
+      "pixvid:216058",
+      "pixvid:21965",
+      "pixvid:10854",
+      "pixvid:203251"
+    ],
+    "generated_at_utc": "2026-12-29 13:08 UTC",
+    "analytics": {
+      "video_id": "fT5jRZyLe9E",
+      "published_at_utc": "2026-12-29T15:09:18Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
