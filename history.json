@@ -6604,5 +6604,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0202",
+    "video_format": "short",
+    "key": "wiki:creative entrepreneurship",
+    "topic": "Creative entrepreneurship",
+    "title": "How Artists Build Empires",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Hidden Mechanism",
+    "source": "Wikipedia (Entrepreneurship) \u2014 Creative entrepreneurship",
+    "source_url": "https://en.wikipedia.org/wiki/Creative_entrepreneurship",
+    "published_date": null,
+    "duration_sec": 55.73,
+    "script": "Artisan jewelry making dates back to 7000 BCE. Professional poets existed in Pre-Norman Britain. Making art into a business is ancient history. Creative entrepreneurship means setting up a business in creative industries. You invest first and foremost in intellectual capital and raw talent. Traditional entrepreneurs focus on manufacturing physical goods. Creative entrepreneurs exploit intellectual property, turning personal artistic expression into scalable economic assets. Titans like Madonna, Beyonc\u00e9, and Taylor Swift combined rare creative flair with ruthless business strategy to build massive commercial empires. Since the mid twentieth century, society shifted toward a knowledge economy. Old manufacturing rules faded away, making intellectual property the ultimate currency. Creative entrepreneurship proves that ideas are assets. When you own your intellectual capital, your talent becomes a self-sustaining financial machine.",
+    "pinned_comment": "Which creative entrepreneur do you think mastered the system best?",
+    "media_ids": [
+      "pixvid:10947",
+      "pixvid:22192",
+      "pixvid:154902",
+      "pixvid:3834",
+      "pixvid:202587",
+      "pixvid:130211"
+    ],
+    "generated_at_utc": "2026-12-30 11:05 UTC",
+    "analytics": {
+      "video_id": "OycYSMSvD7I",
+      "published_at_utc": "2026-12-30T13:06:14Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
