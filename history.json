@@ -6706,5 +6706,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0205",
+    "video_format": "short",
+    "key": "wiki:core inflation",
+    "topic": "Core inflation",
+    "title": "Why Economists Ignore Food And Energy",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Macroeconomics) \u2014 Core inflation",
+    "source_url": "https://en.wikipedia.org/wiki/Core_inflation",
+    "published_date": null,
+    "duration_sec": 47.97,
+    "script": "Headline inflation tells you how much your total cost of living changed this month, but it hides a massive problem inside. Food and energy prices bounce around wildly every single week based on weather, politics, and global shipping issues completely outside our control. Economist Robert J. Gordon solved this in a 1975 research paper by introducing core inflation, which strips out those volatile items entirely. By removing food and energy from the consumer basket, governments reveal the underlying long-term price trend happening across the entire economy. National statistical agencies now report core inflation alongside headline figures to give central banks a better predictor of future price growth. Next time gas prices spike, remember central banks look at the core number to ignore temporary noise and see the real picture.",
+    "pinned_comment": "Did you know food and energy are removed to find the real trend? Drop your thoughts below!",
+    "media_ids": [
+      "pixvid:154833",
+      "pixvid:26493",
+      "pixvid:159029",
+      "pixvid:29806",
+      "pixvid:43117",
+      "pixvid:17836"
+    ],
+    "generated_at_utc": "2026-12-30 17:05 UTC",
+    "analytics": {
+      "video_id": "8g1vPIKV-YE",
+      "published_at_utc": "2026-12-30T19:06:07Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
