@@ -6565,5 +6565,44 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0201",
+    "video_format": "long",
+    "key": "news:from a kospi boom to k-pop ai: how the technology reshaped south korea in 2026",
+    "topic": "South Korea's 2026 AI Boom and Bust",
+    "title": "Why South Korea\u2019s AI Miracle Collapsed in 2026",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "CNBC Economy \u2014 From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
+    "source_url": "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+    "published_date": "Mon, 28 Dec 2026 03:51:54 GMT",
+    "duration_sec": 421.71,
+    "script": "On June 22, 2026, the South Korean Kospi index closed at a staggering 9,114.55 points. This wasn't just a record. It was a 116% surge from the start of the year. Just weeks earlier, South Koreans watched local election results on SBS. They didn't see dry spreadsheets. They saw politicians rendered as video-game fighters brandishing tridents. AI-generated candidates performed K-pop dance moves in Instagram frames as votes were tallied. Generative AI had moved from a niche tool to the heartbeat of Seoul's culture. The nation was intoxicated by a technological boom that felt unstoppable. It reshaped everything from public services to the dreams of university students. The Miracle on the Han River had been upgraded to the Miracle of the Microchip. This specific peak in June represented the absolute zenith of global AI optimism. Two companies\u2014Samsung Electronics and SK Hynix\u2014were the primary engines. They functioned as the exclusive memory suppliers to the world\u2019s most valuable chipmaker, Nvidia. At this moment, South Korea wasn't just a participant in the AI revolution. It was the foundry for the world\u2019s intelligence. But beneath the K-pop avatars and the green stock candles, structural dependencies were forming. When you build an entire national economy on the shoulders of two giants, the fall is just as dramatic as the rise. To understand the peak, we have to look at 2025. The Kospi entered 2026 at 4,214.17 after gaining 75% the previous year. President Lee Jae Myung took office in June 2025 with a radical promise. He campaigned on lifting the index to 5,000 points. Lee pledged corporate governance reforms to bolster investor confidence and eliminate the 'Korea Discount.' This discount historically kept Korean stocks cheaper than global peers due to complex family-owned conglomerates. On January 22, 2026, his promise was fulfilled. The Kospi crossed 5,000 for the first time in intraday trading. Successive records followed almost weekly. Global capital poured into Seoul. Investors bet that Lee\u2019s reforms, combined with the AI chip dominance of Samsung and SK Hynix, created a new floor for the market. It wasn't just speculation. It was a state-backed mission to transform the nation\u2019s financial identity. But the rally was dangerously concentrated. The gains were top-heavy, leaning entirely on the semiconductor cycle. If the demand for AI chips cooled, the entire index would lose its footing. The market was no longer a broad reflection of the economy. It was a leveraged bet on a single industry. The AI boom didn't just change stock prices. It changed what workers expected to earn. In May 2026, Korean society was rocked by labor unrest. Unionized workers at Samsung Electronics threatened to strike over performance bonuses. The trigger was bonus envy. Workers at rival SK Hynix were receiving more generous payouts due to their tight relationship with Nvidia. In a single trading session, Samsung lost approximately $66 billion in market value. The threat of a production halt in the world\u2019s most critical memory chips sent shockwaves through global supply chains. Finance Minister Koo Yun-cheol and Labor Minister Kim Young-hoon were forced to intervene. A last-minute deal was mediated to keep the assembly lines moving. But the damage to the narrative was done. The boom was creating internal friction. High-stakes chip manufacturing requires absolute stability. This dispute proved that the human element was the industry's biggest variable. Even as students flocked to semiconductor degrees, the actual workers on the line were demanding a bigger slice of the AI pie. The cost of labor was rising just as the market was reaching its boiling point. By mid-2026, the momentum began to stall. The rally, built on the shoulders of Samsung and SK Hynix, faced a external threat. Investors grew concerned about the pace of AI spending. Was the return on investment actually there? The answer arrived via a high-profile scandal involving Nvidia. As Nvidia\u2019s pri",
+    "pinned_comment": "Do you think a national economy can truly diversify when two companies hold so much weight? Let's discuss the risks of concentration below.",
+    "media_ids": [
+      "pixvid:176794",
+      "pixvid:49321",
+      "pixvid:24160",
+      "pixvid:210240",
+      "pixvid:191151",
+      "pixvid:5428",
+      "pixvid:189788",
+      "pixvid:7620",
+      "pixvid:23611",
+      "pixvid:191518",
+      "pixvid:94849",
+      "pixvid:86911",
+      "pixvid:41519"
+    ],
+    "generated_at_utc": "2026-12-30 07:15 UTC",
+    "analytics": {
+      "video_id": "ld0Y76CX6zw",
+      "published_at_utc": "2026-12-30T09:16:56Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
