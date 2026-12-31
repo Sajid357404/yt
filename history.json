@@ -6874,5 +6874,42 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0210",
+    "video_format": "long",
+    "key": "wiki:accretion/dilution analysis",
+    "topic": "Accretion/dilution analysis in corporate finance",
+    "title": "The M&A Math That Separates Good Deals From Bad",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Corporate finance) — Accretion/dilution analysis",
+    "source_url": "https://en.wikipedia.org/wiki/Accretion/dilution_analysis",
+    "published_date": null,
+    "duration_sec": 422.21,
+    "script": "Billions of dollars change hands every single day in corporate boardrooms. Before a single merger contract gets signed, executives run one critical financial model. It is called accretion and dilution analysis. This pre-deal calculation answers a brutal question for buying shareholders. Will this massive corporate marriage make my individual slice of the pie bigger, or will it shrink? If earnings per share go up, the deal is accretive. If earnings per share drop, the deal is dilutive. Shareholders generally despise dilution. They did not buy shares in your company to watch their individual earnings power get watered down by a bloated acquisition. Yet, companies pull the trigger on dilutive deals all the time. Why? Because sometimes, strategic growth requires an upfront hit. The real trick is figuring out whether the combined company can generate enough operational value to turn a dilutive transaction into an accretive success within a reasonable timeline. Every major bank, private equity firm, and corporate finance team runs this exact model before announcing a combination to the public. If the math fails the basic test, the deal usually dies quietly in the conference room. Let us look at how this math actually functions behind closed doors. The engine driving every single accretion and dilution model is the price-to-earnings multiple. To understand why some deals instantly boost earnings while others destroy value, you must look at how markets price companies. Imagine a simple rule of corporate finance. If the buying company has a higher P/E multiple than the target company, the transaction is generally going to be accretive. Why does this happen? The acquirer is trading its expensive stock for cheaper earnings. It uses high-priced currency to buy low-priced assets. The reverse is also true. If a low-multiple company tries to buy a high-multiple company using its own stock, the deal is dilutive. The buyer has to issue a massive amount of shares because its own stock is cheap. That floods the market with new shares, driving earnings per share down. Wall Street analysts spot this imbalance immediately. They plug the buyer's net income, the target's net income, and the proposed purchase price into their spreadsheets. They check the combined share count. If the new earnings pie does not grow faster than the new share count, the EPS number falls. Markets punish companies that execute sloppy dilutive deals without a clear operational fix. The P/E multiple acts as the ultimate filter for whether stock-based deals make baseline financial sense. Simple textbook examples make accretion and dilution look easy. Real life corporate finance is rarely that clean. A real-life accretion and dilution analysis is immensely complex. Transactions are rarely simple stock-for-stock swaps. Modern corporate deals are frequently structured as a messy mix of cash and stock for stock. Companies issue preferred shares, hand out dilutive stock options, and pile on massive amounts of corporate debt to fund the buyout. Transaction fees alone can run into the hundreds of millions of dollars in mega-mergers. Investment bankers, lawyers, and accountants spend weeks auditing the target's balance sheet to uncover hidden liabilities. Every dollar of new interest expense from newly issued debt eats directly into the combined net income. Every extra share issued dilutes the existing ownership pool further. If the buyer finances a large portion of the deal with cash, it loses interest income on that cash while taking on new financing costs. The financial model must account for every moving part simultaneously. One missed variable in the fee structure or interest rate projection can turn a supposedly accretive deal into an expensive dilution nightmare for long-term investors. To see into the future, financial modelers rely on pro forma financial statements. Pro forma accounting stitches the historical financials of the buyer and the target together as if they had alw",
+    "pinned_comment": "Have you ever looked at a company's post-merger earnings report? Tell us what you found below.",
+    "media_ids": [
+      "pixvid:326165",
+      "pixvid:48026",
+      "pixvid:11808",
+      "pixvid:130706",
+      "pixvid:120177",
+      "pixvid:109146",
+      "pixvid:138315",
+      "pixvid:49049",
+      "pixvid:17076",
+      "pixvid:140578",
+      "pixvid:172475"
+    ],
+    "generated_at_utc": "2026-12-31 15:15 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
