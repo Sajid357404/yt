@@ -6770,5 +6770,45 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0207",
+    "video_format": "long",
+    "key": "wiki:pigouvian tax",
+    "topic": "Pigouvian Tax",
+    "title": "The Hidden Cost of Market Failure: How Pigouvian Taxes Work",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Market failure) — Pigouvian tax",
+    "source_url": "https://en.wikipedia.org/wiki/Pigouvian_tax",
+    "published_date": null,
+    "duration_sec": 369.62,
+    "script": "When a factory burns coal to make steel, it pays for the coal, the iron, and the labor. That is the private cost. But what about the black soot settling on local rooftops, or the rising asthma rates in the nearby town? The factory writes a check for its raw materials, but it leaves the medical bills and cleanup costs on the doorstep of society. Economists call this a negative externality. Parties who did not consent to the steel transaction, and did not receive a single penny of profit, still incur real physical and financial damage. The market transaction looks profitable on paper, but it ignores a massive chunk of the actual total cost. Because the private cost is lower than the total social cost, the market ends up producing a harmful excess of steel. The price tag on the shelf lies to you. It hides the true price of production. This divergence between private accounting and public reality is the definition of a market failure. It happens whenever a transaction spills costs onto third parties without their consent. Until those spilled costs are forced back onto the balance sheet of the producer, the market will keep misallocating resources. Tracing this flow of money reveals a fundamental flaw in how prices are set across modern industrial economies. Arthur Pigou looked at this exact accounting sleight of hand and proposed a direct correction. His solution was simple. If a private activity generates an external cost of ten dollars per unit, the government should slap an extra ten-dollar tax on that exact activity. This is the Pigouvian tax. Its sole purpose is to bridge the gap between private cost and social cost. By forcing the producer to pay the external damage they cause, the tax internalizes the externality. Suddenly, the factory owner has to account for the soot, the healthcare impact, and the environmental degradation right alongside their payroll and electricity bills. The tax acts as a synthetic price tag for the damage. If the tax is set perfectly equal to the external marginal cost, the market corrects itself. The total price of the product now reflects its true footprint on humanity. Production volumes drop down to an efficient level because the producer can no longer pass their mess onto innocent bystanders. It is not about punishment or moral outrage. It is purely about making the math balance out for society as a whole. Let us follow a single dollar through this follow-the-money chain. A consumer buys a pack of cigarettes or a sugary drink. The manufacturer pockets the revenue, covering tobacco leaves, sugar, bottling, and profit margins. But consumption of these goods triggers increased public healthcare costs. Emergency room visits rise. Insurance pools strain. Without intervention, taxpayers foot that medical bill through public health expenditures. When a Pigouvian tax enters the chain, the dynamic changes instantly. A specific levy is added at the point of sale. That extra tax revenue goes directly to the government, which can use it to offset public healthcare burdens or fund mitigation efforts. More importantly, the higher retail price discourages excessive consumption. The consumer feels the pinch at the register, and the manufacturer faces softer demand. The dollar trail shifts from a hidden subsidy of public health destruction to a transparent loop where the user and producer fund the cleanup. It redirects cash flows away from socially destructive overproduction and toward sustainable balance. In the real world, this economic theory targets two massive friction points: environmental pollution and lifestyle health burdens. Carbon emissions represent the classic textbook negative externality. Every ton of greenhouse gases released alters global climate stability, imposing agricultural and infrastructural costs on people who had zero say in the initial industrial process. Sugary drinks and tobacco products follow the exact same mechanical logic. They generate increased public healthcare costs that spi",
+    "pinned_comment": "Which industry do you think generates the largest unpriced negative externality today? Let us know below.",
+    "media_ids": [
+      "pixvid:111012",
+      "pixvid:153807",
+      "pixvid:259819",
+      "pixvid:121561",
+      "pixvid:225335",
+      "pixvid:47174",
+      "pixvid:26277",
+      "pixvid:49377",
+      "pixvid:272511",
+      "pixvid:5443",
+      "pixvid:205006",
+      "pixvid:81855",
+      "pixvid:287988",
+      "pixvid:397424"
+    ],
+    "generated_at_utc": "2026-12-31 07:09 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
