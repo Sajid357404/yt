@@ -7013,5 +7013,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0214",
+    "video_format": "short",
+    "key": "wiki:acertus market sentiment indicator",
+    "topic": "Acertus Market Sentiment Indicator",
+    "title": "How Wall Street Measures Greed",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Investment) — Acertus Market Sentiment Indicator",
+    "source_url": "https://en.wikipedia.org/wiki/Acertus_Market_Sentiment_Indicator",
+    "published_date": null,
+    "duration_sec": 58.87,
+    "script": "Wall Street claims to run on cold math. In reality, stock prices swing on raw human emotion. To measure the madness, analysts created the Acertus Market Sentiment Indicator. It scores Wall Street from zero to one hundred. It treats psychology as a continuum. Readings under twenty signal panic. Scores between twenty and forty capture rising anxiety. Above sixty, investors slip into complacent comfort. Cross eighty, and the market registers extreme, reckless greed. The indicator diagnoses market mood through five distinct metrics. Valuation ranks highest, tracked by the Price-to-Earnings ratio. Next, it incorporates Price Momentum alongside Realized Volatility to measure how violently traders are chasing recent gains. Credit health comes next through High Yield bond returns, followed by the TED spread to detect banking risk. These proprietary, self-adjusting weights expose the truth: whether investors are reasonably confident or completely blind to systemic danger.",
+    "pinned_comment": "Which metric do you watch first to spot market fear: volatility or bond spreads?",
+    "media_ids": [
+      "piximg:2667434",
+      "piximg:10092768",
+      "piximg:10088050",
+      "piximg:4937349",
+      "piximg:5275746",
+      "piximg:1863880",
+      "piximg:5815508",
+      "piximg:7304257"
+    ],
+    "generated_at_utc": "2027-01-01 11:08 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
