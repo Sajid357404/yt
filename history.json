@@ -6943,5 +6943,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0212",
+    "video_format": "short",
+    "key": "news:fed officials see further rate hikes amid us inflation concern, minutes show - t",
+    "topic": "Fed Rate Hikes and Inflation",
+    "title": "The Fed's Next Move",
+    "category": "FINANCE NEWS",
+    "story_format": "Myth vs. Reality",
+    "source": "Google News Macroeconomics \u2014 Fed officials see further rate hikes amid US inflation concern, minutes show - The Guardian",
+    "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMWFFb3J4UEs3VDRjVGxzVXJyWmR3czJxWVo1NlFKamhkSVRSbmptREhVV2Nka2ktdlEtUG5HMjFLcnc4dXR4bV9McmJWY3dFTW53SzdsNkV4Y3VtemYzTERmVDhBcU12UEhuRmV6Tkt2eFhRektheVA1S1QyZ0NFVUZuOGU5TlprNWxSUmRMVVlyOGthQ2Mw?oc=5",
+    "published_date": "Wed, 30 Dec 2026 21:20:00 GMT",
+    "duration_sec": 47.5,
+    "script": "Everyone thinks the Federal Reserve is about to slash interest rates and make borrowing cheap again. That is completely false. The mainstream myth says falling price pressures mean central bankers will pivot immediately to easing monetary policy this year. Released meeting minutes from December 2026 tell a completely different story. Officials explicitly warn that stubborn inflation requires aggressive action. Instead of cutting rates, central bank policymakers actually see room for further rate hikes if consumer prices refuse to cool down. The hard reality is borrowing costs will likely stay higher for longer. Markets must reprice risk immediately to survive this environment. Ignore the premature celebration on Wall Street. Read the actual Fed documents and plan your personal finances for tighter monetary policy.",
+    "pinned_comment": "Are you adjusting your budget for higher rates? Let us know below.",
+    "media_ids": [
+      "pixvid:148045",
+      "pixvid:139336",
+      "pixvid:116213",
+      "pixvid:81812",
+      "pixvid:144961",
+      "pixvid:847"
+    ],
+    "generated_at_utc": "2027-01-01 01:03 UTC",
+    "analytics": {
+      "video_id": "Yczx-UZg6IY",
+      "published_at_utc": "2027-01-01T03:04:36Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
