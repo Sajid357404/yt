@@ -7047,5 +7047,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0215",
+    "video_format": "short",
+    "key": "book:The Millionaire Next Door:How time spent planning finances correlates with building lasting wealth",
+    "topic": "The Wealth Planning Habit",
+    "title": "Why Real Millionaires Hate Budget Surprises",
+    "category": "FINANCE BOOKS",
+    "story_format": "Practical Playbook",
+    "source": "The Millionaire Next Door by Thomas J. Stanley & William D. Danko",
+    "source_url": null,
+    "published_date": null,
+    "duration_sec": 47.53,
+    "script": "Actual millionaires spend twice as much time planning their investments as broke high earners do. That is the ultimate wealth separator. Researchers Stanley and Danko discovered a shocking truth. High income does not equal high net worth without strict operational discipline. Ordinary folks who accumulate seven figures dedicate specific hours every single month strictly to asset allocation, tax strategy, and future spending. They ignore daily market panic because their multi year financial roadmap is already locked in concrete stone. Preparation beats prediction every time. Stop winging your financial future. Block out four dedicated hours this weekend to map your exact capital allocation strategy from scratch. When you treat your net worth like a corporate business, wealth accumulation stops being an accident and turns into a predictable system.",
+    "pinned_comment": "How many hours a month do you spend reviewing your investments? Drop your number below.",
+    "media_ids": [
+      "pixvid:4952",
+      "pixvid:7374",
+      "pixvid:11606",
+      "pixvid:108076",
+      "pixvid:28660",
+      "pixvid:174008"
+    ],
+    "generated_at_utc": "2027-01-01 13:19 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
