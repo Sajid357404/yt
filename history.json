@@ -7079,5 +7079,45 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0216",
+    "video_format": "long",
+    "key": "news:key questions facing the federal reserve in 2027, from inflation to interest rat",
+    "topic": "Federal Reserve 2027 Outlook",
+    "title": "The Federal Reserve's 2027 Economic Trap Explained",
+    "category": "FINANCE NEWS DEEP DIVE",
+    "story_format": "Documentary Deep Dive",
+    "source": "Google News Macroeconomics — Key questions facing the Federal Reserve in 2027, from inflation to interest rates - CBS News",
+    "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBSSFlVamRIbDZtN29oNFlQWWY2Y2xMNXRtZmUyc1liYU5XRmVQRzNTX3ZBdHN1V0RjeFRidGh1ZDZGUm5DSkQ4VV9MTDgwM2dpQTAtMjhNZUYwN1lFVGtzdnhSNl9iSk1TZ1dRNmN0Wjl3Zw?oc=5",
+    "published_date": "Tue, 29 Dec 2026 19:29:14 GMT",
+    "duration_sec": 550.58,
+    "script": "You pay more for groceries today than you did three years ago, yet your salary barely budged. Millions of households feel this exact everyday paradox. Prices rise faster than wages. Meanwhile, central bankers look at dashboards filled with conflicting signals. We track how everyday consumers experience macroeconomics. The tension between Main Street realities and central bank models defines our current era. Inflation acts as an invisible tax on every paycheck. When milk and gas prices stay stubbornly high, savings evaporate. People wonder why official inflation stats feel disconnected from grocery receipts. The Federal Reserve sits at the center of this tension. Their mandate is price stability and maximum employment. Yet hitting those targets feels harder than ever. By late December 2026, the economic landscape shifted again. CBS News highlighted the major questions facing the Fed in 2027. We are looking directly at those reported challenges. Every interest rate decision ripples through mortgages, car loans, and credit cards. Understanding these choices explains why your monthly bills behave the way they do. The mechanics of monetary policy sound boring on paper. In practice, they dictate whether you can afford a home. Let us examine the exact numbers shaping the upcoming year. The puzzle starts with how central banks measure economic health. They look at employment numbers, manufacturing output, and consumer price indexes. But the gap between macro data and micro pain remains wide. Consumers navigate this gap every single week. Fixing this disconnect requires looking at the actual policy debates happening right now inside the Eccles Building. Monetary policy relies on a blunt instrument called the federal funds rate. Raising this rate cools the economy by making borrowing expensive. Lowering it stimulates spending by making credit cheap. But timing these adjustments is notoriously difficult. If the Fed cuts rates too soon, inflation roars back to life. If they keep rates too high for too long, they trigger an unnecessary recession. CBS News points out that 2027 brings entirely new questions to the table. Analysts must evaluate whether inflation is truly defeated or just dormant. Supply chains stabilized after pandemic-era shocks, but new global pressures emerged. Labor markets transformed with shifting demographics and wage demands. Every lever the Fed pulls has a delayed reaction time. Economists call this the long and variable lag. A rate hike today might not fully impact hiring or spending for twelve to eighteen months. This lag creates a dangerous blind spot. Central bankers steer a massive ship while looking out a tiny rear window. When you hold a mortgage or carry a credit card balance, you live inside their blind spot. The debate heading into 2027 centers on where the neutral rate actually sits. The neutral rate is the theoretical sweet spot where monetary policy is neither stimulating nor restricting growth. If the neutral rate has shifted higher permanently, cheap money is gone for good. That reality changes how every business and consumer plans for the future. Understanding this shift clarifies why financial markets react so violently to every single statement from central bank officials. Every word is scrutinized for clues about the next policy pivot. Headline inflation numbers dropped from their historical peaks, but core inflation proved stubborn. Core inflation strips out volatile food and energy costs to show underlying trends. Services inflation, shelter costs, and wage growth often take longer to decelerate. This persistence is why the Federal Reserve cannot simply declare victory. According to recent economic reporting, navigating this stubborn tail of inflation is a primary hurdle for 2027. When shelter costs remain elevated, renters and buyers feel trapped. Home prices adjusted slowly because homeowners with low fixed mortgage rates refused to sell. This lock-in effect created a paralyzed housing market. ",
+    "pinned_comment": "How do you expect your household budget to adapt if interest rates remain elevated through 2027? Let's discuss below.",
+    "media_ids": [
+      "pixvid:268218",
+      "pixvid:60197",
+      "pixvid:137550",
+      "pixvid:120483",
+      "pixvid:215246",
+      "pixvid:173201",
+      "pixvid:129479",
+      "pixvid:109672",
+      "pixvid:132022",
+      "pixvid:177161",
+      "pixvid:95706",
+      "pixvid:220029",
+      "pixvid:298816",
+      "pixvid:264833"
+    ],
+    "generated_at_utc": "2027-01-01 15:15 UTC",
+    "analytics": {
+      "video_id": null,
+      "published_at_utc": null,
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
