@@ -7151,5 +7151,39 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0218",
+    "video_format": "short",
+    "key": "news:josh brown says this 'toll booth' stock is breaking out right as 2026 wraps up",
+    "topic": "Verisign Stock Breakout Analysis",
+    "title": "Josh Brown\u2019s Internet Toll Booth Stock Is Breaking Out",
+    "category": "FINANCE NEWS",
+    "story_format": "Practical Playbook",
+    "source": "CNBC Investing \u2014 Josh Brown says this 'toll booth' stock is breaking out right as 2026 wraps up",
+    "source_url": "https://www.cnbc.com/2026/12/31/josh-brown-verisign-stock-breakout.html",
+    "published_date": "Thu, 31 Dec 2026 16:00:01 GMT",
+    "duration_sec": 56.43,
+    "script": "Ever wonder who collects a mandatory fee every single time someone registers a dot-com domain? Meet Verisign. As 2026 wraps up on Wall Street, investor Josh Brown highlighted this quiet tech staple for a major breakout. Brown describes Verisign as a literal internet toll booth. It operates the authoritative registry for dot-com and dot-net. Whenever an enterprise or creator renews their web address, Verisign takes a cut with almost zero incremental cost. That exclusive government-backed contract creates virtually guaranteed cash flow, high operating margins, and strong recurring revenues year after year. On the charts, Brown flagged months of sideways consolidation finally breaking through heavy overhead supply on rising volume. His practical playbook watches these breakout levels to ensure previous resistance holds firmly as new price support. Toll booth models with regulatory moats offer rare stability when technical momentum aligns with undisputed market monopolies.",
+    "pinned_comment": "Do you prefer high-growth tech or monopolistic toll booth stocks like Verisign?",
+    "media_ids": [
+      "pixvid:100317",
+      "pixvid:29552",
+      "pixvid:211900",
+      "pixvid:9725",
+      "pixvid:7022",
+      "pixvid:283533",
+      "pixvid:133619",
+      "pixvid:200307"
+    ],
+    "generated_at_utc": "2027-01-02 01:10 UTC",
+    "analytics": {
+      "video_id": "W1mZvhWBG0U",
+      "published_at_utc": "2027-01-02T03:11:46Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
