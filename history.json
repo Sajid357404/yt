@@ -7256,5 +7256,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0221",
+    "video_format": "short",
+    "key": "wiki:state monopoly",
+    "topic": "State Monopoly",
+    "title": "Why Competition Is Sometimes Illegal",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Case Study Breakdown",
+    "source": "Wikipedia (Market failure) \u2014 State monopoly",
+    "source_url": "https://en.wikipedia.org/wiki/State_monopoly",
+    "published_date": null,
+    "duration_sec": 55.0,
+    "script": "Ever wonder why you cannot just open your own private post office to compete with the government? That is the power of a state monopoly. A state monopoly occurs when a government agency is the sole provider of a service and effectively bans competition by law. It is legally mandated control. Unlike private firms, these entities do not fear rivals. They act autonomously because the law blocks any competitors from entering the market to challenge their specific prices. Think of nationalized oil companies or state liquor stores. These agencies influence the entire market without ever needing to worry about losing customers to a better deal. Economists call this a market failure because the lack of competitive pressure often leads to higher costs or slower service for the average everyday consumer nationwide. Whether it is your local water utility or a national rail line, state monopolies prioritize government control over the survival-of-the-fittest rules of the free market.",
+    "pinned_comment": "Which state-run service in your area needs more competition? Let's discuss below!",
+    "media_ids": [
+      "pixvid:231762",
+      "pixvid:78300",
+      "pixvid:5440",
+      "pixvid:107143",
+      "pixvid:10874",
+      "pixvid:219153"
+    ],
+    "generated_at_utc": "2027-01-02 13:14 UTC",
+    "analytics": {
+      "video_id": "Y4GUKHKWXes",
+      "published_at_utc": "2027-01-02T15:15:19Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
