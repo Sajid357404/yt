@@ -7224,5 +7224,37 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "short-0220",
+    "video_format": "short",
+    "key": "wiki:egg car",
+    "topic": "Egg car",
+    "title": "How Brazil's Egg Cars Sell Thousands",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Practical Playbook",
+    "source": "Wikipedia (Entrepreneurship) \u2014 Egg car",
+    "source_url": "https://en.wikipedia.org/wiki/Egg_car",
+    "published_date": null,
+    "duration_sec": 46.63,
+    "script": "Imagine walking down a residential street when a vintage van blasts chicken clucks and catchy slogans through a loud speaker. This is Brazil's famous egg car business model. Vendors drive through low income neighborhoods selling massive quantities of fresh eggs at rock bottom prices. Back in 2005 in Curitiba, vendors chanted specific deals over repeat audio tracks like thirty eggs for only three reais. During the pandemic layoffs in 2020, this mobile business boomed because expensive meat forced households to swap in cheap protein alternatives. Smart sellers upgraded their operations by using WhatsApp groups to manage two thousand loyal customers and physical loyalty punch cards. It proves that bringing inventory straight to the consumer with memorable local audio marketing beats traditional storefronts every single time.",
+    "pinned_comment": "Street level entrepreneurship at its finest! Would you buy eggs from a loudspeaker van?",
+    "media_ids": [
+      "pixvid:1101",
+      "pixvid:282082",
+      "pixvid:82602",
+      "pixvid:108458",
+      "pixvid:221961",
+      "pixvid:11490"
+    ],
+    "generated_at_utc": "2027-01-02 11:09 UTC",
+    "analytics": {
+      "video_id": "1h6LWuBDEy4",
+      "published_at_utc": "2027-01-02T13:09:39Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
