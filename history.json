@@ -7288,5 +7288,42 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0222",
+    "video_format": "long",
+    "key": "wiki:asset allocation",
+    "topic": "Asset allocation",
+    "title": "Why Picking Single Stocks Usually Fails",
+    "category": "FINANCE EXPLAINED",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Personal finance) \u2014 Asset allocation",
+    "source_url": "https://en.wikipedia.org/wiki/Asset_allocation",
+    "published_date": null,
+    "duration_sec": 492.25,
+    "script": "You spend weeks researching a single company. You read every quarterly report. You track the CEO's moves. You buy the stock, convinced it will outperform the entire market. Then an unexpected supply chain shock hits, or regulatory pressure mounts, and your single holding drops twenty percent in a single morning. You feel exposed, anxious, and entirely at the mercy of one entity's survival. This is the everyday paradox of modern investing. Millions of people focus intensely on picking individual assets, treating their financial portfolios like a horse race where they must bet everything on a single winner. Yet financial experts argue that focusing on individual assets misses the entire point of portfolio construction. Asset allocation changes the fundamental question. Instead of asking which single stock will make you rich, it asks what percentage of your total wealth belongs in different asset categories based on your personal goals and your specific time frame. Every day, retail investors ignore the structure of their overall portfolio, obsessing over ticker symbols while their total risk profile spins out of control. The mechanism is simple. When you own just one asset, your entire financial well-being is tied to its unique failures and successes. When you divide your capital across multiple asset classes, you shift your focus from the fate of a single company to the performance of the entire system. Understanding this shift is the first step toward building a resilient financial strategy. Asset allocation is the deliberate implementation of an investment strategy designed to balance risk versus reward. You achieve this balance by adjusting the percentage of each asset class inside your portfolio. This adjustment is never random. It must match your personal risk tolerance, your financial goals, and your investment time frame. Consider a practical everyday example. If you need capital in two years for a major purchase, your time frame is short. Putting all your money into high-volatility assets creates a massive risk that a market downturn will destroy your principal right when you need to spend it. Conversely, if your time frame spans thirty years, your portfolio can absorb short-term economic turbulence. Financial experts emphasize that asset allocation focuses on the characteristics of the overall portfolio rather than the isolated performance of any single holding. Think of it like building a vehicle. You do not judge a car by a single bolt; you judge it by how the tires, the engine, and the brakes work together to handle different road conditions. Different asset classes perform differently because economic conditions change. Inflation might rise while interest rates fall. Growth stocks might surge while commodities stall. By setting precise percentages for each asset class, you stop reacting to daily news cycles and start managing your overall exposure. You build a structured framework where your portfolio's total behavior aligns with your real-world constraints. Why do different assets behave differently when the economy shifts? The answer lies in how various financial instruments interact with macroeconomic realities like interest rates, employment data, and consumer demand. When economic growth accelerates, certain companies experience surging revenues, driving up equity valuations. But when economic growth slows or inflation spikes, those exact same equities might face compressed profit margins, while other asset classes respond entirely differently. A fundamental justification for asset allocation is the empirical reality that different asset classes offer returns that are not perfectly correlated. Perfect correlation means two assets move in the exact same direction, by the exact same magnitude, at the exact same time. Real-world financial markets rarely work that way. Different sectors and asset types react to economic shocks through distinct operational mechanisms. Supply chain bottlenecks, central bank policy r",
+    "pinned_comment": "How do you balance your own risk tolerance and investment time frame? Share your thoughts below.",
+    "media_ids": [
+      "pixvid:204292",
+      "pixvid:1004",
+      "pixvid:31724",
+      "pixvid:88275",
+      "pixvid:156818",
+      "pixvid:59137",
+      "pixvid:135321",
+      "pixvid:277099",
+      "pixvid:43610",
+      "pixvid:225661",
+      "pixvid:6782"
+    ],
+    "generated_at_utc": "2027-01-02 15:14 UTC",
+    "analytics": {
+      "video_id": "t0MxDDc6X1A",
+      "published_at_utc": "2027-01-02T17:15:12Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
