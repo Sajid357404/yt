@@ -7185,5 +7185,44 @@
       "avg_view_duration_sec": null,
       "subscribers_gained": null
     }
+  },
+  {
+    "id": "long-0219",
+    "video_format": "long",
+    "key": "wiki:distributional effects",
+    "topic": "Distributional Effects",
+    "title": "Who Actually Pays For Economic Shocks?",
+    "category": "ECONOMICS & BUSINESS",
+    "story_format": "Documentary Deep Dive",
+    "source": "Wikipedia (Monetary economics) \u2014 Distributional effects",
+    "source_url": "https://en.wikipedia.org/wiki/Distributional_effects",
+    "published_date": null,
+    "duration_sec": 404.92,
+    "script": "When a major infrastructure project or monetary policy hits an economy, money never moves in a straight line. Every single policy choice creates an immediate direct profit for one group and a direct cost for another. This is the core mechanism of distributional effects in modern economics. To understand who wins and who loses, we have to follow the money trail behind the scenes. Every dollar injected into a system alters the baseline of costs and benefits across different departments and regions. In theory, both direct and indirect profits can be traced, measured, and valued. But in practice, the ledger is rarely balanced evenly across the board. One department secures a windfall while another absorbs a quiet loss. This fundamental friction is the starting point for every major economic shift in society. Let us examine how these initial cost allocations trigger a domino effect through the broader financial ecosystem. The ripple touches everything from regional budgets down to individual household spending habits. We must look at how value travels from the source to the final recipient. The architecture of these transfers dictates the ultimate winners of any macroeconomic intervention. Pay close attention to how the baseline shifts before the ink is even dry on the policy decree. Every economic project carries a dual nature: a profit redistribution effect and a cost redistribution effect. When a new initiative is launched, it directly benefits a specific sector, department, or geographic region. At the exact same time, it imposes a direct cost on a counterpart elsewhere in the system. Think of it as a closed room where resources are moved from one corner to another. The total sum might look neutral on a macro spreadsheet, but the localized reality is drastically different. A regional department might receive a massive influx of capital for development. Simultaneously, another region absorbs the financial burden through higher local expenses or redirected resources. This is not wealth creation in the traditional sense; it is a direct reallocation of existing value. Economists study these transactions to map out who captures the upside and who covers the tab. When we look at the profit side, the gains are concentrated and immediately visible to the recipients. On the cost side, the expenses are often diffused, making them harder to track instantly. Yet every single cent gained by one party represents a direct or indirect loss to another. The story does not end with the primary transfer of funds. Once the direct gains and costs land, a secondary wave of indirect effects begins to spread. These indirect profits and costs are derived entirely from the initial redistribution event. For example, if a specific region gains a direct profit from a new project, local businesses experience a surge in demand. That secondary boost is an indirect profit. Conversely, if a department absorbs a direct cost, its suppliers face reduced orders and delayed payments. That drop in revenue is an indirect cost rippling down the supply chain. Economists attempt to value these secondary impacts, but the variables multiply fast. A single localized policy decision can alter the economic viability of a neighboring industry within quarters. This interconnectedness means no economic actor operates in a vacuum. Every adjustment in the chain forces a corresponding reaction from suppliers, workers, and consumers. The complexity of these indirect channels explains why central planners struggle to predict the final outcome of structural shifts. The secondary wave often overwhelms the intended goals of the original project. Inflation acts as one of the most powerful distributional mechanisms in an economy. It affects an individual's daily financial life while transforming the economic reality of the entire society. One of the primary consequences of sustained inflation is the income distribution effect it triggers. When general price levels rise, purchasing power do",
+    "pinned_comment": "How does your household budget adapt when price levels shift unexpectedly?",
+    "media_ids": [
+      "pixvid:173363",
+      "pixvid:197546",
+      "pixvid:48685",
+      "pixvid:81093",
+      "pixvid:204923",
+      "pixvid:174305",
+      "pixvid:40797",
+      "pixvid:264522",
+      "pixvid:50627",
+      "pixvid:62610",
+      "pixvid:13758",
+      "pixvid:133501",
+      "pixvid:208083"
+    ],
+    "generated_at_utc": "2027-01-02 07:11 UTC",
+    "analytics": {
+      "video_id": "tb-eG8O7FGc",
+      "published_at_utc": "2027-01-02T09:12:44Z",
+      "views": null,
+      "engaged_views": null,
+      "avg_view_duration_sec": null,
+      "subscribers_gained": null
+    }
   }
 ]
